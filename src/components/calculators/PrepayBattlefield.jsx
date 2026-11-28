@@ -531,3 +531,4 @@ export default function PrepayBattlefield({ setResultText }) {
     </div>
   );
 }
+

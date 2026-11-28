@@ -10,6 +10,10 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { CITIES_STAMP_DUTY, PROPERTY_PRICE_BRACKETS } from '../src/data/cityStampDutyData.js';
+import { BANKS_HOME_LOAN, LOAN_AMOUNT_BRACKETS, LOAN_TENURE_YEARS } from '../src/data/bankHomeLoanData.js';
+import { STAMP_DUTY_RATES, calculateEMI } from '../src/utils/formulas.js';
+import { formatINR } from '../src/utils/format.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -881,7 +885,437 @@ async function prerender() {
     writeHtmlFile(`guides/${art.id}`, artHtml);
   });
 
-  // 6. Build Clean XML Sitemap
+  // 6. Prerender PSEO City Stamp Duty & Bank Home Loan EMI Hubs
+  console.log(`🏙️ Prerendering PSEO Stamp Duty Hub & 10 Metropolitan City Pages...`);
+
+  // 6a. Stamp Duty Hub (/stamp-duty)
+  const stampDutyHubUrl = `${HOST}/stamp-duty`;
+  sitemapUrls.push({
+    loc: stampDutyHubUrl,
+    priority: '0.9',
+    changefreq: 'weekly'
+  });
+
+  const stampDutyHubSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Stamp Duty & Property Registration Charges Across India (2026)",
+    "description": "Compare state-wise and city-wise property stamp duty rates, registration fees, and female buyer concessions across 15 states and top 10 metropolitan cities.",
+    "url": stampDutyHubUrl,
+    "inLanguage": "en-IN"
+  };
+
+  const stampDutyHubBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
+      { "@type": "ListItem", "position": 2, "name": "Stamp Duty & Property Registration", "item": `${HOST}/calculators/stamp-duty-calculator` },
+      { "@type": "ListItem", "position": 3, "name": "City Stamp Duty Matrix", "item": stampDutyHubUrl }
+    ]
+  };
+
+  const stampDutyHubFallback = `
+    <div style="max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <header style="margin-bottom: 24px;">
+        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Stamp Duty & Property Registration Charges Across India (2026)</h1>
+        <p style="font-size: 15px; color: #475569; line-height: 1.6;">Comprehensive directory of property stamp duty rates, municipal cesses, female buyer concessions, and sub-registrar registration fee caps across India’s top 10 metropolitan markets and 15 major states.</p>
+      </header>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Top Metropolitan Cities</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;">
+          ${Object.values(CITIES_STAMP_DUTY).map(c => `
+            <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
+              <h3 style="font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px 0;">${c.name}</h3>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px 0;">Male: ${c.maleRate}% | Female: ${c.femaleRate}%</p>
+              <a href="/stamp-duty/${c.id}" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${c.name} Fees →</a>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Pan-India State-Wise Stamp Duty Table</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="background: #eff6ff; border-bottom: 2px solid #cbd5e1; text-align: left;">
+              <th style="padding: 10px;">State</th>
+              <th style="padding: 10px;">Male</th>
+              <th style="padding: 10px;">Female</th>
+              <th style="padding: 10px;">Registration Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${Object.values(STAMP_DUTY_RATES).map((s, idx) => `
+              <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                <td style="padding: 10px; font-weight: 600;">${s.name}</td>
+                <td style="padding: 10px;">${s.male}%</td>
+                <td style="padding: 10px; color: ${s.female < s.male ? '#047857' : 'inherit'}; font-weight: ${s.female < s.male ? '700' : '500'};">${s.female}%</td>
+                <td style="padding: 10px;">${s.regCap > 0 ? `${s.regPct}% (Max ₹${s.regCap.toLocaleString('en-IN')})` : `${s.regPct}%`}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  `;
+
+  let sdHubHtml = baseHtml;
+  sdHubHtml = sdHubHtml.replace(/<title>.*?<\/title>/i, `<title>Stamp Duty & Property Registration Charges Across India (2026) | RupeeBuddy</title>`);
+  sdHubHtml = sdHubHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="Compare property stamp duty rates, registration fee caps, and female buyer concessions across 15 states and top 10 metropolitan cities in India."`);
+  sdHubHtml = sdHubHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${stampDutyHubUrl}"`);
+  sdHubHtml = sdHubHtml.replace('</head>', `
+    <script type="application/ld+json">${JSON.stringify(stampDutyHubSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(stampDutyHubBreadcrumb)}</script>
+  </head>`);
+  sdHubHtml = sdHubHtml.replace('<div id="root">', `<div id="root">${stampDutyHubFallback}`);
+  writeHtmlFile('stamp-duty', sdHubHtml);
+
+  // 6b. Prerender 10 Individual City Stamp Duty Pages
+  Object.values(CITIES_STAMP_DUTY).forEach(city => {
+    const canonicalUrl = `${HOST}/stamp-duty/${city.id}`;
+    sitemapUrls.push({
+      loc: canonicalUrl,
+      priority: '0.9',
+      changefreq: 'weekly'
+    });
+
+    const citySchema = {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": city.metaTitle,
+      "description": city.metaDesc,
+      "url": canonicalUrl,
+      "inLanguage": "en-IN",
+      "applicationCategory": "FinanceApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "featureList": [
+        "Interactive Stamp Duty and Registration Calculator",
+        `${city.name} Municipal Cess and Surcharges`,
+        "Female Buyer Concession Calculations",
+        "Pre-calculated Ready Reckoning Matrices",
+        "100% Client-Side Privacy: No data stored"
+      ]
+    };
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
+        { "@type": "ListItem", "position": 2, "name": "Stamp Duty Calculator", "item": `${HOST}/calculators/stamp-duty-calculator` },
+        { "@type": "ListItem", "position": 3, "name": "City Matrix", "item": `${HOST}/stamp-duty` },
+        { "@type": "ListItem", "position": 4, "name": `${city.name} Stamp Duty`, "item": canonicalUrl }
+      ]
+    };
+
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": city.faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    };
+
+    const fallbackHtml = `
+      <div style="max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <header style="margin-bottom: 24px;">
+          <div style="font-size: 13px; color: #2563eb; font-weight: 700; text-transform: uppercase;">${city.state} Real Estate Authority</div>
+          <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 8px 0 12px 0;">${city.metaTitle}</h1>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6;">${city.description}</p>
+        </header>
+
+        <section style="margin-bottom: 32px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">${city.name} Statutory Rate Slabs</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+            <div><strong>Male Buyer:</strong> ${city.maleRate}%</div>
+            <div><strong>Female Buyer:</strong> ${city.femaleRate}%</div>
+            <div><strong>Joint Ownership:</strong> ${city.jointRate}%</div>
+            <div><strong>Registration Fee:</strong> ${city.registrationCap > 0 ? `Capped at ₹${city.registrationCap.toLocaleString('en-IN')}` : `${city.registrationFeeRate}% (No Cap)`}</div>
+          </div>
+        </section>
+
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Pre-Calculated Stamp Duty & Registration in ${city.name}</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="background: #eff6ff; border-bottom: 2px solid #cbd5e1; text-align: left;">
+                <th style="padding: 10px;">Property Value</th>
+                <th style="padding: 10px;">Male Stamp Duty (${city.maleRate}%)</th>
+                <th style="padding: 10px;">Female Stamp Duty (${city.femaleRate}%)</th>
+                <th style="padding: 10px;">Registration Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${PROPERTY_PRICE_BRACKETS.map((b, idx) => {
+                const maleDuty = Math.round((city.maleRate / 100) * b.value);
+                const femaleDuty = Math.round((city.femaleRate / 100) * b.value);
+                let regFee = 0;
+                if (city.registrationCap > 0 && city.registrationFeeRate > 0) {
+                  regFee = Math.min(city.registrationCap, Math.round((city.registrationFeeRate / 100) * b.value));
+                } else if (city.registrationCap > 0 && city.registrationFeeRate === 0) {
+                  regFee = city.registrationCap;
+                } else if (city.registrationFeeRate > 0) {
+                  regFee = Math.round((city.registrationFeeRate / 100) * b.value);
+                }
+                return `
+                  <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                    <td style="padding: 10px; font-weight: 700;">${b.label}</td>
+                    <td style="padding: 10px;">${formatINR(maleDuty)}</td>
+                    <td style="padding: 10px; color: #047857; font-weight: 600;">${formatINR(femaleDuty)}</td>
+                    <td style="padding: 10px;">${formatINR(regFee)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </section>
+
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Frequently Asked Questions</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            ${city.faqs.map(f => `
+              <div style="border-left: 3px solid #2563eb; padding-left: 14px;">
+                <h3 style="font-size: 15px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">${f.q}</h3>
+                <p style="font-size: 14px; color: #475569; line-height: 1.5; margin: 0;">${f.a}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>
+    `;
+
+    let pageHtml = baseHtml;
+    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${city.metaTitle} | RupeeBuddy</title>`);
+    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${city.metaDesc}"`);
+    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    pageHtml = pageHtml.replace('</head>', `
+      <script type="application/ld+json">${JSON.stringify(citySchema)}</script>
+      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    </head>`);
+    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${fallbackHtml}`);
+
+    writeHtmlFile(`stamp-duty/${city.id}`, pageHtml);
+  });
+
+  // 6c. Bank Home Loan EMI Hub (/home-loan-emi)
+  console.log(`🏦 Prerendering Bank Home Loan EMI Hub & 8 Top Indian Banks...`);
+  const bankEmiHubUrl = `${HOST}/home-loan-emi`;
+  sitemapUrls.push({
+    loc: bankEmiHubUrl,
+    priority: '0.9',
+    changefreq: 'weekly'
+  });
+
+  const bankEmiHubSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Top Indian Bank Home Loan Comparison & Rates (2026)",
+    "description": "Compare home loan interest rates (EBLR/RLLR), monthly EMIs on ₹50L, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, and Bank of Baroda.",
+    "url": bankEmiHubUrl,
+    "inLanguage": "en-IN"
+  };
+
+  const bankEmiHubBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
+      { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator` },
+      { "@type": "ListItem", "position": 3, "name": "Bank Home Loan Comparison Hub", "item": bankEmiHubUrl }
+    ]
+  };
+
+  const bankEmiHubFallback = `
+    <div style="max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <header style="margin-bottom: 24px;">
+        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Top Indian Bank Home Loan Comparison & Rates (2026)</h1>
+        <p style="font-size: 15px; color: #475569; line-height: 1.6;">Compare benchmark repo-linked interest rates (EBLR / RLLR), monthly EMIs on ₹50 Lakh loans, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, Bank of Baroda, Kotak, PNB, and LIC HFL.</p>
+      </header>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Leading Mortgage Lenders in India</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;">
+          ${Object.values(BANKS_HOME_LOAN).map(b => {
+            const standardEmi = calculateEMI(5000000, b.typicalRate, 20);
+            return `
+              <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
+                <h3 style="font-size: 16px; font-weight: 700; color: ${b.brandColor}; margin: 0 0 6px 0;">${b.shortName}</h3>
+                <p style="font-size: 13px; color: #64748b; margin: 0 0 4px 0;">Rates: <strong>${b.minRate}% - ${b.maxRate}%</strong></p>
+                <p style="font-size: 12px; color: #047857; margin: 0 0 8px 0;">EMI on ₹50L: <strong>${formatINR(standardEmi.emi || standardEmi.monthlyEMI)}/mo</strong></p>
+                <a href="/home-loan-emi/${b.id}" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${b.shortName} EMI →</a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Master Bank Home Loan Comparison Table</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="background: #eff6ff; border-bottom: 2px solid #cbd5e1; text-align: left;">
+              <th style="padding: 10px;">Bank / Lender</th>
+              <th style="padding: 10px;">Interest Rate Band</th>
+              <th style="padding: 10px;">EMI on ₹50L (20 Yrs)</th>
+              <th style="padding: 10px;">Prepayment Penalty</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${Object.values(BANKS_HOME_LOAN).map((b, idx) => {
+              const res = calculateEMI(5000000, b.typicalRate, 20);
+              return `
+                <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                  <td style="padding: 10px; font-weight: 700; color: ${b.brandColor};">${b.name}</td>
+                  <td style="padding: 10px;">${b.minRate}% - ${b.maxRate}%</td>
+                  <td style="padding: 10px; font-weight: 700; color: #047857;">${formatINR(res.emi || res.monthlyEMI)}</td>
+                  <td style="padding: 10px; color: #047857;">Nil (0%)</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  `;
+
+  let bankHubHtml = baseHtml;
+  bankHubHtml = bankHubHtml.replace(/<title>.*?<\/title>/i, `<title>Top Indian Bank Home Loan Comparison & Rates (2026) | RupeeBuddy</title>`);
+  bankHubHtml = bankHubHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="Compare home loan interest rates (EBLR/RLLR), monthly EMIs on ₹50L, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, and Bank of Baroda."`);
+  bankHubHtml = bankHubHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${bankEmiHubUrl}"`);
+  bankHubHtml = bankHubHtml.replace('</head>', `
+    <script type="application/ld+json">${JSON.stringify(bankEmiHubSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(bankEmiHubBreadcrumb)}</script>
+  </head>`);
+  bankHubHtml = bankHubHtml.replace('<div id="root">', `<div id="root">${bankEmiHubFallback}`);
+  writeHtmlFile('home-loan-emi', bankHubHtml);
+
+  // 6d. Prerender 8 Individual Bank Home Loan Pages
+  Object.values(BANKS_HOME_LOAN).forEach(bank => {
+    const canonicalUrl = `${HOST}/home-loan-emi/${bank.id}`;
+    sitemapUrls.push({
+      loc: canonicalUrl,
+      priority: '0.9',
+      changefreq: 'weekly'
+    });
+
+    const bankSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": bank.metaTitle,
+      "description": bank.metaDesc,
+      "url": canonicalUrl,
+      "inLanguage": "en-IN",
+      "applicationCategory": "FinanceApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "featureList": [
+        `${bank.shortName} Home Loan Monthly EMI Calculator`,
+        `Benchmark Rate: ${bank.benchmarkRate}`,
+        "Interest Amortization Breakdown",
+        "Pre-Calculated Repayment Matrices across 10-30 Years",
+        "100% Client-Side Private Computation"
+      ]
+    };
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
+        { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator` },
+        { "@type": "ListItem", "position": 3, "name": "Bank Comparison", "item": `${HOST}/home-loan-emi` },
+        { "@type": "ListItem", "position": 4, "name": `${bank.shortName} Home Loan EMI`, "item": canonicalUrl }
+      ]
+    };
+
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": bank.faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    };
+
+    const fallbackHtml = `
+      <div style="max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <header style="margin-bottom: 24px;">
+          <div style="font-size: 13px; color: ${bank.brandColor}; font-weight: 700; text-transform: uppercase;">${bank.benchmarkRate.split('(')[0].trim()}</div>
+          <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 8px 0 12px 0;">${bank.metaTitle}</h1>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6;">${bank.description}</p>
+        </header>
+
+        <section style="margin-bottom: 32px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">${bank.shortName} Loan Terms</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+            <div><strong>Interest Rate:</strong> ${bank.minRate}% - ${bank.maxRate}% (Typical: ${bank.typicalRate}%)</div>
+            <div><strong>Processing Fee:</strong> ${bank.processingFee.split('(')[0]}</div>
+            <div><strong>Max Tenure:</strong> ${bank.maxTenureYears} Years</div>
+            <div><strong>Prepayment Penalty:</strong> 0% (Nil per RBI)</div>
+          </div>
+        </section>
+
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">${bank.shortName} Monthly EMI Matrix Across Tenures (at ${bank.typicalRate}%)</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="background: #eff6ff; border-bottom: 2px solid #cbd5e1; text-align: left;">
+                <th style="padding: 10px;">Loan Amount</th>
+                <th style="padding: 10px;">10 Years</th>
+                <th style="padding: 10px;">15 Years</th>
+                <th style="padding: 10px;">20 Years</th>
+                <th style="padding: 10px;">25 Years</th>
+                <th style="padding: 10px;">30 Years</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${LOAN_AMOUNT_BRACKETS.map((b, idx) => `
+                <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                  <td style="padding: 10px; font-weight: 700;">${b.label}</td>
+                  ${LOAN_TENURE_YEARS.map(yrs => {
+                    const res = calculateEMI(b.value, bank.typicalRate, yrs);
+                    return `<td style="padding: 10px; font-weight: ${yrs === 20 ? '700' : '500'}; color: ${yrs === 20 ? '#047857' : 'inherit'};">${formatINR(res.emi || res.monthlyEMI)}</td>`;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </section>
+
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Frequently Asked Questions</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            ${bank.faqs.map(f => `
+              <div style="border-left: 3px solid #2563eb; padding-left: 14px;">
+                <h3 style="font-size: 15px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">${f.q}</h3>
+                <p style="font-size: 14px; color: #475569; line-height: 1.5; margin: 0;">${f.a}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>
+    `;
+
+    let pageHtml = baseHtml;
+    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${bank.metaTitle} | RupeeBuddy</title>`);
+    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${bank.metaDesc}"`);
+    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    pageHtml = pageHtml.replace('</head>', `
+      <script type="application/ld+json">${JSON.stringify(bankSchema)}</script>
+      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    </head>`);
+    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${fallbackHtml}`);
+
+    writeHtmlFile(`home-loan-emi/${bank.id}`, pageHtml);
+  });
+
+  // 7. Build Clean XML Sitemap
   console.log(`🗺️ Generating Unified XML Sitemap with ${sitemapUrls.length} clean URLs...`);
   const currentDate = new Date().toISOString().split('T')[0];
 

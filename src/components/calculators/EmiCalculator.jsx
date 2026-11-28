@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Doughnut } from 'react-chartjs-2';
+import { Building2 } from 'lucide-react';
 import { calculateEMI } from '../../utils/formulas';
 import { formatINR } from '../../utils/format';
 import NumericInput from '../common/NumericInput';
@@ -249,6 +250,67 @@ export default function EmiCalculator({ setResultText }) {
               Yes! Whether it is a home loan, car loan, or a <strong>reducing balance personal loan</strong>, our EMI calculation engine is built entirely on the reducing balance methodology, which is the exact standard used by all Indian banks and financial institutions.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Leading Indian Banks Home Loan EMI Hubs */}
+      <section style={{ marginTop: '36px', padding: '24px', background: 'var(--card-bg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+          <h3 style={{ fontSize: '16px', fontWeight: '800', color: 'var(--primary-color)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Building2 size={18} color="var(--brand-navy)" />
+            Bank-Wise Home Loan EMI Calculators (2026)
+          </h3>
+          <a
+            href="/home-loan-emi"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/home-loan-emi');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+            style={{ fontSize: '12px', fontWeight: '700', color: 'var(--brand-blue)', textDecoration: 'none' }}
+          >
+            Compare All Banks →
+          </a>
+        </div>
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px' }}>
+          Compare exact benchmark repo-linked interest rates (EBLR/RLLR), processing charges, and overdraft schemes across India’s top mortgage lenders.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {[
+            { id: 'sbi', name: 'SBI (8.40% - 9.15%)' },
+            { id: 'hdfc-bank', name: 'HDFC Bank (8.50% - 9.25%)' },
+            { id: 'icici-bank', name: 'ICICI Bank (8.55% - 9.30%)' },
+            { id: 'axis-bank', name: 'Axis Bank (8.60% - 9.35%)' },
+            { id: 'bank-of-baroda', name: 'Bank of Baroda (8.40% - 9.10%)' },
+            { id: 'kotak-mahindra', name: 'Kotak Bank (8.50% - 9.20%)' },
+            { id: 'punjab-national-bank', name: 'PNB (8.45% - 9.20%)' },
+            { id: 'lic-housing-finance', name: 'LIC HFL (8.50% - 9.40%)' }
+          ].map(b => (
+            <a
+              key={b.id}
+              href={`/home-loan-emi/${b.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', `/home-loan-emi/${b.id}`);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{
+                fontSize: '12px',
+                fontWeight: '600',
+                color: 'var(--brand-navy)',
+                background: 'var(--bg-main)',
+                border: '1px solid var(--border-color)',
+                padding: '6px 14px',
+                borderRadius: 'var(--radius-full)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              🏦 {b.name}
+            </a>
+          ))}
         </div>
       </section>
     </div>

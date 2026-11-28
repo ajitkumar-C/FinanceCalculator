@@ -471,6 +471,69 @@ export default function StampDutyCalculator({ setResultText }) {
           })}
         </div>
       </div>
+
+      {/* Popular City Stamp Duty Guides & PSEO Links */}
+      <div style={{ marginTop: '36px', padding: '24px', background: 'var(--card-bg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+          <h3 style={{ fontSize: '16px', fontWeight: '800', color: 'var(--primary-color)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <MapPin size={18} color="var(--brand-navy)" />
+            Top Metropolitan City Stamp Duty Calculators (2026)
+          </h3>
+          <a
+            href="/stamp-duty"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/stamp-duty');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+            style={{ fontSize: '12px', fontWeight: '700', color: 'var(--brand-blue)', textDecoration: 'none' }}
+          >
+            View Pan-India Matrix →
+          </a>
+        </div>
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px' }}>
+          Explore localized calculation engines factoring municipal metro cesses, female buyer concessions, and statutory registration fee caps.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {[
+            { id: 'mumbai', name: 'Mumbai (6%)' },
+            { id: 'bangalore', name: 'Bangalore (5.6%)' },
+            { id: 'delhi', name: 'Delhi NCR (4-6%)' },
+            { id: 'pune', name: 'Pune (6%)' },
+            { id: 'hyderabad', name: 'Hyderabad (7.5%)' },
+            { id: 'chennai', name: 'Chennai (9%)' },
+            { id: 'gurgaon', name: 'Gurgaon (5-7%)' },
+            { id: 'noida', name: 'Noida (7%)' },
+            { id: 'kolkata', name: 'Kolkata (6%)' },
+            { id: 'ahmedabad', name: 'Ahmedabad (3.9-4.9%)' }
+          ].map(c => (
+            <a
+              key={c.id}
+              href={`/stamp-duty/${c.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', `/stamp-duty/${c.id}`);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{
+                fontSize: '12px',
+                fontWeight: '600',
+                color: 'var(--brand-navy)',
+                background: 'var(--bg-main)',
+                border: '1px solid var(--border-color)',
+                padding: '6px 14px',
+                borderRadius: 'var(--radius-full)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              📍 {c.name}
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

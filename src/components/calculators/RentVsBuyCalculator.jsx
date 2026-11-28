@@ -440,3 +440,4 @@ export default function RentVsBuyCalculator({ setResultText }) {
     </div>
   );
 }
+

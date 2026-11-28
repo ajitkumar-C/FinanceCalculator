@@ -31,8 +31,12 @@ import {
   parseRouteFromUrl, 
   getCleanPath, 
   CALCULATOR_ROUTES, 
-  STATIC_ROUTES 
+  STATIC_ROUTES,
+  PSEO_STAMP_DUTY_CITIES,
+  PSEO_BANK_EMI_BANKS
 } from './utils/routes';
+import { CITIES_STAMP_DUTY } from './data/cityStampDutyData';
+import { BANKS_HOME_LOAN } from './data/bankHomeLoanData';
 
 // Dashboard is kept synchronous for fast FCP/LCP home rendering
 import Dashboard from './components/pages/Dashboard';
@@ -64,6 +68,10 @@ const RentalAgreementGenerator = React.lazy(() => import('./components/calculato
 const RentVsBuyCalculator = React.lazy(() => import('./components/calculators/RentVsBuyCalculator'));
 const PrepayBattlefield = React.lazy(() => import('./components/calculators/PrepayBattlefield'));
 
+// Lazy load PSEO Hubs & Landing Pages
+const CityStampDutyPage = React.lazy(() => import('./components/pages/CityStampDutyPage'));
+const BankEmiPage = React.lazy(() => import('./components/pages/BankEmiPage'));
+
 // Lazy load static & compliance pages
 const AboutUs = React.lazy(() => import('./components/pages/AboutUs'));
 const PrivacyPolicy = React.lazy(() => import('./components/pages/PrivacyPolicy'));
@@ -74,7 +82,11 @@ const Blogs = React.lazy(() => import('./components/pages/Blogs'));
 const validRoutes = [
   ...calculatorsList.map(c => c.id), 
   'home', 'about', 'privacy', 'contact', 'editorial', 'blogs',
-  'blogs-investment', 'blogs-loans', 'blogs-realestate', 'blogs-retirement', 'blogs-tax'
+  'blogs-investment', 'blogs-loans', 'blogs-realestate', 'blogs-retirement', 'blogs-tax',
+  'stampduty-hub',
+  ...PSEO_STAMP_DUTY_CITIES.map(c => `stampduty-${c}`),
+  'bankemi-hub',
+  ...PSEO_BANK_EMI_BANKS.map(b => `bankemi-${b}`)
 ];
 
 const categoryTitles = {
@@ -188,9 +200,35 @@ export default function App() {
 
   const activeDetails = activeCalc === 'blogs' 
     ? { name: categoryTitles[activeCategory] || 'Finance Guides' }
+    : activeCalc === 'stampduty-hub'
+    ? { name: 'State & City Stamp Duty Matrix' }
+    : activeCalc?.startsWith('stampduty-')
+    ? { name: `${CITIES_STAMP_DUTY[activeCalc.replace('stampduty-', '')]?.name || 'City'} Stamp Duty` }
+    : activeCalc === 'bankemi-hub'
+    ? { name: 'Bank Home Loan Comparison Hub' }
+    : activeCalc?.startsWith('bankemi-')
+    ? { name: `${BANKS_HOME_LOAN[activeCalc.replace('bankemi-', '')]?.shortName || 'Bank'} Home Loan EMI` }
     : (calculatorsList.find(calc => calc.id === activeCalc) || staticPages[activeCalc] || staticPages['home']);
 
   const renderActiveCalculator = () => {
+    // PSEO Stamp Duty routes
+    if (activeCalc === 'stampduty-hub') {
+      return <CityStampDutyPage onNavigate={(id) => navigateTo(id)} />;
+    }
+    if (activeCalc.startsWith('stampduty-')) {
+      const cityId = activeCalc.replace('stampduty-', '');
+      return <CityStampDutyPage cityId={cityId} onNavigate={(id) => navigateTo(id)} />;
+    }
+
+    // PSEO Bank Home Loan EMI routes
+    if (activeCalc === 'bankemi-hub') {
+      return <BankEmiPage onNavigate={(id) => navigateTo(id)} />;
+    }
+    if (activeCalc.startsWith('bankemi-')) {
+      const bankId = activeCalc.replace('bankemi-', '');
+      return <BankEmiPage bankId={bankId} onNavigate={(id) => navigateTo(id)} />;
+    }
+
     switch (activeCalc) {
       case 'home':
         return <Dashboard setActiveCalculator={(id) => navigateTo(id)} />;

@@ -186,7 +186,26 @@
             pageTitle = artPretty + ' | RupeeBuddy Financial Guides';
           }
         } 
-        // 4. Check Clean Static URLs (/about-us, /privacy-policy, /contact-us, /editorial-policy)
+        // 4. Check PSEO Hubs & Landing Pages (/stamp-duty & /home-loan-emi)
+        else if (pathname.indexOf('/stamp-duty') === 0) {
+          isValidRoute = true;
+          var sdRest = pathname.replace(/^\/stamp-duty\/?/, '').toLowerCase();
+          canonicalUrl = origin + (sdRest ? '/stamp-duty/' + sdRest : '/stamp-duty');
+          var cityPretty = sdRest ? (sdRest.charAt(0).toUpperCase() + sdRest.slice(1)) : '';
+          pageTitle = sdRest 
+            ? 'Stamp Duty in ' + cityPretty + ' 2026: Property Registration Charges | RupeeBuddy'
+            : 'Stamp Duty & Property Registration Charges Across India 2026 | RupeeBuddy';
+        }
+        else if (pathname.indexOf('/home-loan-emi') === 0) {
+          isValidRoute = true;
+          var hleRest = pathname.replace(/^\/home-loan-emi\/?/, '').toLowerCase();
+          canonicalUrl = origin + (hleRest ? '/home-loan-emi/' + hleRest : '/home-loan-emi');
+          var bankPretty = hleRest ? hleRest.toUpperCase() : '';
+          pageTitle = hleRest
+            ? bankPretty + ' Home Loan EMI Calculator 2026: Rates & Repayment Schedule | RupeeBuddy'
+            : 'Top Indian Bank Home Loan Comparison & Rates 2026 | RupeeBuddy';
+        }
+        // 5. Check Clean Static URLs (/about-us, /privacy-policy, /contact-us, /editorial-policy)
         else {
           var cleanSingle = pathname.replace(/^\//, '').toLowerCase();
           if (staticSlugMap[cleanSingle]) {

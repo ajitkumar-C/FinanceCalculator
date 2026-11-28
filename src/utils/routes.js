@@ -170,6 +170,16 @@ export const STATIC_ROUTES = {
 
 export const GUIDE_CATEGORIES = ['investment', 'loans', 'realestate', 'retirement', 'tax'];
 
+export const PSEO_STAMP_DUTY_CITIES = [
+  'mumbai', 'bangalore', 'delhi', 'pune', 'hyderabad',
+  'chennai', 'gurgaon', 'noida', 'kolkata', 'ahmedabad'
+];
+
+export const PSEO_BANK_EMI_BANKS = [
+  'sbi', 'hdfc-bank', 'icici-bank', 'axis-bank',
+  'bank-of-baroda', 'kotak-mahindra', 'punjab-national-bank', 'lic-housing-finance'
+];
+
 // Fast reverse lookup maps
 const slugToCalcId = new Map();
 Object.values(CALCULATOR_ROUTES).forEach(c => {
@@ -209,6 +219,28 @@ export function getCleanPath({ calc = 'home', category = 'all', article = null }
 
   if (STATIC_ROUTES[calc]) {
     return STATIC_ROUTES[calc].path;
+  }
+
+  // PSEO Stamp Duty Routes
+  if (calc === 'stampduty-hub') {
+    return '/stamp-duty';
+  }
+  if (calc.startsWith('stampduty-')) {
+    const city = calc.replace('stampduty-', '');
+    if (PSEO_STAMP_DUTY_CITIES.includes(city)) {
+      return `/stamp-duty/${city}`;
+    }
+  }
+
+  // PSEO Bank EMI Routes
+  if (calc === 'bankemi-hub') {
+    return '/home-loan-emi';
+  }
+  if (calc.startsWith('bankemi-')) {
+    const bank = calc.replace('bankemi-', '');
+    if (PSEO_BANK_EMI_BANKS.includes(bank)) {
+      return `/home-loan-emi/${bank}`;
+    }
   }
 
   return `/?calc=${encodeURIComponent(calc)}`;
@@ -266,6 +298,48 @@ export function parseRouteFromUrl(pathname = '/', search = '') {
         articleParam: null,
         isLegacy: true,
         canonicalPath: STATIC_ROUTES[staticId].path
+      };
+    }
+
+    if (queryCalc === 'stamp-duty' || queryCalc === 'stampduty-hub') {
+      return {
+        activeCalc: 'stampduty-hub',
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: true,
+        canonicalPath: '/stamp-duty'
+      };
+    }
+
+    if (queryCalc.startsWith('stampduty-')) {
+      const city = queryCalc.replace('stampduty-', '');
+      return {
+        activeCalc: queryCalc,
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: true,
+        canonicalPath: `/stamp-duty/${city}`
+      };
+    }
+
+    if (queryCalc === 'home-loan-emi' || queryCalc === 'bankemi-hub') {
+      return {
+        activeCalc: 'bankemi-hub',
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: true,
+        canonicalPath: '/home-loan-emi'
+      };
+    }
+
+    if (queryCalc.startsWith('bankemi-')) {
+      const bank = queryCalc.replace('bankemi-', '');
+      return {
+        activeCalc: queryCalc,
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: true,
+        canonicalPath: `/home-loan-emi/${bank}`
       };
     }
 
@@ -353,6 +427,52 @@ export function parseRouteFromUrl(pathname = '/', search = '') {
     };
   }
 
+  // Check PSEO Stamp Duty: /stamp-duty or /stamp-duty/:city
+  if (cleanPath === '/stamp-duty') {
+    return {
+      activeCalc: 'stampduty-hub',
+      activeCategory: 'all',
+      articleParam: null,
+      isLegacy: false,
+      canonicalPath: '/stamp-duty'
+    };
+  }
+  if (cleanPath.startsWith('/stamp-duty/')) {
+    const city = cleanPath.replace('/stamp-duty/', '').toLowerCase();
+    if (PSEO_STAMP_DUTY_CITIES.includes(city)) {
+      return {
+        activeCalc: `stampduty-${city}`,
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: false,
+        canonicalPath: `/stamp-duty/${city}`
+      };
+    }
+  }
+
+  // Check PSEO Bank EMI: /home-loan-emi or /home-loan-emi/:bank
+  if (cleanPath === '/home-loan-emi') {
+    return {
+      activeCalc: 'bankemi-hub',
+      activeCategory: 'all',
+      articleParam: null,
+      isLegacy: false,
+      canonicalPath: '/home-loan-emi'
+    };
+  }
+  if (cleanPath.startsWith('/home-loan-emi/')) {
+    const bank = cleanPath.replace('/home-loan-emi/', '').toLowerCase();
+    if (PSEO_BANK_EMI_BANKS.includes(bank)) {
+      return {
+        activeCalc: `bankemi-${bank}`,
+        activeCategory: 'all',
+        articleParam: null,
+        isLegacy: false,
+        canonicalPath: `/home-loan-emi/${bank}`
+      };
+    }
+  }
+
   // Guides hub /guides or /blogs
   if (cleanPath === '/guides' || cleanPath === '/blogs') {
     return {
@@ -386,6 +506,12 @@ export function isKnownRoute(pathname = '/') {
     return true;
   }
   if (clean.startsWith('/calculators/')) {
+    return true;
+  }
+  if (clean === '/stamp-duty' || clean.startsWith('/stamp-duty/')) {
+    return true;
+  }
+  if (clean === '/home-loan-emi' || clean.startsWith('/home-loan-emi/')) {
     return true;
   }
   const single = clean.replace(/^\//, '').toLowerCase();

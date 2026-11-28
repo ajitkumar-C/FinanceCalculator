@@ -59,6 +59,7 @@ export default function Header({
   const realEstateTools = [
     { id: 'rentvsbuy', name: 'True Rent vs Buy', desc: 'Indian opportunity cost engine', icon: Scale },
     { id: 'stampduty', name: 'Stamp Duty & Registration', desc: 'State-wise stamp duty & women concession', icon: MapPin },
+    { id: 'stampduty-hub', name: 'City Stamp Duty Matrix', desc: '10 Metropolitan Cities & 15 States', icon: MapPin },
     { id: 'clp', name: 'Construction Linked Plan', desc: 'Slab-wise payment & Pre-EMI schedule', icon: Building2 },
     { id: 'capitalgains', name: 'Property Capital Gains Tax', desc: 'Budget 2024 (20% with CII vs 12.5% flat)', icon: DollarSign },
     { id: 'carpetarea', name: 'Carpet Area & Land Converter', desc: 'RERA Carpet area, loading % & Gaj/Guntha', icon: Layers },
@@ -81,6 +82,7 @@ export default function Header({
 
   const loanTools = [
     { id: 'emi', name: 'EMI Calculator (Home/Car/Personal)', desc: 'Estimate loan payments instantly', icon: Percent },
+    { id: 'bankemi-hub', name: 'Bank Home Loan Rates', desc: 'SBI, HDFC, ICICI, Axis & BOB comparison', icon: Building2 },
     { id: 'prepay', name: 'Loan Prepay vs SIP Battle', desc: 'Prepay vs Mutual Fund SIP', icon: Flame },
     { id: 'eligibility', name: 'Loan Eligibility & FOIR', desc: 'FOIR-based eligible loan checker', icon: UserCheck }
   ];

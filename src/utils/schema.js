@@ -4,6 +4,8 @@
  */
 
 import { getCanonicalUrl, getCleanPath, CALCULATOR_ROUTES, STATIC_ROUTES } from './routes';
+import { CITIES_STAMP_DUTY } from '../data/cityStampDutyData';
+import { BANKS_HOME_LOAN } from '../data/bankHomeLoanData';
 
 const schemas = {
   emi: {
@@ -260,7 +262,54 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
   const lookupKey = (calculatorId === 'blogs' && category && category !== 'all') 
     ? `blogs-${category}` 
     : calculatorId;
-  const details = schemas[lookupKey] || schemas[calculatorId];
+  let details = schemas[lookupKey] || schemas[calculatorId];
+
+  // Dynamic PSEO Resolution for City Stamp Duty
+  if (!details && calculatorId === 'stampduty-hub') {
+    details = {
+      name: "Stamp Duty & Property Registration Charges Across India (2026)",
+      description: "Compare state-wise and city-wise property stamp duty rates, registration fees, and female buyer concessions across 15 states and top 10 metropolitan cities.",
+      keywords: "stamp duty rates india, property registration charges, state stamp duty comparison, female stamp duty concession",
+      category: "FinanceGuides",
+      citation: "Indian Stamp Act, 1899 & Respective State Stamp Enactments"
+    };
+  } else if (!details && calculatorId?.startsWith?.('stampduty-')) {
+    const city = CITIES_STAMP_DUTY[calculatorId.replace('stampduty-', '')];
+    if (city) {
+      details = {
+        name: city.metaTitle,
+        description: city.metaDesc,
+        keywords: `stamp duty in ${city.name.toLowerCase()}, property registration charges ${city.name.toLowerCase()}, ${city.name.toLowerCase()} registry rates 2026, stamp duty female concession ${city.name.toLowerCase()}`,
+        category: "RealEstateCalculator",
+        citation: `${city.governingAct} under ${city.authority}`,
+        faqs: city.faqs
+      };
+    }
+  }
+
+  // Dynamic PSEO Resolution for Bank Home Loan EMI
+  if (!details && calculatorId === 'bankemi-hub') {
+    details = {
+      name: "Top Indian Bank Home Loan Comparison & Rates (2026)",
+      description: "Compare home loan interest rates (EBLR/RLLR), monthly EMIs on ₹50L, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, and Bank of Baroda.",
+      keywords: "bank home loan comparison, sbi vs hdfc home loan, home loan interest rates 2026, lowest home loan emi",
+      category: "FinanceGuides",
+      citation: "RBI Master Direction on External Benchmark Lending Rates (EBLR) & Floating Rate Guidelines"
+    };
+  } else if (!details && calculatorId?.startsWith?.('bankemi-')) {
+    const bank = BANKS_HOME_LOAN[calculatorId.replace('bankemi-', '')];
+    if (bank) {
+      details = {
+        name: bank.metaTitle,
+        description: bank.metaDesc,
+        keywords: `${bank.shortName.toLowerCase()} home loan emi, ${bank.shortName.toLowerCase()} home loan interest rate 2026, calculate ${bank.shortName.toLowerCase()} emi, ${bank.shortName.toLowerCase()} home loan calculator`,
+        category: "FinancialCalculator",
+        citation: `Reserve Bank of India (RBI) Lending Guidelines & ${bank.name} Master Schedule`,
+        faqs: bank.faqs
+      };
+    }
+  }
+
   if (!details) return;
 
   // 3. Determine and create main schema object
@@ -452,6 +501,72 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "name": details.name.split(':')[0],
         "item": canonicalUrl
       });
+    } else if (calculatorId === 'stampduty-hub') {
+      items.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Stamp Duty & Property Registration",
+        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": "City Stamp Duty Matrix",
+        "item": canonicalUrl
+      });
+    } else if (calculatorId?.startsWith?.('stampduty-')) {
+      const city = CITIES_STAMP_DUTY[calculatorId.replace('stampduty-', '')];
+      items.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Stamp Duty & Property Registration",
+        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": "City Matrix",
+        "item": "https://rupeebuddy.in/stamp-duty"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 4,
+        "name": city ? `${city.name} Stamp Duty` : 'City Stamp Duty',
+        "item": canonicalUrl
+      });
+    } else if (calculatorId === 'bankemi-hub') {
+      items.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Home Loan EMI Calculator",
+        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Bank Comparison Hub",
+        "item": canonicalUrl
+      });
+    } else if (calculatorId?.startsWith?.('bankemi-')) {
+      const bank = BANKS_HOME_LOAN[calculatorId.replace('bankemi-', '')];
+      items.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Home Loan EMI Calculator",
+        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Bank Comparison",
+        "item": "https://rupeebuddy.in/home-loan-emi"
+      });
+      items.push({
+        "@type": "ListItem",
+        "position": 4,
+        "name": bank ? `${bank.shortName} Home Loan EMI` : 'Bank Home Loan EMI',
+        "item": canonicalUrl
+      });
     } else if (isGuide) {
       items.push({
         "@type": "ListItem",
@@ -586,6 +701,28 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
     clpFaqScript.id = "faq-schema";
     clpFaqScript.text = JSON.stringify(clpFaqData, null, 2);
     document.head.appendChild(clpFaqScript);
+  }
+
+  // Inject FAQPage Schema if FAQs are provided (e.g. for PSEO City & Bank pages)
+  if (details.faqs && details.faqs.length > 0 && calculatorId !== 'clp') {
+    const dynamicFaqData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": details.faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    };
+
+    const dynamicFaqScript = document.createElement("script");
+    dynamicFaqScript.type = "application/ld+json";
+    dynamicFaqScript.id = "faq-schema";
+    dynamicFaqScript.text = JSON.stringify(dynamicFaqData, null, 2);
+    document.head.appendChild(dynamicFaqScript);
   }
 
   // 9. Update Page Title, Description & Keywords
