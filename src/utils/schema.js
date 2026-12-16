@@ -9,127 +9,127 @@ import { BANKS_HOME_LOAN } from '../data/bankHomeLoanData';
 
 const schemas = {
   emi: {
-    name: "EMI Calculator: Home Loan, Car Loan & Personal Loan EMI Calculator",
-    description: "Use our free online EMI calculator to estimate Equated Monthly Installments (EMIs) for SBI, HDFC, and Axis home loans, car loans, and personal loans in India instantly. View total interest payable and repayment schedules.",
+    name: "Home Loan EMI Calculator 2026: SBI, HDFC, ICICI & Personal Loan EMI",
+    description: "Calculate monthly Home Loan, Car Loan & Personal Loan EMIs in seconds. View exact total interest, principal breakdown & 20-year amortization schedules for SBI, HDFC, ICICI & Axis.",
     keywords: "emi calculator, home loan emi, car loan emi, personal loan emi, emi cal, sbi home loan emi calculator, vehicle loan emi, auto emi",
     category: "FinancialCalculator",
     citation: "RBI Master Direction on Floating Rate Loans & Prepayment Charges DBOD.No.Dir.BC.107/13.03.00/2011-12"
   },
   eligibility: {
-    name: "Loan Eligibility & FOIR Calculator: Calculate Maximum Borrowing Limit",
-    description: "Check your loan eligibility and compute your Fixed Obligation to Income Ratio (FOIR). Calculate home loan and personal loan eligibility based on salary, existing EMIs, and bank FOIR norms.",
+    name: "Home Loan Eligibility & FOIR Calculator 2026: Check Borrowing Limit",
+    description: "Find your maximum Home Loan & Personal Loan limit instantly using bank FOIR norms (50-60%). Enter salary & existing EMIs to view exact eligible loan amount.",
     keywords: "loan eligibility, loan eligibility calculator, foir calculator, foir calculation, home loan eligibility, personal loan eligibility, check loan eligibility, sbi home loan eligibility based on salary",
     category: "FinancialCalculator",
     citation: "Indian Banking Association (IBA) & RBI Retail Lending Guidelines"
   },
   clp: {
-    name: "Construction Linked Plan Calculator: Stage-Wise Payment & Pre-EMI Calculator",
-    description: "Calculate stage-wise construction linked payment demands, Pre-EMI monthly interest, and bank loan disbursals for under-construction flats and buildings in Maharashtra (MahaRERA).",
+    name: "CLP Calculator: Stage-Wise Builder Payment & Pre-EMI Schedule (MahaRERA)",
+    description: "Calculate exact slab-wise Construction Linked Plan (CLP) demands, Pre-EMI interest & 5% GST for under-construction flats across 10+ floors.",
     keywords: "construction linked plan calculator, clp calculator, pre emi calculator, slab wise payment calculator, maharera payment schedule, under construction flat calculator, building construction payment plan, pre emi vs full emi calculator",
     category: "FinancialCalculator",
     citation: "Real Estate (Regulation and Development) Act 2016, Section 2(k) & MahaRERA Model Agreement"
   },
   ppf: {
-    name: "PPF Calculator: Public Provident Fund Calculator Online",
-    description: "Calculate your PPF interest returns and maturity corpus using this online Public Provident Fund calculator. Plan your tax-free savings with the latest PPF interest rates of 7.1%.",
+    name: "PPF Calculator 2026: Public Provident Fund 7.1% Tax-Free Returns",
+    description: "Calculate 15-year PPF maturity corpus and tax-free interest at 7.1% p.a. Compare monthly vs annual before-5th-of-month deposits and 5-year extension blocks.",
     keywords: "ppf calculator, public provident fund calculator, ppf calculation, ppf interest rate, ppf online, ppf return calculator",
     category: "InvestmentCalculator",
     citation: "Public Provident Fund Scheme, 2019 & Ministry of Finance Small Savings Gazette Notifications"
   },
   pf: {
-    name: "EPF / PF Calculator: Calculate PF Balance & 8.25% Interest",
-    description: "Calculate your Employee Provident Fund (EPF) balance, monthly employee & employer contribution, and 8.25% annual interest. Estimate total retirement corpus online.",
+    name: "EPF / PF Calculator 2026: Calculate PF Balance & 8.25% Interest Online",
+    description: "Estimate your EPF retirement balance at 8.25% interest rate. Includes Employee 12%, Employer 3.67% EPF + EPS split, annual salary hike & VPF contribution.",
     keywords: "epf calculator, pf calculator, online pf calculator, pf balance calculator, epf interest rate 8.25, provident fund calculator, epf balance check online",
     category: "RetirementCalculator",
     citation: "Employees Provident Funds and Miscellaneous Provisions Act, 1952 (EPFO Notification for 8.25% Interest)"
   },
   sip: {
-    name: "SIP Calculator: Calculate Mutual Fund Returns & Wealth Growth",
-    description: "Free SIP return calculator with visual charts. Calculate expected maturity wealth, returns, and compounding growth for monthly mutual fund SIPs instantly.",
+    name: "SIP Calculator 2026: Mutual Fund Returns, Step-Up SIP & Wealth Chart",
+    description: "Free Mutual Fund SIP calculator with year-by-year compounding charts. Estimate maturity wealth, total invested amount & step-up SIP returns instantly.",
     keywords: "sip calculator, sip return calculator, systematic investment plan, mutual fund sip calculator, sip compounding calculator, sip wealth planner, step up sip",
     category: "InvestmentCalculator",
     citation: "Association of Mutual Funds in India (AMFI) Compound Growth Standards"
   },
   fd: {
-    name: "FD Calculator: Fixed Deposit Interest Calculator Online",
-    description: "Calculate SBI, HDFC, and Post Office Fixed Deposit (FD) interest and maturity amount using our online fixed deposit return calculator with quarterly compounding.",
+    name: "FD Calculator 2026: SBI, HDFC & Post Office Fixed Deposit Interest",
+    description: "Calculate Fixed Deposit maturity value and quarterly compounded interest for SBI, HDFC, ICICI & Post Office FDs. Includes Senior Citizen +0.50% rate comparison.",
     keywords: "fd calculator, fixed deposit calculator, sbi fd calculator, post office fd interest rate, fd compounding calculator",
     category: "SavingsCalculator",
     citation: "Indian Banks Association (IBA) Standard Rules on Quarterly Interest Compounding"
   },
   rd: {
-    name: "RD Calculator: Recurring Deposit Interest & Maturity Calculator",
-    description: "Calculate Post Office, SBI & bank Recurring Deposit (RD) interest earnings and maturity amount with quarterly compounding. 100% free online RD calculator.",
+    name: "RD Calculator 2026: Recurring Deposit Monthly Savings & Maturity",
+    description: "Calculate SBI, HDFC & Post Office Recurring Deposit (RD) maturity amount and interest earned with exact quarterly bank compounding formulas.",
     keywords: "rd calculator, recurring deposit calculator, sbi rd calculator, post office rd calculator, rd interest rate, rd maturity calculator, recurring deposit interest calculator",
     category: "SavingsCalculator",
     citation: "Post Office Recurring Deposit Rules 2019 & RBI Commercial Banking Regulations"
   },
   nps: {
-    name: "National Pension Scheme India Calculator: How to Calculate NPS Pension",
-    description: "Learn how to calculate NPS pension and maturity corpus. Use our National Pension Scheme India calculator to project tax-free lump sum and monthly annuity pension payouts.",
+    name: "NPS Calculator 2026: National Pension Scheme Corpus & Monthly Pension",
+    description: "Calculate NPS Tier-1 retirement corpus, 60% tax-free lumpsum withdrawal, and monthly annuity pension payouts. Includes Section 80CCD(1B) & 80CCD(2) tax savings.",
     keywords: "national pension scheme india calculator, how to calculate nps, how to calculate nps pension, nps calculator, nps calculator online, nps calculation formula, national pension scheme, nps tier 1, nps tier 2, best nps calculator, pension calculator",
     category: "RetirementCalculator",
     citation: "Pension Fund Regulatory and Development Authority (PFRDA) Exit & Withdrawal Guidelines"
   },
   retirement: {
-    name: "Retirement Planner: Pension Planner & Retirement Planning Tools",
-    description: "Plan your financial independence with this free retirement planner. Estimate your required pension corpus and monthly savings adjusted for inflation.",
+    name: "Retirement Planner India: Inflation-Adjusted Corpus & SWP Calculator",
+    description: "Calculate how much corpus you need to retire in India adjusted for 6-7% inflation. Check required monthly SIP and post-retirement SWP drawdown survival.",
     keywords: "retirement planner, pension planner, retirement planning tools, retirement corpus, financial independence retirement, early retirement calculator",
     category: "RetirementCalculator",
     citation: "Indian Life Insurance Council Actuarial Life Expectancy & Inflation Models"
   },
   tax: {
-    name: "Income Tax Calculator FY 2026-27: Old vs New Regime & NPS",
-    description: "Compare Old vs New Tax Regime for FY 2026-27 (AY 2027-28). Features ₹75k standard deduction, zero tax up to ₹12L rebate (87A), and Employer NPS (80CCD(2)).",
+    name: "Income Tax Calculator FY 2026-27: Old vs New Regime (Zero Tax up to ₹12L)",
+    description: "Compare Old vs New Tax Regime for FY 2026-27 (AY 2027-28). Includes ₹75k Standard Deduction, Sec 87A ₹12L zero-tax rebate & Employer NPS 80CCD(2).",
     keywords: "income tax calculator, old vs new tax regime, budget 2025 tax slabs, tax calculator fy 2026-27, section 87a rebate, employer nps deduction 80ccd 2, tax slabs india",
     category: "TaxCalculator",
     citation: "Income Tax Act, 1961 - Sections 115BAC, 87A, 80C, 80CCD(2) & Finance Acts"
   },
   mutualfund: {
-    name: "Mutual Fund Calculator: Lumpsum & SIP Growth Calculator",
+    name: "Mutual Fund Calculator: Lumpsum & SIP CAGR Returns Calculator",
     description: "Estimate your mutual fund returns online. Calculate lumpsum investments and Systematic Investment Plan (SIP) growth based on historical CAGR returns.",
     keywords: "mutual fund calculator, lumpsum mutual fund calculator, mf calculator, mutual fund return calculator, mutual fund cagr, mutual fund growth calculator",
     category: "InvestmentCalculator",
     citation: "SEBI (Mutual Funds) Regulations, 1996 and AMFI Benchmark CAGR Conventions"
   },
   compound: {
-    name: "Compound Interest & Cumulative Calculator India: Daily, Monthly & Yearly",
-    description: "Calculate compound interest and cumulative returns online with daily, monthly, quarterly, or yearly compounding frequencies using our free cumulative calculator.",
+    name: "Compound Interest Calculator India: Daily, Monthly & Yearly Returns",
+    description: "Calculate compound interest and cumulative returns online in Rupees (₹) with daily, monthly, quarterly, or yearly compounding frequencies.",
     keywords: "cumulative calculator, cumulative interest calculator, compound interest calculator, daily compound interest, compound interest formula, compound savings calculator, interest on interest calculator",
     category: "SavingsCalculator",
     citation: "Standard Compound Interest Mathematics & Financial Compounding Formulae"
   },
   stampduty: {
-    name: "Stamp Duty & Registration Calculator India: State-Wise Property Rates",
-    description: "Calculate stamp duty and registration fees across Maharashtra, Karnataka, Delhi, UP, Haryana, Tamil Nadu and all Indian states with women concession discounts.",
+    name: "Stamp Duty & Registration Charges Calculator 2026: All Indian States",
+    description: "Calculate exact property Stamp Duty, Metro Cess & Registration Fee across 15+ Indian states (Maharashtra, Karnataka, Delhi, UP, TN, Gujarat) with female rebates.",
     keywords: "stamp duty calculator, property registration charges, maharashtra stamp duty, stamp duty calculator delhi, stamp duty calculator bangalore, female stamp duty concession",
     category: "RealEstateCalculator",
     citation: "Indian Stamp Act, 1899 & Respective State Stamp & Registration Department Gazette Rules"
   },
   capitalgains: {
-    name: "Property Capital Gains Tax Calculator: Budget 2024 (20% vs 12.5%)",
-    description: "Calculate short-term and long-term capital gains tax on property sale. Compare Budget 2024 Old Regime (20% with CII indexation) vs New Regime (12.5% flat) and Section 54 deductions.",
+    name: "Property Capital Gains Tax Calculator 2026: 20% Indexation vs 12.5%",
+    description: "Compare Budget 2024 Old Regime (20% with CII Indexation) vs New Regime (12.5% flat) for property LTCG tax plus Section 54 / 54EC exemptions.",
     keywords: "property capital gains tax calculator, ltcg on property, budget 2024 property tax, cii cost inflation index, section 54 exemption, capital gains on flat sale",
     category: "TaxCalculator",
     citation: "Section 48, 54 & 112 of Income Tax Act 1961 as amended by Finance (No. 2) Act 2024"
   },
   carpetarea: {
-    name: "RERA Carpet Area Calculator & Land Unit Converter (Sq.Ft to Gaj, Guntha, Acre)",
-    description: "Calculate RERA Net Carpet Area from Super Built-up area with builder loading %. Convert land measurement units across Sq Ft, Sq Mtr, Gaj, Guntha, Bigha, and Acre.",
+    name: "RERA Carpet Area Calculator: Loading % & Sq.Ft to Gaj, Guntha Converter",
+    description: "Convert Super Built-Up Area to RERA Net Carpet Area with exact builder loading %. Instant land converter for Sq.Ft, Gaj, Guntha, Bigha, Kanal & Acres.",
     keywords: "carpet area calculator, rera carpet area, super built up area, loading percentage calculator, sq ft to gaj converter, guntha to sq ft, bigha to sq ft",
     category: "RealEstateCalculator",
     citation: "RERA Act 2016, Section 2(k) Net Usable Floor Area Definition"
   },
   propertytax: {
-    name: "Property Tax Calculator India: Municipal Tax for Mumbai, Bangalore, Delhi, Pune",
+    name: "Property Tax Calculator India: Mumbai BMC, Bangalore BBMP, Delhi MCD",
     description: "Estimate annual municipal property tax online for Mumbai (BMC), Bangalore (BBMP), Delhi (MCD), Pune (PMC), Hyderabad (GHMC), and Chennai (GCC).",
     keywords: "property tax calculator, bmc property tax, bbmp property tax calculator, mcd property tax, pmc property tax, municipal tax calculator india",
     category: "RealEstateCalculator",
     citation: "Municipal Corporation Property Tax Assessment Rules & Unit Area / Capital Value Systems"
   },
   brokerage: {
-    name: "Real Estate Brokerage Commission Calculator: Sale & Rental with GST and TDS",
-    description: "Calculate real estate agent brokerage fees for property sale and rental leases with 18% GST and 5% Section 194H TDS deduction.",
+    name: "Real Estate Brokerage Calculator: Commission %, 18% GST & 5% TDS (194H)",
+    description: "Calculate property sale & rental broker commission (1-2% or 1-month rent) with exact 18% GST and 5% Section 194H TDS deduction breakdown.",
     keywords: "brokerage calculator, real estate commission calculator, property broker commission, section 194h tds brokerage, 18 gst on brokerage",
     category: "RealEstateCalculator",
     citation: "Section 194H of Income Tax Act 1961 & CGST Act 2017 (18% Service Tax on Brokerage)"
@@ -143,14 +143,14 @@ const schemas = {
   },
   reralookup: {
     name: "RERA Project Lookup & State Directory: Verify Builder Compliance & Approvals",
-    description: "Search registered real estate projects across 20+ Indian State RERA portals (MahaRERA, UP RERA, K-RERA). Verify approved floor plans, builder escrow bank accounts, and legal checklists.",
+    description: "Search registered real estate projects across 20+ Indian State RERA portals (MahaRERA, UP RERA, K-RERA, WBRERA). Verify approvals & escrow bank accounts.",
     keywords: "rera lookup, rera project search, maharera project lookup, up rera search, karnataka rera lookup, verify rera registration, rera compliance checklist",
     category: "RealEstateDirectory",
     citation: "Section 4(2)(l)(D) of RERA Act 2016 (Mandatory 70% Project Escrow Account)"
   },
   rentalagreement: {
-    name: "Rental Agreement Generator: Free 11-Month Leave & License Draft Online",
-    description: "Generate customized, legally formatted Indian residential and commercial leave and license agreements. Includes lock-in period, maintenance, deposit, and one-click PDF print.",
+    name: "Free Rental Agreement Generator: 11-Month Leave & License PDF Draft",
+    description: "Generate customized, legally formatted Indian residential & commercial 11-month leave and license agreements with lock-in, deposit & one-click PDF print.",
     keywords: "rental agreement generator, rent agreement draft, leave and license agreement format, 11 month rent agreement format, printable rental agreement pdf",
     category: "LegalDocumentGenerator",
     citation: "Indian Easements Act, 1882 & Registration Act, 1908 (11-Month Lease Conventions)"
@@ -163,11 +163,18 @@ const schemas = {
     citation: "RBI Master Direction on Floating Rate Loans DBOD.No.Dir.BC.107/13.03.00/2011-12 & AMFI Compounding Guidelines"
   },
   rentvsbuy: {
-    name: "True Rent vs Buy Calculator India: Real Estate Opportunity Cost Engine",
+    name: "Rent vs Buy Calculator India 2026: Exact Break-Even & Opportunity Cost",
     description: "Evaluate whether buying a home or renting and investing in equity mutual funds builds more wealth in India. Factors down payment opportunity cost, stamp duty, maintenance, and rent inflation.",
     keywords: "rent vs buy calculator, rent or buy home calculator india, real estate opportunity cost, buy vs rent apartment bangalore mumbai",
     category: "RealEstateCalculator",
     citation: "National Housing Bank (NHB) RESIDEX Data & Long-Term Real Estate vs Equity Returns"
+  },
+  taxarbitrage: {
+    name: "Tax Arbitrage & Capital Gains Optimizer 2026: Salary, Equity & Property",
+    description: "Optimize total annual tax across Salary (Old vs New Regime), Equity STCG (20%) & LTCG (12.5% above ₹1.25L), and Real Estate pre-2024 grandfathering.",
+    keywords: "capital gains tax optimizer, tax arbitrage calculator india, equity stcg 20 ltcg 12.5 calculator, budget 2024 capital gains calculator, property grandfathering tax",
+    category: "TaxCalculator",
+    citation: "Finance (No. 2) Act 2024 & Income Tax Act 1961 Sections 111A, 112A, 112 & 115BAC"
   },
   home: {
     name: "RupeeBuddy: Free Indian Financial & Real Estate Calculators",
@@ -332,7 +339,7 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
             "@type": "SearchAction",
             "target": {
               "@type": "EntryPoint",
-              "urlTemplate": "https://rupeebuddy.in/calculators/{search_term_string}"
+              "urlTemplate": "https://rupeebuddy.in/calculators/{search_term_string}/"
             },
             "query-input": "required name=search_term_string"
           }
@@ -360,49 +367,49 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         {
           "@type": "SiteNavigationElement",
           "name": "Income Tax Calculator",
-          "url": "https://rupeebuddy.in/calculators/income-tax-calculator",
+          "url": "https://rupeebuddy.in/calculators/income-tax-calculator/",
           "description": "Compare Old vs New Tax Regime with NPS and Section 87A rebate"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "SIP Calculator",
-          "url": "https://rupeebuddy.in/calculators/sip-calculator",
+          "url": "https://rupeebuddy.in/calculators/sip-calculator/",
           "description": "Calculate Mutual Fund Systematic Investment Plan returns"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Home Loan EMI Calculator",
-          "url": "https://rupeebuddy.in/calculators/home-loan-emi-calculator",
+          "url": "https://rupeebuddy.in/calculators/home-loan-emi-calculator/",
           "description": "Calculate monthly loan EMIs and interest amortization"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "EPF / PF Calculator",
-          "url": "https://rupeebuddy.in/calculators/epf-calculator",
+          "url": "https://rupeebuddy.in/calculators/epf-calculator/",
           "description": "Calculate EPF balance and 8.25% interest growth"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Stamp Duty Calculator",
-          "url": "https://rupeebuddy.in/calculators/stamp-duty-calculator",
+          "url": "https://rupeebuddy.in/calculators/stamp-duty-calculator/",
           "description": "State-wise property registration and stamp duty calculator"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Financial Guides & Articles",
-          "url": "https://rupeebuddy.in/guides",
+          "url": "https://rupeebuddy.in/guides/",
           "description": "Explore personal finance guides and market strategies"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Editorial Policy",
-          "url": "https://rupeebuddy.in/editorial-policy",
+          "url": "https://rupeebuddy.in/editorial-policy/",
           "description": "Financial Review Standards & Verification Policy"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "About Us",
-          "url": "https://rupeebuddy.in/about-us",
+          "url": "https://rupeebuddy.in/about-us/",
           "description": "About the RupeeBuddy team and mission"
         }
       ]
@@ -425,13 +432,13 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
       "author": {
         "@type": "Organization",
         "name": "RupeeBuddy Research Team",
-        "url": "https://rupeebuddy.in/about-us"
+        "url": "https://rupeebuddy.in/about-us/"
       },
       "reviewedBy": {
         "@type": "Person",
         "name": "RupeeBuddy Financial Review Panel",
         "jobTitle": "Chartered Accountants & Financial Advisors",
-        "sameAs": "https://rupeebuddy.in/editorial-policy"
+        "sameAs": "https://rupeebuddy.in/editorial-policy/"
       },
       "publisher": {
         "@type": "Organization",
@@ -506,7 +513,7 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "@type": "ListItem",
         "position": 2,
         "name": "Stamp Duty & Property Registration",
-        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator"
+        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator/"
       });
       items.push({
         "@type": "ListItem",
@@ -520,13 +527,13 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "@type": "ListItem",
         "position": 2,
         "name": "Stamp Duty & Property Registration",
-        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator"
+        "item": "https://rupeebuddy.in/calculators/stamp-duty-calculator/"
       });
       items.push({
         "@type": "ListItem",
         "position": 3,
         "name": "City Matrix",
-        "item": "https://rupeebuddy.in/stamp-duty"
+        "item": "https://rupeebuddy.in/stamp-duty/"
       });
       items.push({
         "@type": "ListItem",
@@ -539,7 +546,7 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "@type": "ListItem",
         "position": 2,
         "name": "Home Loan EMI Calculator",
-        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator"
+        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator/"
       });
       items.push({
         "@type": "ListItem",
@@ -553,13 +560,13 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "@type": "ListItem",
         "position": 2,
         "name": "Home Loan EMI Calculator",
-        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator"
+        "item": "https://rupeebuddy.in/calculators/home-loan-emi-calculator/"
       });
       items.push({
         "@type": "ListItem",
         "position": 3,
         "name": "Bank Comparison",
-        "item": "https://rupeebuddy.in/home-loan-emi"
+        "item": "https://rupeebuddy.in/home-loan-emi/"
       });
       items.push({
         "@type": "ListItem",
@@ -572,7 +579,7 @@ export function injectCalculatorSchema(calculatorId, category = 'all', articleId
         "@type": "ListItem",
         "position": 2,
         "name": "Financial Guides",
-        "item": "https://rupeebuddy.in/guides"
+        "item": "https://rupeebuddy.in/guides/"
       });
       if (category && category !== 'all') {
         items.push({

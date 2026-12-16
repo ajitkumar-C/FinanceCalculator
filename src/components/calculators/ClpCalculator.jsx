@@ -102,7 +102,7 @@ export default function ClpCalculator({ setResultText }) {
       text += `• Total All-Inclusive Outgo: ${formatINR(results.taxes.totalAllInclusiveCost)}\n`;
     }
 
-    text += `\nCalculate your Construction Linked Plan schedule online at: https://rupeebuddy.in/?calc=clp`;
+    text += `\nCalculate your Construction Linked Plan schedule online at: https://rupeebuddy.in/calculators/construction-linked-plan-calculator/`;
     
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');

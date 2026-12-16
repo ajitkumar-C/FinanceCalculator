@@ -59,7 +59,7 @@ export default function PrepayBattlefield({ setResultText }) {
     text += `• Final SIP Wealth: ${formatINR(results.finalSipCorpus)}\n`;
     text += `• Debt-Free Crossover: Year ${results.crossoverYear || 'N/A'} (SIP exceeds remaining loan!)\n`;
     text += `• Net Wealth Gain vs Prepayment: ${formatINR(results.netSipAdvantage)}\n\n`;
-    text += `Simulate your loan battle here: https://rupeebuddy.in/calculators/loan-prepayment-calculator`;
+    text += `Simulate your loan battle here: https://rupeebuddy.in/calculators/loan-prepayment-calculator/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 

@@ -27,9 +27,9 @@ const calculators = [
   {
     id: 'tax',
     slug: 'income-tax-calculator',
-    name: 'Income Tax Calculator FY 2026-27: Old vs New Regime & NPS',
+    name: 'Income Tax Calculator FY 2026-27: Old vs New Regime (Zero Tax up to ₹12L)',
     shortName: 'Income Tax Calculator',
-    description: 'Compare Old vs New Tax Regime for FY 2026-27 (AY 2027-28). Features ₹75,000 standard deduction, zero tax up to ₹12L rebate (87A), and Employer NPS 80CCD(2).',
+    description: 'Compare Old vs New Tax Regime for FY 2026-27 (AY 2027-28). Includes ₹75k Standard Deduction, Sec 87A ₹12L zero-tax rebate & Employer NPS 80CCD(2).',
     keywords: 'income tax calculator, old vs new tax regime, budget 2025 tax slabs, tax calculator fy 2026-27, section 87a rebate, employer nps deduction 80ccd 2, tax slabs india',
     category: 'TaxCalculator',
     citation: 'Income Tax Act 1961 - Sections 115BAC, 87A, 80C, 80CCD(2) & Finance Acts',
@@ -53,9 +53,9 @@ const calculators = [
   {
     id: 'emi',
     slug: 'home-loan-emi-calculator',
-    name: 'Home Loan EMI Calculator: Personal Loan & Car Loan EMI Calculator',
+    name: 'Home Loan EMI Calculator 2026: SBI, HDFC, ICICI & Personal Loan EMI',
     shortName: 'Home Loan EMI Calculator',
-    description: 'Calculate monthly home loan EMIs, total interest payable, and loan amortization schedules for SBI, HDFC, ICICI, and Axis banks with reducing balance formulas.',
+    description: 'Calculate monthly Home Loan, Car Loan & Personal Loan EMIs in seconds. View exact total interest, principal breakdown & 20-year amortization schedules for SBI, HDFC, ICICI & Axis.',
     keywords: 'home loan emi calculator, emi calculator, car loan emi, personal loan emi, sbi home loan emi, emi calculation formula',
     category: 'FinancialCalculator',
     citation: 'Reserve Bank of India (RBI) Retail Lending Master Directions',
@@ -119,9 +119,9 @@ const calculators = [
   {
     id: 'clp',
     slug: 'construction-linked-plan-calculator',
-    name: 'Construction Linked Plan Calculator: Stage-Wise Payment & Pre-EMI Calculator',
+    name: 'CLP Calculator: Stage-Wise Builder Payment & Pre-EMI Schedule (MahaRERA)',
     shortName: 'CLP & Pre-EMI Calculator',
-    description: 'Calculate stage-wise construction linked payment demands, Pre-EMI monthly interest, and bank loan disbursals for under-construction flats and buildings in Maharashtra (MahaRERA).',
+    description: 'Calculate exact slab-wise Construction Linked Plan (CLP) demands, Pre-EMI interest & 5% GST for under-construction flats across 10+ floors.',
     keywords: 'construction linked plan calculator, clp calculator, pre emi calculator, slab wise payment calculator, maharera payment schedule',
     category: 'FinancialCalculator',
     citation: 'Real Estate (Regulation and Development) Act 2016, Section 2(k) & MahaRERA Milestones',
@@ -159,9 +159,9 @@ const calculators = [
   {
     id: 'pf',
     slug: 'epf-calculator',
-    name: 'EPF / PF Calculator: Calculate PF Balance & 8.25% Interest',
+    name: 'EPF / PF Calculator 2026: Calculate PF Balance & 8.25% Interest Online',
     shortName: 'EPF / PF Calculator',
-    description: 'Calculate your Employee Provident Fund (EPF) balance, monthly employee & employer contribution, and 8.25% annual interest. Estimate total retirement corpus online.',
+    description: 'Estimate your EPF retirement balance at 8.25% interest rate. Includes Employee 12%, Employer 3.67% EPF + EPS split, annual salary hike & VPF contribution.',
     keywords: 'epf calculator, pf calculator, online pf calculator, epf balance check online, epf interest rate 8.25',
     category: 'RetirementCalculator',
     citation: 'Employees Provident Funds and Miscellaneous Provisions Act, 1952',
@@ -249,9 +249,9 @@ const calculators = [
   {
     id: 'rd',
     slug: 'rd-calculator',
-    name: 'RD Calculator: Recurring Deposit Interest & Maturity Calculator',
+    name: 'RD Calculator 2026: Recurring Deposit Monthly Savings & Maturity',
     shortName: 'RD Calculator',
-    description: 'Calculate Post Office, SBI & bank Recurring Deposit (RD) interest earnings and maturity amount with quarterly compounding. 100% free online RD calculator.',
+    description: 'Calculate SBI, HDFC & Post Office Recurring Deposit (RD) maturity amount and interest earned with exact quarterly bank compounding formulas.',
     keywords: 'rd calculator, recurring deposit calculator, sbi rd calculator, post office rd calculator',
     category: 'SavingsCalculator',
     citation: 'Post Office RD Rules 2019 & RBI Commercial Banking Regulations',
@@ -285,9 +285,9 @@ const calculators = [
   {
     id: 'stampduty',
     slug: 'stamp-duty-calculator',
-    name: 'Stamp Duty & Registration Calculator India: State-Wise Property Rates',
+    name: 'Stamp Duty & Registration Charges Calculator 2026: All Indian States',
     shortName: 'Stamp Duty Calculator',
-    description: 'Calculate stamp duty and registration fees across Maharashtra, Karnataka, Delhi, UP, Haryana, Tamil Nadu and all Indian states with women concession discounts.',
+    description: 'Calculate exact property Stamp Duty, Metro Cess & Registration Fee across 15+ Indian states (Maharashtra, Karnataka, Delhi, UP, TN, Gujarat) with female rebates.',
     keywords: 'stamp duty calculator, property registration charges, maharashtra stamp duty, stamp duty calculator bangalore',
     category: 'RealEstateCalculator',
     citation: 'Indian Stamp Act 1899 & Respective State Revenue Department Circulars',
@@ -321,9 +321,9 @@ const calculators = [
   {
     id: 'carpetarea',
     slug: 'carpet-area-calculator',
-    name: 'RERA Carpet Area Calculator & Land Unit Converter (Sq.Ft to Gaj, Guntha, Acre)',
+    name: 'RERA Carpet Area Calculator: Loading % & Sq.Ft to Gaj, Guntha Converter',
     shortName: 'Carpet Area Converter',
-    description: 'Calculate RERA Net Carpet Area from Super Built-up area with builder loading %. Convert land measurement units across Sq Ft, Sq Mtr, Gaj, Guntha, Bigha, and Acre.',
+    description: 'Convert Super Built-Up Area to RERA Net Carpet Area with exact builder loading %. Instant land converter for Sq.Ft, Gaj, Guntha, Bigha, Kanal & Acres.',
     keywords: 'carpet area calculator, rera carpet area, super built up area, loading percentage calculator, sq ft to gaj converter',
     category: 'RealEstateCalculator',
     citation: 'Section 2(k) of Real Estate (Regulation and Development) Act, 2016',
@@ -357,9 +357,9 @@ const calculators = [
   {
     id: 'brokerage',
     slug: 'brokerage-calculator',
-    name: 'Real Estate Brokerage Commission Calculator: Sale & Rental with GST and TDS',
+    name: 'Real Estate Brokerage Calculator: Commission %, 18% GST & 5% TDS (194H)',
     shortName: 'Brokerage & TDS Calculator',
-    description: 'Calculate real estate agent brokerage fees for property sale and rental leases with 18% GST and 5% Section 194H TDS deduction.',
+    description: 'Calculate property sale & rental broker commission (1-2% or 1-month rent) with exact 18% GST and 5% Section 194H TDS deduction breakdown.',
     keywords: 'brokerage calculator, real estate commission calculator, property broker commission, section 194h tds',
     category: 'RealEstateCalculator',
     citation: 'Section 194H Income Tax Act 1961 & CGST Act 2017',
@@ -475,6 +475,28 @@ const calculators = [
       {
         q: 'How does tax deduction under Section 24(b) impact the decision?',
         a: 'Section 24(b) provides up to ₹2 Lakh annual deduction on home loan interest under the Old Tax Regime. However, under the New Tax Regime (which most taxpayers now choose), Section 24(b) deductions for self-occupied properties are not available, tilting the mathematical balance further towards renting and investing.'
+      }
+    ]
+  },
+  {
+    id: 'taxarbitrage',
+    slug: 'tax-arbitrage-optimizer',
+    name: 'Tax Arbitrage & Capital Gains Optimizer 2026: Salary, Equity & Property',
+    shortName: 'Tax Arbitrage Optimizer',
+    description: 'Optimize total annual tax across Salary (Old vs New Regime FY 2026-27), Equity STCG (20%) & LTCG (12.5% above ₹1.25L), and Real Estate pre-2024 indexation grandfathering.',
+    keywords: 'capital gains tax optimizer, tax arbitrage calculator india, equity stcg 20 ltcg 12.5 calculator, budget 2024 capital gains calculator, ltcg tax harvesting 1.25 lakh',
+    category: 'TaxCalculator',
+    citation: 'Finance (No. 2) Act 2024 & Income Tax Act 1961 Sections 111A, 112A, 112 & 115BAC',
+    formula: 'Optimal Total Tax = min(Salary Old, Salary New) + Equity STCG(20%) + Equity LTCG(12.5% > ₹1.25L) + min(Property 20% CII, Property 12.5%)',
+    example: 'On ₹18L salary + ₹2.5L equity LTCG + ₹1Cr property sale: choosing the optimal salary regime, using ₹1.25L LTCG exemption, and picking the lower property grandfathering route saves lakhs in annual tax.',
+    faqs: [
+      {
+        q: 'What are the revised Equity STCG and LTCG tax rates in India?',
+        a: 'Equity Short-Term Capital Gains (held under 12 months) attract 20% tax u/s 111A, while Long-Term Capital Gains above ₹1,25,000 per financial year attract 12.5% tax u/s 112A.'
+      },
+      {
+        q: 'Who is eligible for the 20% CII indexation vs 12.5% property grandfathering rule?',
+        a: 'Resident individuals and HUFs selling land or building acquired before July 23, 2024 can calculate property LTCG tax both ways and pay whichever is lower.'
       }
     ]
   }
@@ -605,6 +627,23 @@ async function prerender() {
   const baseHtml = fs.readFileSync(indexPath, 'utf8');
   const sitemapUrls = [];
 
+  // Helper to apply head title, meta, OG tags, and static canonical cleanly
+  function applyHeadMeta(html, { title, description, keywords, canonicalUrl }) {
+    const safeDesc = (description || '').replace(/"/g, '&quot;');
+    const safeTitle = (title || '').replace(/"/g, '&quot;');
+    let out = html;
+    out = out.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
+    out = out.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${safeDesc}"`);
+    if (keywords) {
+      out = out.replace(/<meta name="keywords" content=".*?"/i, `<meta name="keywords" content="${keywords.replace(/"/g, '&quot;')}"`);
+    }
+    out = out.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    out = out.replace(/<meta property="og:title" content=".*?"/i, `<meta property="og:title" content="${safeTitle}"`);
+    out = out.replace(/<meta property="og:description" content=".*?"/i, `<meta property="og:description" content="${safeDesc}"`);
+    out = out.replace(/<meta property="og:url" content=".*?"/i, `<meta property="og:url" content="${canonicalUrl}"`);
+    return out;
+  }
+
   // Helper to write file in nested directory
   function writeHtmlFile(subPath, htmlContent) {
     const fullDir = path.join(distDir, subPath);
@@ -621,10 +660,10 @@ async function prerender() {
     changefreq: 'weekly'
   });
 
-  // 2. Prerender All 21 Calculators
+  // 2. Prerender All Calculators
   console.log(`📦 Prerendering ${calculators.length} Calculators with rich SEO & schemas...`);
   calculators.forEach(calc => {
-    const canonicalUrl = `${HOST}/calculators/${calc.slug}`;
+    const canonicalUrl = `${HOST}/calculators/${calc.slug}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.9',
@@ -644,13 +683,13 @@ async function prerender() {
       "author": {
         "@type": "Organization",
         "name": "RupeeBuddy Research Team",
-        "url": `${HOST}/about-us`
+        "url": `${HOST}/about-us/`
       },
       "reviewedBy": {
         "@type": "Person",
         "name": "RupeeBuddy Financial Review Panel",
         "jobTitle": "Chartered Accountants & Financial Advisors",
-        "sameAs": `${HOST}/editorial-policy`
+        "sameAs": `${HOST}/editorial-policy/`
       },
       "publisher": {
         "@type": "Organization",
@@ -724,11 +763,12 @@ async function prerender() {
     `;
 
     // Construct full HTML
-    let pageHtml = baseHtml;
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${calc.name} | RupeeBuddy</title>`);
-    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${calc.description}"`);
-    pageHtml = pageHtml.replace(/<meta name="keywords" content=".*?"/i, `<meta name="keywords" content="${calc.keywords}"`);
-    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let pageHtml = applyHeadMeta(baseHtml, {
+      title: `${calc.name} | RupeeBuddy`,
+      description: calc.description,
+      keywords: calc.keywords,
+      canonicalUrl
+    });
 
     // Inject Schemas
     const schemasTag = `
@@ -752,7 +792,7 @@ async function prerender() {
   // 3. Prerender Static Pages
   console.log(`📄 Prerendering ${staticPages.length} Static & Legal/E-E-A-T pages...`);
   staticPages.forEach(p => {
-    const canonicalUrl = `${HOST}/${p.path}`;
+    const canonicalUrl = `${HOST}/${p.path}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.6',
@@ -768,10 +808,11 @@ async function prerender() {
       "inLanguage": "en-IN"
     };
 
-    let pageHtml = baseHtml;
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${p.title}</title>`);
-    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${p.description}"`);
-    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let pageHtml = applyHeadMeta(baseHtml, {
+      title: p.title,
+      description: p.description,
+      canonicalUrl
+    });
     pageHtml = pageHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(webPageSchema)}</script>\n</head>`);
     pageHtml = pageHtml.replace('<div id="root">', `<div id="root"><main style="max-width: 1000px; margin: 0 auto; padding: 24px 16px;"><h1>${p.h1}</h1>${p.content}</main>`);
 
@@ -780,30 +821,33 @@ async function prerender() {
 
   // 4. Prerender Guide Hub & Categories
   console.log(`📚 Prerendering Guide Hub & ${categories.length} Categories...`);
+  const guidesHubUrl = `${HOST}/guides/`;
   sitemapUrls.push({
-    loc: `${HOST}/guides`,
+    loc: guidesHubUrl,
     priority: '0.8',
     changefreq: 'weekly'
   });
 
-  let hubHtml = baseHtml;
-  hubHtml = hubHtml.replace(/<title>.*?<\/title>/i, `<title>Financial Guides & Wealth Library | RupeeBuddy.in</title>`);
-  hubHtml = hubHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="Explore comprehensive personal finance guides covering income tax planning, mutual fund compounding, home loans, and real estate laws in India."`);
-  hubHtml = hubHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${HOST}/guides"`);
+  let hubHtml = applyHeadMeta(baseHtml, {
+    title: 'Financial Guides & Wealth Library | RupeeBuddy.in',
+    description: 'Explore comprehensive personal finance guides covering income tax planning, mutual fund compounding, home loans, and real estate laws in India.',
+    canonicalUrl: guidesHubUrl
+  });
   writeHtmlFile('guides', hubHtml);
 
   categories.forEach(cat => {
-    const canonicalUrl = `${HOST}/guides/${cat.id}`;
+    const canonicalUrl = `${HOST}/guides/${cat.id}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.8',
       changefreq: 'weekly'
     });
 
-    let catHtml = baseHtml;
-    catHtml = catHtml.replace(/<title>.*?<\/title>/i, `<title>${cat.title} | RupeeBuddy.in</title>`);
-    catHtml = catHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${cat.subtitle}"`);
-    catHtml = catHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let catHtml = applyHeadMeta(baseHtml, {
+      title: `${cat.title} | RupeeBuddy.in`,
+      description: cat.subtitle,
+      canonicalUrl
+    });
     writeHtmlFile(`guides/${cat.id}`, catHtml);
   });
 
@@ -812,7 +856,7 @@ async function prerender() {
   console.log(`✍️ Prerendering ${articles.length} Individual Financial Articles...`);
 
   articles.forEach(art => {
-    const canonicalUrl = `${HOST}/guides/${art.id}`;
+    const canonicalUrl = `${HOST}/guides/${art.id}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.8',
@@ -830,7 +874,7 @@ async function prerender() {
       "author": {
         "@type": "Organization",
         "name": "RupeeBuddy Financial Review Panel",
-        "url": `${HOST}/editorial-policy`
+        "url": `${HOST}/editorial-policy/`
       },
       "publisher": {
         "@type": "Organization",
@@ -851,16 +895,17 @@ async function prerender() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
-        { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": `${HOST}/guides` },
-        { "@type": "ListItem", "position": 3, "name": art.category, "item": `${HOST}/guides/${art.category}` },
+        { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": `${HOST}/guides/` },
+        { "@type": "ListItem", "position": 3, "name": art.category, "item": `${HOST}/guides/${art.category}/` },
         { "@type": "ListItem", "position": 4, "name": art.title, "item": canonicalUrl }
       ]
     };
 
-    let artHtml = baseHtml;
-    artHtml = artHtml.replace(/<title>.*?<\/title>/i, `<title>${art.title} | RupeeBuddy Financial Guides</title>`);
-    artHtml = artHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${art.snippet.replace(/"/g, '&quot;')}"`);
-    artHtml = artHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let artHtml = applyHeadMeta(baseHtml, {
+      title: `${art.title} | RupeeBuddy Financial Guides`,
+      description: art.snippet,
+      canonicalUrl
+    });
 
     const schemasTag = `
       <script type="application/ld+json">${JSON.stringify(blogPostingSchema)}</script>
@@ -888,8 +933,8 @@ async function prerender() {
   // 6. Prerender PSEO City Stamp Duty & Bank Home Loan EMI Hubs
   console.log(`🏙️ Prerendering PSEO Stamp Duty Hub & 10 Metropolitan City Pages...`);
 
-  // 6a. Stamp Duty Hub (/stamp-duty)
-  const stampDutyHubUrl = `${HOST}/stamp-duty`;
+  // 6a. Stamp Duty Hub (/stamp-duty/)
+  const stampDutyHubUrl = `${HOST}/stamp-duty/`;
   sitemapUrls.push({
     loc: stampDutyHubUrl,
     priority: '0.9',
@@ -910,7 +955,7 @@ async function prerender() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
-      { "@type": "ListItem", "position": 2, "name": "Stamp Duty & Property Registration", "item": `${HOST}/calculators/stamp-duty-calculator` },
+      { "@type": "ListItem", "position": 2, "name": "Stamp Duty & Property Registration", "item": `${HOST}/calculators/stamp-duty-calculator/` },
       { "@type": "ListItem", "position": 3, "name": "City Stamp Duty Matrix", "item": stampDutyHubUrl }
     ]
   };
@@ -929,7 +974,7 @@ async function prerender() {
             <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
               <h3 style="font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px 0;">${c.name}</h3>
               <p style="font-size: 13px; color: #64748b; margin: 0 0 8px 0;">Male: ${c.maleRate}% | Female: ${c.femaleRate}%</p>
-              <a href="/stamp-duty/${c.id}" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${c.name} Fees →</a>
+              <a href="/stamp-duty/${c.id}/" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${c.name} Fees →</a>
             </div>
           `).join('')}
         </div>
@@ -961,10 +1006,11 @@ async function prerender() {
     </div>
   `;
 
-  let sdHubHtml = baseHtml;
-  sdHubHtml = sdHubHtml.replace(/<title>.*?<\/title>/i, `<title>Stamp Duty & Property Registration Charges Across India (2026) | RupeeBuddy</title>`);
-  sdHubHtml = sdHubHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="Compare property stamp duty rates, registration fee caps, and female buyer concessions across 15 states and top 10 metropolitan cities in India."`);
-  sdHubHtml = sdHubHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${stampDutyHubUrl}"`);
+  let sdHubHtml = applyHeadMeta(baseHtml, {
+    title: 'Stamp Duty & Property Registration Charges Across India (2026) | RupeeBuddy',
+    description: 'Compare property stamp duty rates, registration fee caps, and female buyer concessions across 15 states and top 10 metropolitan cities in India.',
+    canonicalUrl: stampDutyHubUrl
+  });
   sdHubHtml = sdHubHtml.replace('</head>', `
     <script type="application/ld+json">${JSON.stringify(stampDutyHubSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(stampDutyHubBreadcrumb)}</script>
@@ -974,7 +1020,7 @@ async function prerender() {
 
   // 6b. Prerender 10 Individual City Stamp Duty Pages
   Object.values(CITIES_STAMP_DUTY).forEach(city => {
-    const canonicalUrl = `${HOST}/stamp-duty/${city.id}`;
+    const canonicalUrl = `${HOST}/stamp-duty/${city.id}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.9',
@@ -1004,8 +1050,8 @@ async function prerender() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
-        { "@type": "ListItem", "position": 2, "name": "Stamp Duty Calculator", "item": `${HOST}/calculators/stamp-duty-calculator` },
-        { "@type": "ListItem", "position": 3, "name": "City Matrix", "item": `${HOST}/stamp-duty` },
+        { "@type": "ListItem", "position": 2, "name": "Stamp Duty Calculator", "item": `${HOST}/calculators/stamp-duty-calculator/` },
+        { "@type": "ListItem", "position": 3, "name": "City Matrix", "item": `${HOST}/stamp-duty/` },
         { "@type": "ListItem", "position": 4, "name": `${city.name} Stamp Duty`, "item": canonicalUrl }
       ]
     };
@@ -1088,10 +1134,11 @@ async function prerender() {
       </div>
     `;
 
-    let pageHtml = baseHtml;
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${city.metaTitle} | RupeeBuddy</title>`);
-    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${city.metaDesc}"`);
-    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let pageHtml = applyHeadMeta(baseHtml, {
+      title: `${city.metaTitle} | RupeeBuddy`,
+      description: city.metaDesc,
+      canonicalUrl
+    });
     pageHtml = pageHtml.replace('</head>', `
       <script type="application/ld+json">${JSON.stringify(citySchema)}</script>
       <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
@@ -1102,9 +1149,9 @@ async function prerender() {
     writeHtmlFile(`stamp-duty/${city.id}`, pageHtml);
   });
 
-  // 6c. Bank Home Loan EMI Hub (/home-loan-emi)
+  // 6c. Bank Home Loan EMI Hub (/home-loan-emi/)
   console.log(`🏦 Prerendering Bank Home Loan EMI Hub & 8 Top Indian Banks...`);
-  const bankEmiHubUrl = `${HOST}/home-loan-emi`;
+  const bankEmiHubUrl = `${HOST}/home-loan-emi/`;
   sitemapUrls.push({
     loc: bankEmiHubUrl,
     priority: '0.9',
@@ -1125,7 +1172,7 @@ async function prerender() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
-      { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator` },
+      { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator/` },
       { "@type": "ListItem", "position": 3, "name": "Bank Home Loan Comparison Hub", "item": bankEmiHubUrl }
     ]
   };
@@ -1147,7 +1194,7 @@ async function prerender() {
                 <h3 style="font-size: 16px; font-weight: 700; color: ${b.brandColor}; margin: 0 0 6px 0;">${b.shortName}</h3>
                 <p style="font-size: 13px; color: #64748b; margin: 0 0 4px 0;">Rates: <strong>${b.minRate}% - ${b.maxRate}%</strong></p>
                 <p style="font-size: 12px; color: #047857; margin: 0 0 8px 0;">EMI on ₹50L: <strong>${formatINR(standardEmi.emi || standardEmi.monthlyEMI)}/mo</strong></p>
-                <a href="/home-loan-emi/${b.id}" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${b.shortName} EMI →</a>
+                <a href="/home-loan-emi/${b.id}/" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none;">Calculate ${b.shortName} EMI →</a>
               </div>
             `;
           }).join('')}
@@ -1183,10 +1230,11 @@ async function prerender() {
     </div>
   `;
 
-  let bankHubHtml = baseHtml;
-  bankHubHtml = bankHubHtml.replace(/<title>.*?<\/title>/i, `<title>Top Indian Bank Home Loan Comparison & Rates (2026) | RupeeBuddy</title>`);
-  bankHubHtml = bankHubHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="Compare home loan interest rates (EBLR/RLLR), monthly EMIs on ₹50L, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, and Bank of Baroda."`);
-  bankHubHtml = bankHubHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${bankEmiHubUrl}"`);
+  let bankHubHtml = applyHeadMeta(baseHtml, {
+    title: 'Top Indian Bank Home Loan Comparison & Rates (2026) | RupeeBuddy',
+    description: 'Compare home loan interest rates (EBLR/RLLR), monthly EMIs on ₹50L, processing fees, and overdraft schemes across SBI, HDFC, ICICI, Axis, and Bank of Baroda.',
+    canonicalUrl: bankEmiHubUrl
+  });
   bankHubHtml = bankHubHtml.replace('</head>', `
     <script type="application/ld+json">${JSON.stringify(bankEmiHubSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(bankEmiHubBreadcrumb)}</script>
@@ -1196,7 +1244,7 @@ async function prerender() {
 
   // 6d. Prerender 8 Individual Bank Home Loan Pages
   Object.values(BANKS_HOME_LOAN).forEach(bank => {
-    const canonicalUrl = `${HOST}/home-loan-emi/${bank.id}`;
+    const canonicalUrl = `${HOST}/home-loan-emi/${bank.id}/`;
     sitemapUrls.push({
       loc: canonicalUrl,
       priority: '0.9',
@@ -1226,8 +1274,8 @@ async function prerender() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
-        { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator` },
-        { "@type": "ListItem", "position": 3, "name": "Bank Comparison", "item": `${HOST}/home-loan-emi` },
+        { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": `${HOST}/calculators/home-loan-emi-calculator/` },
+        { "@type": "ListItem", "position": 3, "name": "Bank Comparison", "item": `${HOST}/home-loan-emi/` },
         { "@type": "ListItem", "position": 4, "name": `${bank.shortName} Home Loan EMI`, "item": canonicalUrl }
       ]
     };
@@ -1301,10 +1349,11 @@ async function prerender() {
       </div>
     `;
 
-    let pageHtml = baseHtml;
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${bank.metaTitle} | RupeeBuddy</title>`);
-    pageHtml = pageHtml.replace(/<meta name="description" content=".*?"/i, `<meta name="description" content="${bank.metaDesc}"`);
-    pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?"/i, `<link rel="canonical" href="${canonicalUrl}"`);
+    let pageHtml = applyHeadMeta(baseHtml, {
+      title: `${bank.metaTitle} | RupeeBuddy`,
+      description: bank.metaDesc,
+      canonicalUrl
+    });
     pageHtml = pageHtml.replace('</head>', `
       <script type="application/ld+json">${JSON.stringify(bankSchema)}</script>
       <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>

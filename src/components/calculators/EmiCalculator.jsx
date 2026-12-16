@@ -261,10 +261,10 @@ export default function EmiCalculator({ setResultText }) {
             Bank-Wise Home Loan EMI Calculators (2026)
           </h3>
           <a
-            href="/home-loan-emi"
+            href="/home-loan-emi/"
             onClick={(e) => {
               e.preventDefault();
-              window.history.pushState({}, '', '/home-loan-emi');
+              window.history.pushState({}, '', '/home-loan-emi/');
               window.dispatchEvent(new PopStateEvent('popstate'));
             }}
             style={{ fontSize: '12px', fontWeight: '700', color: 'var(--brand-blue)', textDecoration: 'none' }}
@@ -288,10 +288,10 @@ export default function EmiCalculator({ setResultText }) {
           ].map(b => (
             <a
               key={b.id}
-              href={`/home-loan-emi/${b.id}`}
+              href={`/home-loan-emi/${b.id}/`}
               onClick={(e) => {
                 e.preventDefault();
-                window.history.pushState({}, '', `/home-loan-emi/${b.id}`);
+                window.history.pushState({}, '', `/home-loan-emi/${b.id}/`);
                 window.dispatchEvent(new PopStateEvent('popstate'));
               }}
               style={{

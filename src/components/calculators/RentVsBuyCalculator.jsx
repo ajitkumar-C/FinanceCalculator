@@ -60,7 +60,7 @@ export default function RentVsBuyCalculator({ setResultText }) {
     text += `• Buying Net Worth (Home Equity): ${formatINR(results.finalBuyerNetWorth)}\n`;
     text += `• Renting Net Worth (Equity Portfolio): ${formatINR(results.finalRenterNetWorth)}\n`;
     text += `🏆 *Verdict:* ${results.finalWinner === 'BUY' ? 'Buying creates ' + formatINR(results.finalDifference) + ' more net worth' : 'Renting creates ' + formatINR(results.finalDifference) + ' more net worth'}\n\n`;
-    text += `Calculate your rent vs buy decision: https://rupeebuddy.in/calculators/rent-vs-buy-calculator`;
+    text += `Calculate your rent vs buy decision: https://rupeebuddy.in/calculators/rent-vs-buy-calculator/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 

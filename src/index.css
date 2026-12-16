@@ -1099,24 +1099,39 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Print Dossier helpers hidden on screen */
+.print-only-dossier-header,
+.print-only-dossier-footer {
+  display: none;
+}
+
 /* PRINT MEDIA STYLING */
 @media print {
   /* Reset margins and hide screen UI */
   @page {
-    margin: 1.5cm;
+    margin: 1.2cm;
     size: A4 portrait;
   }
 
   body {
     background: white;
     color: black;
-    font-size: 12pt;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-only-dossier-header,
+  .print-only-dossier-footer {
+    display: block !important;
   }
 
   .no-print,
   .app-sidebar,
   .sidebar-overlay,
   .mobile-nav-toggle,
+  .mobile-header-brand,
+  .header-top-nav,
   .ad-container,
   .slider-limits,
   .quick-options-row,
@@ -1138,23 +1153,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .app-header {
-    border: none;
-    box-shadow: none;
-    padding: 0 0 10px 0;
-    border-bottom: 2px solid #000000;
-    margin-bottom: 30px;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    height: auto !important;
-  }
-
-  .header-left {
-    display: flex !important;
-  }
-
-  .logo-section {
-    display: flex !important;
+    display: none !important;
   }
 
   .calculator-wrapper-grid {
@@ -1165,13 +1164,13 @@ h1, h2, h3, h4, h5, h6 {
     border: none;
     box-shadow: none;
     padding: 0;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     page-break-inside: avoid;
   }
 
   /* Keep outputs and values visible */
   .slider-group {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -1185,7 +1184,7 @@ h1, h2, h3, h4, h5, h6 {
     border: none !important;
     background: none !important;
     box-shadow: none !important;
-    font-size: 12pt;
+    font-size: 11pt;
     font-weight: bold;
     color: black !important;
     padding: 0 !important;
@@ -1193,19 +1192,18 @@ h1, h2, h3, h4, h5, h6 {
 
   .slider-value-input-box .slider-number-input {
     color: black !important;
-    font-size: 12pt !important;
+    font-size: 11pt !important;
     font-weight: bold !important;
   }
 
   .slider-value-input-box .input-affix {
     color: black !important;
-    font-size: 12pt !important;
+    font-size: 11pt !important;
     font-weight: bold !important;
   }
 
   .results-panel {
     display: block !important;
-    page-break-before: always;
   }
 
   .output-summary-card {

@@ -30,7 +30,7 @@ export default function CityStampDutyPage({ cityId = null, onNavigate }) {
 
   const handleCopySummary = () => {
     if (!city) return;
-    const text = `${city.name} Property Stamp Duty & Registration Summary\nProperty Value: ${formatINR(propertyPrice)}\nOwnership: ${gender.toUpperCase()}\nStamp Duty: ${formatINR(calcResult.totalStampDuty)} (${calcResult.appliedRate}% + ${city.cessRate}% cess)\nRegistration Fee: ${formatINR(calcResult.registrationFee)}\nTotal Govt Outgo: ${formatINR(calcResult.totalGovtCharges)}\nAll-Inclusive Total: ${formatINR(calcResult.totalPropertyOutgo)}\nCalculated via RupeeBuddy.in: https://rupeebuddy.in/stamp-duty/${city.id}`;
+    const text = `${city.name} Property Stamp Duty & Registration Summary\nProperty Value: ${formatINR(propertyPrice)}\nOwnership: ${gender.toUpperCase()}\nStamp Duty: ${formatINR(calcResult.totalStampDuty)} (${calcResult.appliedRate}% + ${city.cessRate}% cess)\nRegistration Fee: ${formatINR(calcResult.registrationFee)}\nTotal Govt Outgo: ${formatINR(calcResult.totalGovtCharges)}\nAll-Inclusive Total: ${formatINR(calcResult.totalPropertyOutgo)}\nCalculated via RupeeBuddy.in: https://rupeebuddy.in/stamp-duty/${city.id}/`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -45,7 +45,7 @@ export default function CityStampDutyPage({ cityId = null, onNavigate }) {
     text += `• Registration Fee: ${formatINR(calcResult.registrationFee)}\n`;
     text += `• *Total Govt Charges:* ${formatINR(calcResult.totalGovtCharges)}\n`;
     text += `• *All-Inclusive Total:* ${formatINR(calcResult.totalPropertyOutgo)}\n\n`;
-    text += `Calculate property registration for all Indian cities: https://rupeebuddy.in/stamp-duty/${city.id}`;
+    text += `Calculate property registration for all Indian cities: https://rupeebuddy.in/stamp-duty/${city.id}/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -103,7 +103,7 @@ export default function CityStampDutyPage({ cityId = null, onNavigate }) {
             {Object.values(CITIES_STAMP_DUTY).map((c) => (
               <a
                 key={c.id}
-                href={`/stamp-duty/${c.id}`}
+                href={`/stamp-duty/${c.id}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(`stampduty-${c.id}`);
@@ -228,9 +228,9 @@ export default function CityStampDutyPage({ cityId = null, onNavigate }) {
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px', flexWrap: 'wrap' }}>
         <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Home</a>
         <span>/</span>
-        <a href="/calculators/stamp-duty-calculator" onClick={(e) => { e.preventDefault(); onNavigate('stampduty'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Stamp Duty Calculator</a>
+        <a href="/calculators/stamp-duty-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('stampduty'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Stamp Duty Calculator</a>
         <span>/</span>
-        <a href="/stamp-duty" onClick={(e) => { e.preventDefault(); onNavigate('stampduty-hub'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>City Matrix</a>
+        <a href="/stamp-duty/" onClick={(e) => { e.preventDefault(); onNavigate('stampduty-hub'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>City Matrix</a>
         <span>/</span>
         <span style={{ color: 'var(--primary-color)', fontWeight: '700' }}>{city.name}</span>
       </nav>
@@ -609,7 +609,7 @@ export default function CityStampDutyPage({ cityId = null, onNavigate }) {
             .map((c) => (
               <a
                 key={c.id}
-                href={`/stamp-duty/${c.id}`}
+                href={`/stamp-duty/${c.id}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(`stampduty-${c.id}`);

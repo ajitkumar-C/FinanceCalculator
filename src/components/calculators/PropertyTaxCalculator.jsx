@@ -34,7 +34,7 @@ export default function PropertyTaxCalculator({ setResultText }) {
     text += `• Education & State Cess: ${formatINR(results.educationCess)}\n`;
     text += `• *Total Annual Property Tax:* ${formatINR(results.totalAnnualTax)}/year\n`;
     text += `• *Monthly Equivalent:* ${formatINR(results.monthlyTax)}/month\n\n`;
-    text += `Estimate municipal property tax online: https://rupeebuddy.in/?calc=propertytax`;
+    text += `Estimate municipal property tax online: https://rupeebuddy.in/calculators/property-tax-calculator/`;
     
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };

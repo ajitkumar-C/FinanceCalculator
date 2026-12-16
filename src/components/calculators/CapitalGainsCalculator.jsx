@@ -48,7 +48,7 @@ export default function CapitalGainsCalculator({ setResultText }) {
     text += `• Taxable Capital Gain: ${formatINR(results.taxableGainNew)}\n`;
     text += `• Total Tax Payable: ${formatINR(results.totalTaxNew)}\n\n`;
     text += `🏆 *Recommended Option:* ${results.recommendedRegime === 'OLD_WITH_INDEXATION' ? 'Old Regime (Saves ' + formatINR(results.taxSavings) + ')' : 'New Regime (Saves ' + formatINR(results.taxSavings) + ')'}\n\n`;
-    text += `Calculate property capital gains tax online: https://rupeebuddy.in/?calc=capitalgains`;
+    text += `Calculate property capital gains tax online: https://rupeebuddy.in/calculators/capital-gains-tax-calculator/`;
     
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };

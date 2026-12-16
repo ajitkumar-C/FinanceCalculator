@@ -5,11 +5,12 @@ import {
   Building2, Search, X, Calculator, Home, Info, Mail, BookOpen,
   MapPin, Layers, Scale, DollarSign, Key, ShieldCheck, Flame
 } from 'lucide-react';
-import { CALCULATOR_ROUTES } from '../utils/routes';
+import { getCleanPath } from '../utils/routes';
 
 export const calculatorsList = [
   // Financial & Investment Suite
   { id: 'tax', name: 'Income Tax Calculator', desc: 'Compare Old vs New Slab Regime', icon: FileText, category: 'tax' },
+  { id: 'taxarbitrage', name: 'Tax Arbitrage & Capital Gains', desc: 'Salary + Equity STCG/LTCG + Property optimizer', icon: Scale, category: 'tax' },
   { id: 'emi', name: 'EMI Calculator (Home/Car/Personal)', desc: 'Estimate loan payments instantly', icon: Percent, category: 'loan' },
   { id: 'prepay', name: 'Loan Prepayment vs SIP', desc: 'Prepay vs Mutual Fund SIP battle', icon: Flame, category: 'loan' },
   { id: 'eligibility', name: 'Loan Eligibility Calculator', desc: 'FOIR-based eligible loan checker', icon: UserCheck, category: 'loan' },
@@ -155,7 +156,7 @@ export default function Sidebar({
                     return (
                       <li key={calc.id} className="menu-item-wrapper">
                         <a 
-                          href={CALCULATOR_ROUTES[calc.id]?.path || `/?calc=${calc.id}`}
+                          href={getCleanPath({ calc: calc.id })}
                           onClick={(e) => {
                             e.preventDefault();
                             selectCalculator(calc.id);
@@ -190,7 +191,7 @@ export default function Sidebar({
                     return (
                       <li key={calc.id} className="menu-item-wrapper">
                         <a 
-                          href={CALCULATOR_ROUTES[calc.id]?.path || `/?calc=${calc.id}`}
+                          href={getCleanPath({ calc: calc.id })}
                           onClick={(e) => {
                             e.preventDefault();
                             selectCalculator(calc.id);
@@ -220,7 +221,7 @@ export default function Sidebar({
                     return (
                       <li key={calc.id} className="menu-item-wrapper">
                         <a 
-                          href={CALCULATOR_ROUTES[calc.id]?.path || `/?calc=${calc.id}`}
+                          href={getCleanPath({ calc: calc.id })}
                           onClick={(e) => {
                             e.preventDefault();
                             selectCalculator(calc.id);
@@ -250,7 +251,7 @@ export default function Sidebar({
             <ul className="menu-list">
               <li className="menu-item-wrapper">
                 <a 
-                  href="/guides"
+                  href="/guides/"
                   onClick={(e) => {
                     e.preventDefault();
                     selectGuideCategory('all');
@@ -279,7 +280,7 @@ export default function Sidebar({
                 return (
                   <li key={cat.id} className="menu-item-wrapper">
                     <a 
-                      href={`/guides/${cat.id}`}
+                      href={`/guides/${cat.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         selectGuideCategory(cat.id);
@@ -307,7 +308,7 @@ export default function Sidebar({
             <ul className="menu-list">
               <li className="menu-item-wrapper">
                 <a 
-                  href="/about-us"
+                  href="/about-us/"
                   onClick={(e) => {
                     e.preventDefault();
                     selectCalculator('about');
@@ -326,7 +327,7 @@ export default function Sidebar({
               </li>
               <li className="menu-item-wrapper">
                 <a 
-                  href="/editorial-policy"
+                  href="/editorial-policy/"
                   onClick={(e) => {
                     e.preventDefault();
                     selectCalculator('editorial');
@@ -345,7 +346,7 @@ export default function Sidebar({
               </li>
               <li className="menu-item-wrapper">
                 <a 
-                  href="/privacy-policy"
+                  href="/privacy-policy/"
                   onClick={(e) => {
                     e.preventDefault();
                     selectCalculator('privacy');
@@ -364,7 +365,7 @@ export default function Sidebar({
               </li>
               <li className="menu-item-wrapper">
                 <a 
-                  href="/contact-us"
+                  href="/contact-us/"
                   onClick={(e) => {
                     e.preventDefault();
                     selectCalculator('contact');

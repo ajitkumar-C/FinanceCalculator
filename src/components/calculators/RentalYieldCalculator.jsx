@@ -48,7 +48,7 @@ export default function RentalYieldCalculator({ setResultText }) {
     text += `• Total Net Rental Income: ${formatINR(results.totalRentalIncomeCollected)}\n`;
     text += `• *Total Overall Return:* ${formatINR(results.totalReturnOnInvestment)}\n`;
     text += `• *Overall Portfolio CAGR:* ${results.overallCagr}%\n\n`;
-    text += `Calculate property ROI & rental yield online: https://rupeebuddy.in/?calc=rentalyield`;
+    text += `Calculate property ROI & rental yield online: https://rupeebuddy.in/calculators/rental-yield-calculator/`;
     
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };

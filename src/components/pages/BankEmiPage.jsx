@@ -33,7 +33,7 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
 
   const handleCopySummary = () => {
     if (!bank) return;
-    const text = `${bank.name} Home Loan EMI Summary\nLoan Amount: ${formatINR(loanAmount)}\nInterest Rate: ${interestRate}% (${bank.benchmarkRate})\nTenure: ${tenureYears} Years (${tenureYears * 12} Months)\nMonthly EMI: ${formatINR(emiResult.monthlyEMI)}\nTotal Interest: ${formatINR(emiResult.totalInterest)}\nTotal Repayment: ${formatINR(emiResult.totalAmount)}\nCalculated via RupeeBuddy.in: https://rupeebuddy.in/home-loan-emi/${bank.id}`;
+    const text = `${bank.name} Home Loan EMI Summary\nLoan Amount: ${formatINR(loanAmount)}\nInterest Rate: ${interestRate}% (${bank.benchmarkRate})\nTenure: ${tenureYears} Years (${tenureYears * 12} Months)\nMonthly EMI: ${formatINR(emiResult.monthlyEMI)}\nTotal Interest: ${formatINR(emiResult.totalInterest)}\nTotal Repayment: ${formatINR(emiResult.totalAmount)}\nCalculated via RupeeBuddy.in: https://rupeebuddy.in/home-loan-emi/${bank.id}/`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -48,7 +48,7 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
     text += `• *Monthly EMI:* ${formatINR(emiResult.monthlyEMI)}\n`;
     text += `• Total Interest: ${formatINR(emiResult.totalInterest)}\n`;
     text += `• Total Repayment: ${formatINR(emiResult.totalAmount)}\n\n`;
-    text += `Calculate bank-wise home loan EMIs online: https://rupeebuddy.in/home-loan-emi/${bank.id}`;
+    text += `Calculate bank-wise home loan EMIs online: https://rupeebuddy.in/home-loan-emi/${bank.id}/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -108,7 +108,7 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
               return (
                 <a
                   key={b.id}
-                  href={`/home-loan-emi/${b.id}`}
+                  href={`/home-loan-emi/${b.id}/`}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(`bankemi-${b.id}`);
@@ -231,9 +231,9 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px', flexWrap: 'wrap' }}>
         <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Home</a>
         <span>/</span>
-        <a href="/calculators/home-loan-emi-calculator" onClick={(e) => { e.preventDefault(); onNavigate('emi'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>EMI Calculator</a>
+        <a href="/calculators/home-loan-emi-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('emi'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>EMI Calculator</a>
         <span>/</span>
-        <a href="/home-loan-emi" onClick={(e) => { e.preventDefault(); onNavigate('bankemi-hub'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Bank Comparison</a>
+        <a href="/home-loan-emi/" onClick={(e) => { e.preventDefault(); onNavigate('bankemi-hub'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Bank Comparison</a>
         <span>/</span>
         <span style={{ color: 'var(--primary-color)', fontWeight: '700' }}>{bank.name}</span>
       </nav>
@@ -386,7 +386,7 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
               <p style={{ margin: 0, color: 'var(--text-muted)' }}>
                 Compare paying extra EMIs vs investing surplus funds into an equity SIP with our{' '}
                 <a
-                  href="/calculators/loan-prepayment-calculator"
+                  href="/calculators/loan-prepayment-calculator/"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('prepay');
@@ -569,7 +569,7 @@ export default function BankEmiPage({ bankId = null, onNavigate }) {
             .map((b) => (
               <a
                 key={b.id}
-                href={`/home-loan-emi/${b.id}`}
+                href={`/home-loan-emi/${b.id}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(`bankemi-${b.id}`);

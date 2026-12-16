@@ -36,7 +36,7 @@ export default function StampDutyCalculator({ setResultText }) {
     text += `• Registration Fee: ${formatINR(results.registrationFee)}\n`;
     text += `• *Total Govt Charges:* ${formatINR(results.totalGovtCharges)}\n`;
     text += `• *All-Inclusive Total Outgo:* ${formatINR(results.totalPropertyOutgo)}\n\n`;
-    text += `Calculate property stamp duty across all Indian states: https://rupeebuddy.in/?calc=stampduty`;
+    text += `Calculate property stamp duty across all Indian states: https://rupeebuddy.in/calculators/stamp-duty-calculator/`;
     
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
@@ -480,10 +480,10 @@ export default function StampDutyCalculator({ setResultText }) {
             Top Metropolitan City Stamp Duty Calculators (2026)
           </h3>
           <a
-            href="/stamp-duty"
+            href="/stamp-duty/"
             onClick={(e) => {
               e.preventDefault();
-              window.history.pushState({}, '', '/stamp-duty');
+              window.history.pushState({}, '', '/stamp-duty/');
               window.dispatchEvent(new PopStateEvent('popstate'));
             }}
             style={{ fontSize: '12px', fontWeight: '700', color: 'var(--brand-blue)', textDecoration: 'none' }}
@@ -509,10 +509,10 @@ export default function StampDutyCalculator({ setResultText }) {
           ].map(c => (
             <a
               key={c.id}
-              href={`/stamp-duty/${c.id}`}
+              href={`/stamp-duty/${c.id}/`}
               onClick={(e) => {
                 e.preventDefault();
-                window.history.pushState({}, '', `/stamp-duty/${c.id}`);
+                window.history.pushState({}, '', `/stamp-duty/${c.id}/`);
                 window.dispatchEvent(new PopStateEvent('popstate'));
               }}
               style={{

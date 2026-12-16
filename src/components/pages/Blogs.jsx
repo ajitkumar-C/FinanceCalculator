@@ -3,15 +3,7 @@ import {
   ArrowLeft, Search, Clock, ArrowRight, BookOpen, 
   TrendingUp, Percent, Building2, Sunset, FileText, ChevronRight, Sparkles 
 } from 'lucide-react';
-import { newTrendingArticles } from './newTrendingArticles';
-import { latestTrendingPosts } from './latestTrendingPosts';
-import { featuredFinanceArticles } from './featuredFinanceArticles';
-import { topTrendingPostsPart1 } from './topTrendingPostsPart1';
-import { topTrendingPostsPart2 } from './topTrendingPostsPart2';
-import { strategicFinancePosts } from './strategicFinancePosts';
-import { trendingPostsSuitePart1 } from './trendingPostsSuitePart1';
-import { trendingPostsSuitePart2 } from './trendingPostsSuitePart2';
-import { parseRouteFromUrl } from '../../utils/routes';
+import { parseRouteFromUrl, getCleanPath } from '../../utils/routes';
 
 export default function Blogs({ 
   setActiveCalculator, 
@@ -3982,17 +3974,41 @@ export default function Blogs({
     }
   ];
 
-  const articles = [
-    ...trendingPostsSuitePart1,
-    ...trendingPostsSuitePart2,
-    ...strategicFinancePosts,
-    ...topTrendingPostsPart1,
-    ...topTrendingPostsPart2,
-    ...featuredFinanceArticles,
-    ...latestTrendingPosts,
-    ...newTrendingArticles,
+  const [extraArticles, setExtraArticles] = useState([]);
+  const [suitesLoaded, setSuitesLoaded] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.all([
+      import('./trendingPostsSuitePart1'),
+      import('./trendingPostsSuitePart2'),
+      import('./strategicFinancePosts'),
+      import('./topTrendingPostsPart1'),
+      import('./topTrendingPostsPart2'),
+      import('./featuredFinanceArticles'),
+      import('./latestTrendingPosts'),
+      import('./newTrendingArticles')
+    ]).then(([s1, s2, strat, t1, t2, feat, lat, newer]) => {
+      if (!mounted) return;
+      setExtraArticles([
+        ...(s1.trendingPostsSuitePart1 || []),
+        ...(s2.trendingPostsSuitePart2 || []),
+        ...(strat.strategicFinancePosts || []),
+        ...(t1.topTrendingPostsPart1 || []),
+        ...(t2.topTrendingPostsPart2 || []),
+        ...(feat.featuredFinanceArticles || []),
+        ...(lat.latestTrendingPosts || []),
+        ...(newer.newTrendingArticles || [])
+      ]);
+      setSuitesLoaded(true);
+    });
+    return () => { mounted = false; };
+  }, []);
+
+  const articles = useMemo(() => [
+    ...extraArticles,
     ...baseArticles
-  ];
+  ], [extraArticles]);
 
   const categoryMeta = {
     all: {
@@ -4100,7 +4116,7 @@ export default function Blogs({
       setArticleParam(null);
     }
     setSearchTerm('');
-    const cleanUrl = newCat && newCat !== 'all' ? `/guides/${newCat}` : '/guides';
+    const cleanUrl = newCat && newCat !== 'all' ? `/guides/${newCat}/` : '/guides/';
     window.history.pushState({}, '', cleanUrl);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
@@ -4114,12 +4130,12 @@ export default function Blogs({
       const matchesCategory = selectedCategory === 'all' || article.category === selectedCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, articles]);
 
   const activeArticle = useMemo(() => {
     if (!selectedArticleId) return null;
     return articles.find(art => art.id === selectedArticleId);
-  }, [selectedArticleId]);
+  }, [selectedArticleId, articles]);
 
   const handleSelectArticle = (id) => {
     setSelectedArticleId(id);
@@ -4133,7 +4149,7 @@ export default function Blogs({
     if (mainLayout) {
       mainLayout.scrollTop = 0;
     }
-    const cleanUrl = id ? `/guides/${id}` : (selectedCategory && selectedCategory !== 'all' ? `/guides/${selectedCategory}` : '/guides');
+    const cleanUrl = id ? `/guides/${id}/` : (selectedCategory && selectedCategory !== 'all' ? `/guides/${selectedCategory}/` : '/guides/');
     window.history.pushState({}, '', cleanUrl);
   };
 
@@ -4194,7 +4210,7 @@ export default function Blogs({
         metaKeywords.content = `${article.category}, finance guide, ${article.title.toLowerCase()}`;
 
         // Canonical URL
-        const articleCanonical = `https://rupeebuddy.in/guides/${article.id}`;
+        const articleCanonical = `https://rupeebuddy.in/guides/${article.id}/`;
         let canonical = document.querySelector('link[rel="canonical"]');
         if (!canonical) {
           canonical = document.createElement('link');
@@ -4215,8 +4231,8 @@ export default function Blogs({
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rupeebuddy.in/" },
-            { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": "https://rupeebuddy.in/guides" },
-            { "@type": "ListItem", "position": 3, "name": categoryMeta[article.category]?.title || article.category, "item": `https://rupeebuddy.in/guides/${article.category}` },
+            { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": "https://rupeebuddy.in/guides/" },
+            { "@type": "ListItem", "position": 3, "name": categoryMeta[article.category]?.title || article.category, "item": `https://rupeebuddy.in/guides/${article.category}/` },
             { "@type": "ListItem", "position": 4, "name": article.title, "item": articleCanonical }
           ]
         };
@@ -4237,7 +4253,7 @@ export default function Blogs({
           "author": {
             "@type": "Organization",
             "name": "RupeeBuddy Financial Review Panel",
-            "url": "https://rupeebuddy.in/editorial-policy"
+            "url": "https://rupeebuddy.in/editorial-policy/"
           },
           "publisher": {
             "@type": "Organization",
@@ -4284,8 +4300,8 @@ export default function Blogs({
 
       // Canonical URL
       const categoryCanonical = selectedCategory === 'all'
-        ? "https://rupeebuddy.in/guides"
-        : `https://rupeebuddy.in/guides/${selectedCategory}`;
+        ? "https://rupeebuddy.in/guides/"
+        : `https://rupeebuddy.in/guides/${selectedCategory}/`;
       let canonical = document.querySelector('link[rel="canonical"]');
       if (!canonical) {
         canonical = document.createElement('link');
@@ -4303,7 +4319,7 @@ export default function Blogs({
       // Breadcrumb Schema
       const itemList = [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rupeebuddy.in/" },
-        { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": "https://rupeebuddy.in/guides" }
+        { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": "https://rupeebuddy.in/guides/" }
       ];
       if (selectedCategory !== 'all') {
         itemList.push({
@@ -4324,11 +4340,15 @@ export default function Blogs({
       breadcrumbScript.text = JSON.stringify(breadcrumbData, null, 2);
       document.head.appendChild(breadcrumbScript);
     }
-  }, [selectedArticleId, selectedCategory]);
+  }, [selectedArticleId, selectedCategory, articles]);
 
   return (
     <div className="blogs-wrapper">
-      {activeArticle ? (
+      {selectedArticleId && !activeArticle && !suitesLoaded ? (
+        <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)', background: 'var(--bg-card)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+          Loading financial guide...
+        </div>
+      ) : activeArticle ? (
         /* Detailed Article Reader */
         <div className="article-reader-container">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
@@ -4351,7 +4371,7 @@ export default function Blogs({
               </a>
               <ChevronRight size={13} style={{ opacity: 0.6 }} />
               <a 
-                href="/?calc=blogs" 
+                href="/guides/" 
                 onClick={(e) => { e.preventDefault(); handleCategoryChange('all'); }} 
                 style={{ color: 'var(--brand-navy)', textDecoration: 'none', fontWeight: '500' }}
               >
@@ -4359,7 +4379,7 @@ export default function Blogs({
               </a>
               <ChevronRight size={13} style={{ opacity: 0.6 }} />
               <a 
-                href={`/?calc=blogs&category=${activeArticle.category}`} 
+                href={`/guides/${activeArticle.category}/`} 
                 onClick={(e) => { e.preventDefault(); handleCategoryChange(activeArticle.category); }} 
                 style={{ color: 'var(--brand-navy)', textDecoration: 'none', fontWeight: '600', textTransform: 'capitalize' }}
               >
@@ -4408,7 +4428,7 @@ export default function Blogs({
               <p>Launch the corresponding calculator and run your own personalized simulations instantly.</p>
             </div>
             <a 
-              href={`/?calc=${activeArticle.targetCalc}`}
+              href={getCleanPath({ calc: activeArticle.targetCalc })}
               className="article-cta-btn"
               style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               onClick={(e) => {
@@ -4447,7 +4467,7 @@ export default function Blogs({
                   {relatedArticles.map(rel => (
                     <a
                       key={rel.id}
-                      href={`/?calc=blogs&article=${rel.id}`}
+                      href={`/guides/${rel.id}/`}
                       onClick={(e) => { e.preventDefault(); handleSelectArticle(rel.id); }}
                       style={{ textDecoration: 'none', color: 'inherit' }}
                     >
@@ -4506,7 +4526,7 @@ export default function Blogs({
                 Home
               </a>
               <span>/</span>
-              <a href="/?calc=blogs" onClick={(e) => { e.preventDefault(); handleCategoryChange('all'); }}>
+              <a href="/guides/" onClick={(e) => { e.preventDefault(); handleCategoryChange('all'); }}>
                 Financial Guides
               </a>
               {selectedCategory !== 'all' && (
@@ -4598,7 +4618,7 @@ export default function Blogs({
             {filteredArticles.map((article) => (
               <a 
                 key={article.id} 
-                href={`/?calc=blogs&article=${article.id}`}
+                href={`/guides/${article.id}/`}
                 className="guide-summary-card"
                 style={{ textDecoration: 'none', color: 'inherit' }}
                 onClick={(e) => {

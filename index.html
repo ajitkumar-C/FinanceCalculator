@@ -13,7 +13,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RupeeBuddy: Free Indian Financial & Real Estate Calculators</title>
+    <title>RupeeBuddy: Free Indian Financial & Real Estate Calculators (2026)</title>
+    <link rel="canonical" href="https://rupeebuddy.in/" />
     <script>
       (function() {
         var origin = 'https://rupeebuddy.in';
@@ -73,45 +74,50 @@
           'prepay-vs-sip': 'loan-prepayment-calculator',
           'rentvsbuy': 'rent-vs-buy-calculator',
           'rent-vs-buy': 'rent-vs-buy-calculator',
-          'rent-vs-buy-calculator': 'rent-vs-buy-calculator'
+          'rent-vs-buy-calculator': 'rent-vs-buy-calculator',
+          'taxarbitrage': 'tax-arbitrage-optimizer',
+          'tax-arbitrage': 'tax-arbitrage-optimizer',
+          'tax-arbitrage-optimizer': 'tax-arbitrage-optimizer',
+          'capital-gains-optimizer': 'tax-arbitrage-optimizer'
         };
 
         var staticSlugMap = {
-          'about': '/about-us',
-          'about-us': '/about-us',
-          'privacy': '/privacy-policy',
-          'privacy-policy': '/privacy-policy',
-          'contact': '/contact-us',
-          'contact-us': '/contact-us',
-          'editorial': '/editorial-policy',
-          'editorial-policy': '/editorial-policy'
+          'about': '/about-us/',
+          'about-us': '/about-us/',
+          'privacy': '/privacy-policy/',
+          'privacy-policy': '/privacy-policy/',
+          'contact': '/contact-us/',
+          'contact-us': '/contact-us/',
+          'editorial': '/editorial-policy/',
+          'editorial-policy': '/editorial-policy/'
         };
 
         var titles = {
-          home: 'RupeeBuddy: Free Indian Financial & Real Estate Calculators',
-          emi: 'EMI Calculator: Home Loan, Car Loan & Personal Loan EMI Calculator',
-          eligibility: 'Loan Eligibility & FOIR Calculator: Calculate Maximum Borrowing Limit',
-          clp: 'Construction Linked Plan Calculator: Stage-Wise Payment & Pre-EMI Calculator',
-          ppf: 'PPF Calculator: Public Provident Fund Calculator Online',
-          pf: 'EPF / PF Calculator: Calculate PF Balance & 8.25% Interest',
-          sip: 'SIP Calculator: Calculate Mutual Fund Returns & Wealth Growth',
-          fd: 'FD Calculator: Fixed Deposit Interest Calculator Online',
-          rd: 'RD Calculator: Recurring Deposit Interest & Maturity Calculator',
-          nps: 'National Pension Scheme India Calculator: How to Calculate NPS Pension',
-          retirement: 'Retirement Planner: Pension Planner & Retirement Planning Tools',
-          tax: 'Income Tax Calculator FY 2026-27: Old vs New Regime & NPS',
-          mutualfund: 'Mutual Fund Calculator: Lumpsum & SIP Growth Calculator',
-          compound: 'Compound Interest & Cumulative Calculator India: Daily, Monthly & Yearly',
-          stampduty: 'Stamp Duty & Registration Calculator India: State-Wise Property Rates',
-          capitalgains: 'Property Capital Gains Tax Calculator: Budget 2024 (20% vs 12.5%)',
-          carpetarea: 'RERA Carpet Area Calculator & Land Unit Converter (Sq.Ft to Gaj, Guntha, Acre)',
-          propertytax: 'Property Tax Calculator India: Municipal Tax for Mumbai, Bangalore, Delhi, Pune',
-          brokerage: 'Brokerage Commission & Real Estate Agent TDS Calculator India',
-          rentalyield: 'Rental Yield & Property Investment ROI Calculator India',
-          reralookup: 'RERA Project Lookup & State Directory: Verify Builder Compliance & Approvals',
-          rentalagreement: 'Rental Agreement Draft Generator & Stamp Duty Calculator India',
-          prepay: 'Home Loan Prepayment vs SIP Calculator: Prepay vs Invest Battlefield',
-          rentvsbuy: 'True Rent vs Buy Calculator India: Real Estate Opportunity Cost Engine',
+          home: 'RupeeBuddy: Free Indian Financial & Real Estate Calculators (2026)',
+          emi: 'Home Loan EMI Calculator 2026: SBI, HDFC, ICICI & Personal Loan EMI',
+          eligibility: 'Home Loan Eligibility & FOIR Calculator 2026: Check Borrowing Limit',
+          clp: 'CLP Calculator: Stage-Wise Builder Payment & Pre-EMI Schedule (MahaRERA)',
+          ppf: 'PPF Calculator 2026: Public Provident Fund 7.1% Tax-Free Returns',
+          pf: 'EPF / PF Calculator 2026: Calculate PF Balance & 8.25% Interest Online',
+          sip: 'SIP Calculator 2026: Mutual Fund Returns, Step-Up SIP & Wealth Chart',
+          fd: 'FD Calculator 2026: SBI, HDFC & Post Office Fixed Deposit Interest',
+          rd: 'RD Calculator 2026: Recurring Deposit Monthly Savings & Maturity',
+          nps: 'NPS Calculator 2026: National Pension Scheme Corpus & Monthly Pension',
+          retirement: 'Retirement Planner India: Inflation-Adjusted Corpus & SWP Calculator',
+          tax: 'Income Tax Calculator FY 2026-27: Old vs New Regime (Zero Tax up to ₹12L)',
+          mutualfund: 'Mutual Fund Calculator: Lumpsum & SIP CAGR Returns Calculator',
+          compound: 'Compound Interest Calculator India: Daily, Monthly & Yearly Returns',
+          stampduty: 'Stamp Duty & Registration Charges Calculator 2026: All Indian States',
+          capitalgains: 'Property Capital Gains Tax Calculator 2026: 20% Indexation vs 12.5%',
+          carpetarea: 'RERA Carpet Area Calculator: Loading % & Sq.Ft to Gaj, Guntha Converter',
+          propertytax: 'Property Tax Calculator India: Mumbai BMC, Bangalore BBMP, Delhi MCD',
+          brokerage: 'Real Estate Brokerage Calculator: Commission %, 18% GST & 5% TDS (194H)',
+          rentalyield: 'Rental Yield & Property ROI Calculator India: Gross vs Net Returns',
+          reralookup: 'RERA Project Lookup 2026: Verify Builder Approvals Across 20+ States',
+          rentalagreement: 'Free Rental Agreement Generator: 11-Month Leave & License PDF Draft',
+          prepay: 'Home Loan Prepayment vs SIP Calculator: Which Saves More Lakhs?',
+          rentvsbuy: 'Rent vs Buy Calculator India 2026: Exact Break-Even & Opportunity Cost',
+          taxarbitrage: 'Tax Arbitrage & Capital Gains Optimizer 2026: Salary, Equity & Property',
           about: 'About Us | RupeeBuddy',
           privacy: 'Privacy Policy | RupeeBuddy',
           contact: 'Contact Us & Support | RupeeBuddy',
@@ -139,17 +145,31 @@
             var qCategory = params.get('category');
 
             if (qCalc === 'blogs' && qArticle) {
-              canonicalUrl = origin + '/guides/' + encodeURIComponent(qArticle);
+              canonicalUrl = origin + '/guides/' + encodeURIComponent(qArticle) + '/';
               var prettyT = qArticle.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
               pageTitle = prettyT + ' | RupeeBuddy Financial Guides';
             } else if (qCalc === 'blogs' && qCategory && qCategory !== 'all') {
-              canonicalUrl = origin + '/guides/' + encodeURIComponent(qCategory);
+              canonicalUrl = origin + '/guides/' + encodeURIComponent(qCategory) + '/';
               pageTitle = (titles['blogs-' + qCategory] || titles.blogs) + ' | RupeeBuddy';
             } else if (qCalc === 'blogs') {
-              canonicalUrl = origin + '/guides';
+              canonicalUrl = origin + '/guides/';
               pageTitle = titles.blogs + ' | RupeeBuddy';
+            } else if (qCalc === 'stampduty-hub' || qCalc === 'stamp-duty') {
+              canonicalUrl = origin + '/stamp-duty/';
+              pageTitle = 'Stamp Duty & Property Registration Charges India (2026) | RupeeBuddy';
+            } else if (qCalc && qCalc.indexOf('stampduty-') === 0) {
+              var qCity = qCalc.replace('stampduty-', '');
+              canonicalUrl = origin + '/stamp-duty/' + encodeURIComponent(qCity) + '/';
+              pageTitle = 'Stamp Duty in ' + qCity.charAt(0).toUpperCase() + qCity.slice(1) + ' 2026: Male/Female Rates & Registry Fee | RupeeBuddy';
+            } else if (qCalc === 'bankemi-hub' || qCalc === 'home-loan-emi') {
+              canonicalUrl = origin + '/home-loan-emi/';
+              pageTitle = 'Top Indian Bank Home Loan Comparison & Rates (2026) | RupeeBuddy';
+            } else if (qCalc && qCalc.indexOf('bankemi-') === 0) {
+              var qBank = qCalc.replace('bankemi-', '');
+              canonicalUrl = origin + '/home-loan-emi/' + encodeURIComponent(qBank) + '/';
+              pageTitle = qBank.toUpperCase() + ' Home Loan EMI Calculator 2026: Interest Rates & EMI Chart | RupeeBuddy';
             } else if (qCalc && calcSlugMap[qCalc]) {
-              canonicalUrl = origin + '/calculators/' + calcSlugMap[qCalc];
+              canonicalUrl = origin + '/calculators/' + calcSlugMap[qCalc] + '/';
               var rawT = (titles[qCalc] || titles.home);
               pageTitle = rawT.includes('RupeeBuddy') ? rawT : rawT + ' | RupeeBuddy';
             } else if (qCalc && staticSlugMap[qCalc]) {
@@ -163,8 +183,7 @@
           var cSlug = pathname.replace('/calculators/', '').toLowerCase();
           if (calcSlugMap[cSlug]) {
             isValidRoute = true;
-            canonicalUrl = origin + '/calculators/' + calcSlugMap[cSlug];
-            // Find key in titles
+            canonicalUrl = origin + '/calculators/' + calcSlugMap[cSlug] + '/';
             var tKey = Object.keys(calcSlugMap).find(function(k) { return calcSlugMap[k] === calcSlugMap[cSlug]; }) || cSlug;
             var cTitle = titles[tKey] || titles.home;
             pageTitle = cTitle.includes('RupeeBuddy') ? cTitle : cTitle + ' | RupeeBuddy';
@@ -175,13 +194,13 @@
           isValidRoute = true;
           var gRest = pathname.replace(/^\/(guides|blogs)\/?/, '').toLowerCase();
           if (!gRest) {
-            canonicalUrl = origin + '/guides';
+            canonicalUrl = origin + '/guides/';
             pageTitle = titles.blogs + ' | RupeeBuddy';
           } else if (['investment', 'loans', 'realestate', 'retirement', 'tax'].indexOf(gRest) !== -1) {
-            canonicalUrl = origin + '/guides/' + gRest;
+            canonicalUrl = origin + '/guides/' + gRest + '/';
             pageTitle = (titles['blogs-' + gRest] || titles.blogs) + ' | RupeeBuddy';
           } else {
-            canonicalUrl = origin + '/guides/' + gRest;
+            canonicalUrl = origin + '/guides/' + gRest + '/';
             var artPretty = gRest.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
             pageTitle = artPretty + ' | RupeeBuddy Financial Guides';
           }
@@ -190,20 +209,20 @@
         else if (pathname.indexOf('/stamp-duty') === 0) {
           isValidRoute = true;
           var sdRest = pathname.replace(/^\/stamp-duty\/?/, '').toLowerCase();
-          canonicalUrl = origin + (sdRest ? '/stamp-duty/' + sdRest : '/stamp-duty');
+          canonicalUrl = origin + (sdRest ? '/stamp-duty/' + sdRest + '/' : '/stamp-duty/');
           var cityPretty = sdRest ? (sdRest.charAt(0).toUpperCase() + sdRest.slice(1)) : '';
           pageTitle = sdRest 
-            ? 'Stamp Duty in ' + cityPretty + ' 2026: Property Registration Charges | RupeeBuddy'
-            : 'Stamp Duty & Property Registration Charges Across India 2026 | RupeeBuddy';
+            ? 'Stamp Duty in ' + cityPretty + ' 2026: Male/Female Rates & Registry Fee | RupeeBuddy'
+            : 'Stamp Duty & Property Registration Charges India (2026) | RupeeBuddy';
         }
         else if (pathname.indexOf('/home-loan-emi') === 0) {
           isValidRoute = true;
           var hleRest = pathname.replace(/^\/home-loan-emi\/?/, '').toLowerCase();
-          canonicalUrl = origin + (hleRest ? '/home-loan-emi/' + hleRest : '/home-loan-emi');
+          canonicalUrl = origin + (hleRest ? '/home-loan-emi/' + hleRest + '/' : '/home-loan-emi/');
           var bankPretty = hleRest ? hleRest.toUpperCase() : '';
           pageTitle = hleRest
-            ? bankPretty + ' Home Loan EMI Calculator 2026: Rates & Repayment Schedule | RupeeBuddy'
-            : 'Top Indian Bank Home Loan Comparison & Rates 2026 | RupeeBuddy';
+            ? bankPretty + ' Home Loan EMI Calculator 2026: Interest Rates & EMI Chart | RupeeBuddy'
+            : 'Top Indian Bank Home Loan Comparison & Rates (2026) | RupeeBuddy';
         }
         // 5. Check Clean Static URLs (/about-us, /privacy-policy, /contact-us, /editorial-policy)
         else {
@@ -215,13 +234,13 @@
             pageTitle = titles[sKey] || titles.home;
           } else if (calcSlugMap[cleanSingle]) {
             isValidRoute = true;
-            canonicalUrl = origin + '/calculators/' + calcSlugMap[cleanSingle];
+            canonicalUrl = origin + '/calculators/' + calcSlugMap[cleanSingle] + '/';
             var rawT2 = (titles[cleanSingle] || titles.home);
             pageTitle = rawT2.includes('RupeeBuddy') ? rawT2 : rawT2 + ' | RupeeBuddy';
           }
         }
 
-        // 5. Unknown legacy URL detected (old blog paths or spam from previous domain owner)
+        // Unknown legacy URL detected (old blog paths or spam from previous domain owner)
         if (!isValidRoute) {
           var metaRobots = document.createElement('meta');
           metaRobots.name = 'robots';
@@ -234,30 +253,36 @@
           return;
         }
 
-        // Apply page title and canonical tag synchronously
+        // Apply page title and update canonical tag synchronously without duplicates
         document.title = pageTitle;
-        var link = document.createElement('link');
-        link.rel = 'canonical';
-        link.href = canonicalUrl;
-        document.head.appendChild(link);
+        var existingCanonical = document.querySelector('link[rel="canonical"]');
+        if (existingCanonical) {
+          existingCanonical.href = canonicalUrl;
+        } else {
+          var link = document.createElement('link');
+          link.rel = 'canonical';
+          link.href = canonicalUrl;
+          document.head.appendChild(link);
+        }
       })();
     </script>
-    <meta name="description" content="Calculate Home Loan EMI, compare Income Tax Regimes (Old vs New), estimate Mutual Fund SIP returns, PPF growth, EPF balances, and NPS pensions with our free, private tools." />
-    <meta name="keywords" content="rupee buddy, rupeebuddy, finance calculator, emi calculator, sip calculator, income tax calculator, old vs new tax regime, ppf calculator, epf calculator, nps calculator, india finance" />
+    <meta name="description" content="Calculate Home Loan EMI (SBI, HDFC, ICICI), Income Tax FY 2026-27 (Old vs New Regime), Mutual Fund SIP returns, Stamp Duty & RERA Carpet Area with instant interactive charts." />
+    <meta name="keywords" content="rupee buddy, rupeebuddy, emi calculator, sbi home loan emi calculator, sip calculator, income tax calculator, old vs new tax regime, ppf calculator, epf calculator, stamp duty calculator, india finance" />
     <meta name="author" content="RupeeBuddy" />
     <meta name="google-site-verification" content="FI9NBTvzR-BRyMDs21-LqPiuSk_r9iWCETqI59elmWo" />
     
     <!-- Open Graph tags for social sharing -->
-    <meta property="og:title" content="RupeeBuddy: Free Indian Financial & Real Estate Calculators" />
-    <meta property="og:description" content="Calculate Home Loan EMI, compare Income Tax Regimes (Old vs New), estimate Mutual Fund SIP returns, PPF growth, EPF balances, and NPS pensions with our free, private tools." />
+    <meta property="og:title" content="RupeeBuddy: Free Indian Financial & Real Estate Calculators (2026)" />
+    <meta property="og:description" content="Calculate Home Loan EMI, compare Income Tax Regimes (Old vs New), estimate Mutual Fund SIP returns, PPF growth, EPF balances, and state-wise Stamp Duty instantly." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/favicon.svg" />
+    <meta property="og:url" content="https://rupeebuddy.in/" />
+    <meta property="og:image" content="https://rupeebuddy.in/favicon.svg" />
     
     <!-- Twitter/X Card tags -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RupeeBuddy: Free Indian Financial & Real Estate Calculators" />
+    <meta name="twitter:title" content="RupeeBuddy: Free Indian Financial & Real Estate Calculators (2026)" />
     <meta name="twitter:description" content="Calculate Home Loan EMI, compare Income Tax Regimes (Old vs New), estimate Mutual Fund SIP returns, PPF growth, EPF balances, and NPS pensions with our free, private tools." />
-    <meta name="twitter:image" content="/favicon.svg" />
+    <meta name="twitter:image" content="https://rupeebuddy.in/favicon.svg" />
 
     <!-- Static Structured Data for Google Sitelinks & Brand Entity -->
     <script type="application/ld+json">
@@ -278,7 +303,7 @@
             "@type": "SearchAction",
             "target": {
               "@type": "EntryPoint",
-              "urlTemplate": "https://rupeebuddy.in/?calc={search_term_string}"
+              "urlTemplate": "https://rupeebuddy.in/calculators/{search_term_string}/"
             },
             "query-input": "required name=search_term_string"
           }
@@ -299,56 +324,50 @@
         {
           "@type": "SiteNavigationElement",
           "name": "Income Tax Calculator",
-          "url": "https://rupeebuddy.in/?calc=tax",
+          "url": "https://rupeebuddy.in/calculators/income-tax-calculator/",
           "description": "Compare Old vs New Tax Regime with NPS and Section 87A rebate"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "SIP Calculator",
-          "url": "https://rupeebuddy.in/?calc=sip",
+          "url": "https://rupeebuddy.in/calculators/sip-calculator/",
           "description": "Calculate Mutual Fund Systematic Investment Plan returns"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Home Loan EMI Calculator",
-          "url": "https://rupeebuddy.in/?calc=emi",
+          "url": "https://rupeebuddy.in/calculators/home-loan-emi-calculator/",
           "description": "Calculate monthly loan EMIs and interest amortization"
         },
         {
           "@type": "SiteNavigationElement",
-          "name": "EPF / PF Calculator",
-          "url": "https://rupeebuddy.in/?calc=pf",
-          "description": "Calculate EPF balance and 8.25% interest growth"
+          "name": "Bank Home Loan Rates & EMIs",
+          "url": "https://rupeebuddy.in/home-loan-emi/",
+          "description": "Compare SBI, HDFC, ICICI, Axis, PNB and BOB home loan EMIs"
         },
         {
           "@type": "SiteNavigationElement",
-          "name": "RD Calculator",
-          "url": "https://rupeebuddy.in/?calc=rd",
-          "description": "Calculate Recurring Deposit maturity and quarterly interest"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "Stamp Duty & Registration Calculator",
-          "url": "https://rupeebuddy.in/?calc=stampduty",
-          "description": "State-wise property registration and stamp duty calculator"
+          "name": "Stamp Duty & Registration Matrix",
+          "url": "https://rupeebuddy.in/stamp-duty/",
+          "description": "City-wise property registration and stamp duty rates across India"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "Financial Guides & Articles",
-          "url": "https://rupeebuddy.in/?calc=blogs",
-          "description": "Explore personal finance guides and market strategies"
+          "url": "https://rupeebuddy.in/guides/",
+          "description": "Explore 159 personal finance guides and wealth strategies"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "name": "Editorial Policy",
+          "url": "https://rupeebuddy.in/editorial-policy/",
+          "description": "CA-reviewed mathematical verification standards and statutory citations"
         },
         {
           "@type": "SiteNavigationElement",
           "name": "About Us",
-          "url": "https://rupeebuddy.in/?calc=about",
+          "url": "https://rupeebuddy.in/about-us/",
           "description": "About the RupeeBuddy team and mission"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "Contact Us",
-          "url": "https://rupeebuddy.in/?calc=contact",
-          "description": "Contact RupeeBuddy support team"
         }
       ]
     }
@@ -381,8 +400,9 @@
           <h2>Loans & Debt Management Tools</h2>
           <p>Optimize your loan repayments and manage debt efficiently:</p>
           <ul>
-            <li><strong>Home Loan & Personal Loan EMI Calculator:</strong> Calculate Equated Monthly Installments (EMIs), total interest payable, and comprehensive loan amortization schedules.</li>
+            <li><strong>Home Loan & Personal Loan EMI Calculator:</strong> Calculate Equated Monthly Installments (EMIs), total interest payable, and comprehensive loan amortization schedules for SBI, HDFC, ICICI, Axis, PNB, and Bank of Baroda.</li>
             <li><strong>Loan Eligibility & FOIR Calculator:</strong> Calculate maximum borrowing eligibility based on net salary, existing debt EMIs, and banking Fixed Obligation to Income Ratio (FOIR) standards.</li>
+            <li><strong>Loan Prepayment vs SIP Battlefield:</strong> Compare paying extra EMIs vs investing surplus cash into an equity Mutual Fund SIP.</li>
           </ul>
         </section>
 
@@ -391,7 +411,7 @@
           <p>Compare tax liabilities under the Old vs New Tax Regime for FY 2026-27 (AY 2027-28):</p>
           <ul>
             <li><strong>Income Tax Regime Comparison:</strong> Real-time comparison between Old Regime exemptions (Section 80C, 80D, HRA, Home Loan Interest) and New Regime concessional tax slabs with ₹75,000 standard deduction and Section 87A rebate.</li>
-            <li><strong>Property Capital Gains Tax:</strong> Short-term and long-term capital gains tax calculator on property sales, comparing Budget 2024 Old Regime (20% with indexation) vs New Regime (12.5% flat) and Section 54 exemptions.</li>
+            <li><strong>Tax Arbitrage & Capital Gains Optimizer:</strong> Integrated planner covering Salary tax, Equity 20% STCG / 12.5% LTCG, and Property Capital Gains grandfathering.</li>
           </ul>
         </section>
 
@@ -400,19 +420,11 @@
           <p>Dedicated tools for Indian homebuyers, tenants, and property investors:</p>
           <ul>
             <li><strong>Construction Linked Plan (CLP) & Pre-EMI Calculator:</strong> Stage-wise payment milestones, MahaRERA construction demands, and Pre-EMI monthly interest calculations.</li>
-            <li><strong>Stamp Duty & Registration Calculator:</strong> State-wise property registration charges across Maharashtra, Karnataka, Delhi, Uttar Pradesh, Haryana, and Tamil Nadu with female concession rates.</li>
+            <li><strong>Stamp Duty & Registration Calculator:</strong> City- and state-wise property registration charges across Mumbai, Bangalore, Delhi, Pune, Hyderabad, Chennai, Gurgaon, Noida, Kolkata, and Ahmedabad.</li>
             <li><strong>Carpet Area & Land Unit Converter:</strong> Convert super built-up area to RERA carpet area using builder loading %, and convert land units across Sq Ft, Gaj, Guntha, Bigha, and Acres.</li>
-            <li><strong>Rental Yield Calculator:</strong> Gross and net rental yield calculator with 10-year property appreciation forecasting.</li>
-            <li><strong>Municipal Property Tax Calculator:</strong> Estimate municipal property taxes for Mumbai (BMC capital value), Bangalore (BBMP SAS), Delhi (MCD unit area), and Pune (PMC).</li>
-            <li><strong>Brokerage & Commission Calculator:</strong> Property sale and rent brokerage calculator with 18% GST and Section 194H 5% TDS deductions.</li>
-            <li><strong>RERA Project Directory:</strong> State-wise real estate regulatory authority compliance check and builder verification.</li>
-            <li><strong>Rental Agreement Generator:</strong> 11-month residential rent agreement draft generator with stamp duty clauses.</li>
+            <li><strong>Rental Yield & Rent vs Buy Calculators:</strong> Gross/net rental yield and Indian real estate opportunity cost break-even engine.</li>
+            <li><strong>Municipal Property Tax, Brokerage, RERA Directory & Rental Agreement Generator:</strong> Full legal, municipal, and commission suite.</li>
           </ul>
-        </section>
-
-        <section style="margin-bottom: 24px;">
-          <h2>Financial Guides & Wealth Library</h2>
-          <p>In-depth, researched articles covering investment algorithms, algorithmic risk management, tax optimization, retirement planning, loan prepayment strategies, and real estate legal compliance in India.</p>
         </section>
       </main>
     </div>

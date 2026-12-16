@@ -55,7 +55,7 @@ export default function CarpetAreaCalculator({ setResultText }) {
       text += `• Bigha (Pucca): ${conversionResults.bigha} Bigha\n`;
       text += `• Acre: ${conversionResults.acre} Acres\n\n`;
     }
-    text += `Calculate property carpet area and land conversion: https://rupeebuddy.in/?calc=carpetarea`;
+    text += `Calculate property carpet area and land conversion: https://rupeebuddy.in/calculators/carpet-area-calculator/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 

@@ -21,8 +21,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 30000, // Capped at ₹30,000 for properties above ₹30 Lakhs
     femaleConcessionText: '1% concession on stamp duty for individual female buyers (subject to 15-year non-resale condition).',
     description: 'Calculate property stamp duty and registration fees in Mumbai, Navi Mumbai, and Thane under MMRDA limits. Features 1% Metro Cess and statutory ₹30,000 registration fee cap.',
-    metaTitle: 'Stamp Duty in Mumbai 2026: Property Registration Charges & Metro Cess',
-    metaDesc: 'Calculate Mumbai property stamp duty and registration charges for 2026. Includes 1% MMRDA Metro Cess, ₹30,000 registration fee cap, and female buyer concessions.',
+    metaTitle: 'Mumbai Stamp Duty 2026: 6% Male / 5% Female & ₹30K Reg Cap Calculator',
+    metaDesc: 'Calculate Mumbai & Thane property Stamp Duty (5% + 1% Metro Cess) & ₹30,000 Registration Fee Cap for 2026. Instant table for ₹50L–₹3Cr resale & new flats.',
     keyHighlights: [
       'Base stamp duty is 5% for male buyers, plus 1% Metro Cess = 6% total.',
       'Women homebuyers receive 1% rebate (5% total including Metro Cess).',
@@ -61,8 +61,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0, // No cap in Karnataka
     femaleConcessionText: 'Karnataka currently does not offer an additional gender-based stamp duty concession for female buyers.',
     description: 'Calculate Bangalore stamp duty and registration fees online via Kaveri 2.0 guidance. Includes BBMP/BDA urban surcharges, guidance value slabs, and uncapped 1% registration fees.',
-    metaTitle: 'Stamp Duty in Bangalore 2026: BBMP Charges & Kaveri 2.0 Guidance Rates',
-    metaDesc: 'Calculate Bangalore property stamp duty and registration charges for 2026. Includes revised Karnataka guidance values, BBMP urban surcharges, and Kaveri 2.0 calculations.',
+    metaTitle: 'Bangalore Stamp Duty 2026: 5.6% Duty + 1% Registration Fee Calculator',
+    metaDesc: 'Calculate Bangalore property Stamp Duty & Kaveri 2.0 Registration charges for 2026. Covers BBMP urban surcharge, guidance value slabs (₹20L–₹3Cr) & flat fees.',
     keyHighlights: [
       'Standard stamp duty is 5% on properties valued above ₹45 Lakhs in Bangalore urban areas.',
       'Properties priced between ₹21L and ₹45L attract a reduced 3% stamp duty; properties under ₹21L attract 2%.',
@@ -101,8 +101,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'Delhi offers an industry-leading 2% stamp duty concession for female buyers (4% vs 6% for males).',
     description: 'Calculate Delhi property stamp duty and registration charges across MCD and NDMC circles. Features 2% female ownership rebate and Category A to H circle rates.',
-    metaTitle: 'Stamp Duty in Delhi 2026: MCD Property Registration Rates & 2% Female Rebate',
-    metaDesc: 'Calculate Delhi stamp duty and property registration charges for 2026. Learn circle rates for Category A-H properties, MCD transfer duty, and the 2% women buyer concession.',
+    metaTitle: 'Delhi Stamp Duty 2026: 6% Male vs 4% Female & 1% Registration Calculator',
+    metaDesc: 'Calculate Delhi property Stamp Duty & MCD Transfer Duty for 2026. Save ₹2L per ₹1Cr with the 2% women buyer rebate + view ₹30L–₹3Cr registry table.',
     keyHighlights: [
       'Male buyers pay 6% total stamp duty (including 3% MCD transfer duty).',
       'Female buyers pay only 4% total stamp duty, representing substantial savings.',
@@ -141,8 +141,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 30000,
     femaleConcessionText: '1% stamp duty concession for sole female property purchasers in Pune municipal limits.',
     description: 'Calculate Pune and PCMC property stamp duty and registration charges. Includes 1% Pune Metro Rail cess, female concession, and ₹30,000 registration fee cap.',
-    metaTitle: 'Stamp Duty in Pune 2026: PMC & PCMC Registration Charges & Metro Cess',
-    metaDesc: 'Accurate Pune property stamp duty calculator for 2026. Calculate PMC & PCMC charges with 1% Pune Metro Cess, female buyer discounts, and ₹30k registration fee cap.',
+    metaTitle: 'Pune Stamp Duty 2026: 6% PMC/PCMC Rate, Female Rebate & ₹30K Reg Cap',
+    metaDesc: 'Calculate Pune & PCMC Stamp Duty (5% + 1% Metro Cess) & ₹30,000 Registration Cap for 2026. Check exact resale & under-construction flat charges instantly.',
     keyHighlights: [
       'Total stamp duty in PMC and PCMC is 6% for male buyers (5% base + 1% Pune Metro Cess).',
       'Female buyers pay 5% total duty (4% base + 1% Metro Cess).',
@@ -177,8 +177,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'Telangana does not currently offer a dedicated stamp duty discount for female property buyers.',
     description: 'Calculate Hyderabad stamp duty and registration fees for apartments and plots in GHMC, Cyberabad, and HMDA limits. Uses 7.5% composite government charges.',
-    metaTitle: 'Stamp Duty in Hyderabad 2026: GHMC Flat Registration Charges & IGRS Rates',
-    metaDesc: 'Calculate Hyderabad property stamp duty and registration charges for 2026. Covers GHMC, HMDA, and Gachibowli flat registrations with total 7.5% government duties.',
+    metaTitle: 'Hyderabad Stamp Duty 2026: 7.5% Total Duty & GHMC Registration Calculator',
+    metaDesc: 'Calculate Hyderabad & HMDA property Stamp Duty (6%) + Registration Fee (1.5%) = 7.5% total charges for 2026. Instant table for ₹30L to ₹3Cr flats & plots.',
     keyHighlights: [
       'Total government charges in Hyderabad equal 7.5% (4% basic stamp duty + 1.5% transfer duty + 0.5% cess + 1.5% registration fee).',
       'Rates apply uniformly to male, female, and joint owners.',
@@ -212,8 +212,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'Tamil Nadu does not offer a female buyer stamp duty concession.',
     description: 'Calculate Chennai property stamp duty and registration fees via TNREGINET guidelines. Covers Composite Value System for multi-story apartments and villas.',
-    metaTitle: 'Stamp Duty in Chennai 2026: TNREGINET Registration Charges & Composite Value',
-    metaDesc: 'Calculate Chennai property stamp duty and registration charges for 2026. Features the Tamil Nadu composite value system, 7% stamp duty, and 2% registration fees.',
+    metaTitle: 'Chennai Stamp Duty 2026: 7% Stamp Duty + 2% Registration Fee Calculator',
+    metaDesc: 'Calculate Chennai & Tamil Nadu Stamp Duty (7%) + Registration Fee (2%) via TNREGINET composite value rules for 2026. View instant ₹30L–₹3Cr cost chart.',
     keyHighlights: [
       'Standard stamp duty in Chennai is 7% of property market value.',
       'Registration fee is 2% (revised from 4% under the Tamil Nadu composite value regime).',
@@ -248,8 +248,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 50000, // Haryana uses tiered slab up to ₹50,000 max
     femaleConcessionText: 'Haryana grants a 2% stamp duty concession for female buyers in Gurgaon urban areas (5% vs 7%).',
     description: 'Calculate Gurgaon and DLF/Golf Course Road stamp duty and registry charges. Includes 2% female buyer concession and Haryana’s ₹50,000 maximum slab registration cap.',
-    metaTitle: 'Stamp Duty in Gurgaon 2026: MCG Registry Charges & 2% Female Rebate',
-    metaDesc: 'Calculate Gurgaon (Gurugram) property stamp duty and registration fees for 2026. Covers MCG urban areas, 2% women discount, and Haryana tiered registration fee caps.',
+    metaTitle: 'Gurgaon Stamp Duty 2026: 7% Male / 5% Female & ₹50K Reg Cap Calculator',
+    metaDesc: 'Calculate Gurgaon (Gurugram) property Stamp Duty (5% female / 7% male) & ₹50,000 Registration Fee Cap for 2026. Compare MCG urban vs rural registry savings.',
     keyHighlights: [
       'In Gurgaon municipal (urban) limits, male buyers pay 7% stamp duty.',
       'Female buyers pay 5% stamp duty, saving ₹2 Lakhs on a ₹1 Crore flat purchase.',
@@ -284,8 +284,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'UP offers a 1% rebate on up to ₹10 Lakhs of property value for female owners (maximum ₹10,000 benefit).',
     description: 'Calculate Noida, Greater Noida, and Yamuna Expressway property stamp duty and sub-registrar charges under IGRS UP circle rates. Includes 7% base duty and 1% registration fee.',
-    metaTitle: 'Stamp Duty in Noida 2026: Greater Noida Registry Charges & Circle Rates',
-    metaDesc: 'Calculate Noida and Greater Noida property stamp duty and registry fees for 2026. Understand UP 7% stamp duty, 1% registry charges, and authority lease deed rules.',
+    metaTitle: 'Noida Stamp Duty 2026: 7% Duty + 1% Registration Fee & Circle Rate Table',
+    metaDesc: 'Calculate Noida & Greater Noida Stamp Duty (7%) + Registration Charges (1%) = 8% total fees under IGRS UP circle rates for 2026. Includes ₹10K women rebate.',
     keyHighlights: [
       'Standard stamp duty in Noida and Greater Noida is 7% of circle rate or sale agreement value.',
       'Registration fee is an uncapped 1% of property value.',
@@ -320,8 +320,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'West Bengal does not provide a gender-specific stamp duty rebate.',
     description: 'Calculate Kolkata property stamp duty and registration fees under KMC and GMDA circles. Features tiered duty rates for properties above and below ₹1 Crore.',
-    metaTitle: 'Stamp Duty in Kolkata 2026: KMC Property Registration Rates & Slabs',
-    metaDesc: 'Calculate Kolkata property stamp duty and registration charges for 2026. Includes KMC urban rates, post-pandemic duty rationalization, and 1% registration fees.',
+    metaTitle: 'Kolkata Stamp Duty 2026: 5%–6% KMC Rate + 1% Registration Calculator',
+    metaDesc: 'Calculate Kolkata & West Bengal Stamp Duty (5% up to ₹1Cr, 6% above ₹1Cr) + 1% Registration Fee for 2026. Instant ₹30L–₹3Cr flat registry calculator.',
     keyHighlights: [
       'Properties priced up to ₹1 Crore in Kolkata urban areas attract 5% stamp duty.',
       'Properties exceeding ₹1 Crore attract 6% stamp duty.',
@@ -356,8 +356,8 @@ export const CITIES_STAMP_DUTY = {
     registrationCap: 0,
     femaleConcessionText: 'Gujarat offers full 1% basic stamp duty exemption for female property purchasers.',
     description: 'Calculate Ahmedabad and Gandhinagar property stamp duty and registration fees via Garvi Gujarat. Features 1% female buyer exemption and AMC jantri valuation guidelines.',
-    metaTitle: 'Stamp Duty in Ahmedabad 2026: AMC Property Registration Charges & Jantri Rates',
-    metaDesc: 'Calculate Ahmedabad stamp duty and registration charges for 2026. Features Garvi Gujarat e-stamping, 1% female buyer concession, and AMC jantri market valuation.',
+    metaTitle: 'Ahmedabad Stamp Duty 2026: 4.9% Male / 3.9% Female & Jantri Calculator',
+    metaDesc: 'Calculate Ahmedabad & Gujarat Stamp Duty (3.9% female vs 4.9% male) + 1% Registration Fee via Garvi Gujarat Jantri rules for 2026. Save ₹1L per ₹1Cr.',
     keyHighlights: [
       'Base stamp duty for male buyers in Ahmedabad is 4.9% of consideration or Jantri value.',
       'Female buyers pay only 3.9% stamp duty (a full 1% concession).',

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { calculatorsList } from '../Sidebar';
 import { TrendingUp } from 'lucide-react';
-import { CALCULATOR_ROUTES } from '../../utils/routes';
+import { getCleanPath } from '../../utils/routes';
 
 const buttonLabels = {
   tax: 'Compare Tax Savings',
+  taxarbitrage: 'Optimize Capital Gains Tax',
   emi: 'Calculate Loan EMI',
   prepay: 'Launch Prepay Battle',
   eligibility: 'Check Loan Eligibility',
@@ -117,7 +118,7 @@ export default function Dashboard({ setActiveCalculator }) {
           return (
             <a 
               key={calc.id} 
-              href={CALCULATOR_ROUTES[calc.id]?.path || `/?calc=${calc.id}`}
+              href={getCleanPath({ calc: calc.id })}
               className="calc-card"
               style={{ textDecoration: 'none', color: 'inherit' }}
               onClick={(e) => {

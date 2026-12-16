@@ -67,6 +67,7 @@ const ReraLookupTool = React.lazy(() => import('./components/calculators/ReraLoo
 const RentalAgreementGenerator = React.lazy(() => import('./components/calculators/RentalAgreementGenerator'));
 const RentVsBuyCalculator = React.lazy(() => import('./components/calculators/RentVsBuyCalculator'));
 const PrepayBattlefield = React.lazy(() => import('./components/calculators/PrepayBattlefield'));
+const TaxArbitrageCalculator = React.lazy(() => import('./components/calculators/TaxArbitrageCalculator'));
 
 // Lazy load PSEO Hubs & Landing Pages
 const CityStampDutyPage = React.lazy(() => import('./components/pages/CityStampDutyPage'));
@@ -108,7 +109,8 @@ const staticPages = {
 };
 
 const relatedMap = {
-  tax: ['sip', 'ppf', 'capitalgains'],
+  tax: ['taxarbitrage', 'sip', 'capitalgains'],
+  taxarbitrage: ['tax', 'capitalgains', 'sip'],
   emi: ['prepay', 'clp', 'eligibility'],
   prepay: ['emi', 'sip', 'eligibility'],
   eligibility: ['clp', 'emi', 'rentalyield'],
@@ -262,6 +264,8 @@ export default function App() {
         return <RetirementCalculator setResultText={setResultText} />;
       case 'tax':
         return <TaxCalculator setResultText={setResultText} />;
+      case 'taxarbitrage':
+        return <TaxArbitrageCalculator setResultText={setResultText} />;
       case 'mutualfund':
         return <MutualFundCalculator setResultText={setResultText} />;
       case 'compound':
@@ -370,7 +374,7 @@ export default function App() {
                 .filter(c => relatedMap[activeCalc].includes(c.id))
                 .map(calc => {
                   const Icon = calc.icon;
-                  const cleanPath = CALCULATOR_ROUTES[calc.id]?.path || `/?calc=${calc.id}`;
+                  const cleanPath = getCleanPath({ calc: calc.id });
                   return (
                     <a 
                       key={calc.id} 
@@ -411,15 +415,15 @@ export default function App() {
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '14px', fontWeight: '500' }}>
             <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('home'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Home</a>
             <span>•</span>
-            <a href="/about-us" onClick={(e) => { e.preventDefault(); navigateTo('about'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>About Us</a>
+            <a href="/about-us/" onClick={(e) => { e.preventDefault(); navigateTo('about'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>About Us</a>
             <span>•</span>
-            <a href="/editorial-policy" onClick={(e) => { e.preventDefault(); navigateTo('editorial'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none', fontWeight: '600' }}>Editorial Policy & Review Standards</a>
+            <a href="/editorial-policy/" onClick={(e) => { e.preventDefault(); navigateTo('editorial'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none', fontWeight: '600' }}>Editorial Policy & Review Standards</a>
             <span>•</span>
-            <a href="/guides" onClick={(e) => { e.preventDefault(); navigateTo('blogs'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Financial Guides</a>
+            <a href="/guides/" onClick={(e) => { e.preventDefault(); navigateTo('blogs'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Financial Guides</a>
             <span>•</span>
-            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); navigateTo('privacy'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Privacy Policy</a>
+            <a href="/privacy-policy/" onClick={(e) => { e.preventDefault(); navigateTo('privacy'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Privacy Policy</a>
             <span>•</span>
-            <a href="/contact-us" onClick={(e) => { e.preventDefault(); navigateTo('contact'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Contact Us</a>
+            <a href="/contact-us/" onClick={(e) => { e.preventDefault(); navigateTo('contact'); }} style={{ color: 'var(--brand-blue)', textDecoration: 'none' }}>Contact Us</a>
           </div>
           <p style={{ fontWeight: '600', marginBottom: '6px', fontSize: '13px', color: 'var(--text-main)' }}>
             © 2026 RupeeBuddy.in. All Rights Reserved. Built for Indian Taxpayers & Investors 🇮🇳

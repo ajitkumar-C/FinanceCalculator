@@ -6,7 +6,7 @@ import {
   Coins, Lock, CalendarClock, HeartHandshake, Sunset, BookOpen, Flame 
 } from 'lucide-react';
 import { exportToPDF, shareCalculation } from '../utils/pdfExport';
-import { CALCULATOR_ROUTES } from '../utils/routes';
+import { getCleanPath } from '../utils/routes';
 
 export default function Header({ 
   activeCalculatorName, 
@@ -34,7 +34,7 @@ export default function Header({
   }, []);
 
   const handlePrint = () => {
-    exportToPDF();
+    exportToPDF(activeCalculatorName, calculatorResultText);
   };
 
   const handleShare = () => {
@@ -89,6 +89,7 @@ export default function Header({
 
   const taxRetirementTools = [
     { id: 'tax', name: 'Income Tax Calculator', desc: 'Compare Old vs New Slab Regime', icon: FileText },
+    { id: 'taxarbitrage', name: 'Tax Arbitrage & Capital Gains', desc: 'Salary, Equity & Property Optimizer', icon: Scale },
     { id: 'nps', name: 'NPS Pension Calculator', desc: 'Estimate retirement pension corpus', icon: HeartHandshake },
     { id: 'retirement', name: 'Retirement Planner', desc: 'Inflation-adjusted savings target', icon: Sunset }
   ];
@@ -208,7 +209,7 @@ export default function Header({
                   return (
                     <a
                       key={t.id}
-                      href={CALCULATOR_ROUTES[t.id]?.path || `/?calc=${t.id}`}
+                      href={getCleanPath({ calc: t.id })}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateTo(t.id);
@@ -287,7 +288,7 @@ export default function Header({
                   return (
                     <a
                       key={t.id}
-                      href={CALCULATOR_ROUTES[t.id]?.path || `/?calc=${t.id}`}
+                      href={getCleanPath({ calc: t.id })}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateTo(t.id);
@@ -356,7 +357,7 @@ export default function Header({
                   return (
                     <a
                       key={t.id}
-                      href={CALCULATOR_ROUTES[t.id]?.path || `/?calc=${t.id}`}
+                      href={getCleanPath({ calc: t.id })}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateTo(t.id);
@@ -425,7 +426,7 @@ export default function Header({
                   return (
                     <a
                       key={t.id}
-                      href={CALCULATOR_ROUTES[t.id]?.path || `/?calc=${t.id}`}
+                      href={getCleanPath({ calc: t.id })}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateTo(t.id);
@@ -497,7 +498,7 @@ export default function Header({
                   return (
                     <a
                       key={g.id}
-                      href={g.id === 'all' ? '/guides' : `/guides/${g.id}`}
+                      href={g.id === 'all' ? '/guides/' : `/guides/${g.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateToGuideCategory(g.id);

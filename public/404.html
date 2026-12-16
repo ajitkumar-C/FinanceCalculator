@@ -124,11 +124,11 @@
 
       <div class="quick-links">
         Popular Calculators & Standards:
-        <a href="/calculators/income-tax-calculator">Income Tax</a> •
-        <a href="/calculators/home-loan-emi-calculator">Home Loan EMI</a> •
-        <a href="/calculators/sip-calculator">Mutual Fund SIP</a> •
-        <a href="/calculators/stamp-duty-calculator">Stamp Duty</a> •
-        <a href="/editorial-policy">Editorial Policy</a>
+        <a href="/calculators/income-tax-calculator/">Income Tax</a> •
+        <a href="/calculators/home-loan-emi-calculator/">Home Loan EMI</a> •
+        <a href="/calculators/sip-calculator/">Mutual Fund SIP</a> •
+        <a href="/calculators/stamp-duty-calculator/">Stamp Duty</a> •
+        <a href="/editorial-policy/">Editorial Policy</a>
       </div>
     </div>
 
@@ -136,33 +136,35 @@
       (function() {
         var path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
         var cleanRedirectMap = {
-          'tax': '/calculators/income-tax-calculator',
-          'income-tax': '/calculators/income-tax-calculator',
-          'emi': '/calculators/home-loan-emi-calculator',
-          'sip': '/calculators/sip-calculator',
-          'ppf': '/calculators/ppf-calculator',
-          'pf': '/calculators/epf-calculator',
-          'clp': '/calculators/construction-linked-plan-calculator',
-          'stampduty': '/calculators/stamp-duty-calculator',
-          'capitalgains': '/calculators/capital-gains-tax-calculator',
-          'carpetarea': '/calculators/carpet-area-calculator',
-          'propertytax': '/calculators/property-tax-calculator',
-          'brokerage': '/calculators/brokerage-calculator',
-          'rentalyield': '/calculators/rental-yield-calculator',
-          'reralookup': '/calculators/rera-project-lookup',
-          'rentalagreement': '/calculators/rental-agreement-generator',
-          'prepay': '/calculators/loan-prepayment-calculator',
-          'loan-prepayment': '/calculators/loan-prepayment-calculator',
-          'prepay-vs-sip': '/calculators/loan-prepayment-calculator',
-          'rentvsbuy': '/calculators/rent-vs-buy-calculator',
-          'rent-vs-buy': '/calculators/rent-vs-buy-calculator',
-          'stamp-duty': '/stamp-duty',
-          'home-loan-emi': '/home-loan-emi',
-          'about': '/about-us',
-          'privacy': '/privacy-policy',
-          'contact': '/contact-us',
-          'editorial': '/editorial-policy',
-          'blogs': '/guides'
+          'tax': '/calculators/income-tax-calculator/',
+          'income-tax': '/calculators/income-tax-calculator/',
+          'emi': '/calculators/home-loan-emi-calculator/',
+          'sip': '/calculators/sip-calculator/',
+          'ppf': '/calculators/ppf-calculator/',
+          'pf': '/calculators/epf-calculator/',
+          'clp': '/calculators/construction-linked-plan-calculator/',
+          'stampduty': '/calculators/stamp-duty-calculator/',
+          'capitalgains': '/calculators/capital-gains-tax-calculator/',
+          'carpetarea': '/calculators/carpet-area-calculator/',
+          'propertytax': '/calculators/property-tax-calculator/',
+          'brokerage': '/calculators/brokerage-calculator/',
+          'rentalyield': '/calculators/rental-yield-calculator/',
+          'reralookup': '/calculators/rera-project-lookup/',
+          'rentalagreement': '/calculators/rental-agreement-generator/',
+          'prepay': '/calculators/loan-prepayment-calculator/',
+          'loan-prepayment': '/calculators/loan-prepayment-calculator/',
+          'prepay-vs-sip': '/calculators/loan-prepayment-calculator/',
+          'rentvsbuy': '/calculators/rent-vs-buy-calculator/',
+          'rent-vs-buy': '/calculators/rent-vs-buy-calculator/',
+          'taxarbitrage': '/calculators/tax-arbitrage-optimizer/',
+          'tax-arbitrage': '/calculators/tax-arbitrage-optimizer/',
+          'stamp-duty': '/stamp-duty/',
+          'home-loan-emi': '/home-loan-emi/',
+          'about': '/about-us/',
+          'privacy': '/privacy-policy/',
+          'contact': '/contact-us/',
+          'editorial': '/editorial-policy/',
+          'blogs': '/guides/'
         };
 
         if (cleanRedirectMap[path]) {

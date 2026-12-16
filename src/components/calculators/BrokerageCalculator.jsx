@@ -48,7 +48,7 @@ export default function BrokerageCalculator({ setResultText }) {
       text += `• TDS Deduction (5% u/s 194H): -${formatINR(results.tdsAmount)}\n`;
     }
     text += `• *Net In-Hand Payable to Broker:* ${formatINR(results.netPayableToBroker)}\n\n`;
-    text += `Calculate real estate commission, GST & TDS online: https://rupeebuddy.in/?calc=brokerage`;
+    text += `Calculate real estate commission, GST & TDS online: https://rupeebuddy.in/calculators/brokerage-calculator/`;
     
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
