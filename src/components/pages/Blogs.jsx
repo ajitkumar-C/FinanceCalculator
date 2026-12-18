@@ -874,11 +874,37 @@ export default function Blogs({
       ctaText: 'Calculate RD Maturity',
       content: (
         <div>
-          <p>A Recurring Deposit (RD) is a disciplined saving tool that allows you to deposit a fixed amount monthly, earning interest rates comparable to Fixed Deposits.</p>
-          <h2>RD Compounding Standards</h2>
-          <p>Unlike regular monthly compound equations, Indian banks calculate RD interest using <strong>quarterly compounding</strong>. The interest is computed on each monthly installment based on the remaining months until maturity.</p>
-          <h3>Taxability of RD Interest</h3>
-          <p>Interest earned on RDs is fully taxable under your income slabs as "Income from Other Sources". Banks deduct TDS (Tax Deducted at Source) at 10% if the total interest across FDs and RDs in a bank exceeds ₹40,000 (₹50,000 for senior citizens) in a fiscal year.</p>
+          <p>A <strong>Recurring Deposit (RD)</strong> is one of India&apos;s simplest fixed-income savings instruments for salaried earners, freelancers, and students who want guaranteed bank-backed returns from monthly contributions without locking up a lump sum on Day 1.</p>
+
+          <h2>RD Compounding Standards in Indian Banks</h2>
+          <p>Even though you deposit installments every month, scheduled commercial banks and India Post compute RD interest using <strong>quarterly compounding</strong> (at the end of March, June, September, and December). Each monthly installment earns compounded interest only for the exact number of quarters it stays deposited until maturity.</p>
+          <ul>
+            <li><strong>Standard Maturity Formula:</strong> M = R × [(1 + i)^n − 1] / [1 − (1 + i)^(−1/3)], where <em>R</em> is the monthly deposit, <em>i = r / 400</em> is the quarterly interest rate, and <em>n</em> is the number of quarters.</li>
+            <li><strong>Deposit Insurance Safety:</strong> Bank RDs carry DICGC insurance up to <strong>₹5,00,000</strong> per depositor per bank (combining savings, FD, and RD balances), whereas Post Office 5-Year RDs carry a 100% sovereign guarantee from the Government of India.</li>
+            <li><strong>Typical Tenures:</strong> Banks offer flexible RD tenures from 6 months up to 10 years, with senior citizens typically receiving an extra 0.50% p.a. over card rates.</li>
+          </ul>
+
+          <h2>Real-World Calculation Example: ₹10,000/Month RD</h2>
+          <p>Suppose you invest <strong>₹10,000 per month</strong> for <strong>3 years (36 installments)</strong> at <strong>7.00% p.a.</strong> compounded quarterly:</p>
+          <ul>
+            <li><strong>Total Principal Deposited:</strong> ₹10,000 × 36 = <strong>₹3,60,000</strong></li>
+            <li><strong>Approximate Maturity Value:</strong> <strong>₹4,01,570</strong></li>
+            <li><strong>Total Guaranteed Interest Earned:</strong> <strong>₹41,570</strong></li>
+          </ul>
+          <p>Compared to leaving ₹10,000/month in a regular 3.0% savings account, an RD at 7.0% generates over ₹23,000 in extra risk-free interest over 3 years.</p>
+
+          <h2>RD vs Mutual Fund SIP vs Sweep-In FD</h2>
+          <p>Choose an RD when your goal horizon is <strong>6 months to 3 years</strong> (such as an annual insurance premium, vacation, or emergency reserve top-up) where zero market volatility matters more than beating inflation. For horizons beyond 5 years, equity SIPs typically outperform post-tax RD yields, whereas for flexible emergency reserves, an Auto-Sweep FD avoids lock-in penalties on premature breakage.</p>
+
+          <h3>Taxability, TDS Thresholds &amp; Premature Closure Penalties</h3>
+          <p>Interest earned on RDs is fully taxable under your income slab as <strong>&quot;Income from Other Sources&quot;</strong>—there is no Section 80C deduction on standard bank RDs. Banks deduct <strong>10% TDS</strong> if aggregate interest across all FDs and RDs in that bank exceeds <strong>₹40,000</strong> in a financial year (<strong>₹50,000</strong> for resident senior citizens). Eligible low-income depositors can submit <strong>Form 15G / 15H</strong> at the start of the financial year to prevent TDS deduction. Closing an RD early usually reduces the applicable interest rate by 0.50% to 1.00% for the actual period held.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <ul>
+            <li><strong>Can I miss an RD monthly installment?</strong> Most banks charge a small penalty per ₹100 per month of delay, and 4–6 consecutive missed installments can lead to automatic account closure.</li>
+            <li><strong>Are senior citizen extra interest rates available on RDs?</strong> Yes, most public and private banks offer an additional 0.25% to 0.50% p.a. on regular bank RDs for senior citizens.</li>
+            <li><strong>Is Post Office RD better than bank RD?</strong> India Post offers a fixed 5-year RD backed by sovereign guarantee, making it attractive for ultra-conservative savers, while bank RDs provide flexible 6–36 month tenures.</li>
+          </ul>
         </div>
       )
     },

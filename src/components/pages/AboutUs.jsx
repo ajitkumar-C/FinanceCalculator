@@ -13,7 +13,7 @@ export default function AboutUs({ setActiveCalculator }) {
         Personal finance in India can be complicated. With shifting income tax structures (Old vs New regimes), multi-faceted statutory schemes (like PPF, EPF, and NPS), and a booming mutual fund market (SIPs and lumpsum deposits), making commercial decisions is overwhelming. 
       </p>
       <p>
-        We noticed that many online calculators are cluttered with ads, require entering personal mobile numbers that lead to aggressive telemarketing calls, or push users towards purchasing third-party financial products. We created RupeeBuddy.in to provide a clean, visual-first platform where you can drag sliders, watch wealth grow, and export reports instantly with <strong>100% privacy</strong>.
+        We noticed that many online calculators are cluttered with intrusive pop-ups, require entering personal mobile numbers that lead to aggressive telemarketing calls, or push users towards purchasing third-party financial products. We created RupeeBuddy.in to provide a clean, visual-first platform supported by non-intrusive display advertising, where you can drag sliders, watch wealth grow, and export reports instantly with <strong>100% privacy</strong>.
       </p>
 
       <h3>Our Core Pillars</h3>

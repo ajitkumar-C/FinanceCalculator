@@ -538,28 +538,28 @@ const staticPages = [
     title: 'About Us | RupeeBuddy.in - Free Indian Financial Tools',
     description: 'Learn about RupeeBuddy.in. Our mission is to provide clean, interactive, math-driven personal finance calculators with 100% data privacy.',
     h1: 'About Us - RupeeBuddy.in',
-    content: '<p>RupeeBuddy.in provides free, private, client-side financial and real estate calculators designed specifically for Indian taxpayers, homebuyers, and retail investors.</p>'
+    content: '<p>RupeeBuddy.in provides free, private, client-side financial and real estate calculators designed specifically for Indian taxpayers, homebuyers, and retail investors.</p><p>Unlike lead-generation portals that demand mobile numbers or push telemarketing calls, RupeeBuddy executes all calculations strictly inside your browser with transparent formulas aligned to FY 2026-27 tax slabs, RBI guidelines, and RERA norms.</p><p>Explore our <a href="/editorial-policy/">Editorial Policy</a>, <a href="/privacy-policy/">Privacy Policy</a>, or reach out via <a href="/contact-us/">Contact Us</a>.</p>'
   },
   {
     path: 'editorial-policy',
     title: 'Editorial Policy & Financial Standards | RupeeBuddy.in',
-    description: 'RupeeBuddy editorial guidelines, mathematical verification protocols, and statutory citation framework vetted by Chartered Accountants and SEBI RIAs.',
+    description: 'RupeeBuddy editorial guidelines, mathematical verification protocols, and statutory citation framework.',
     h1: 'RupeeBuddy Editorial Policy & Financial Standards',
-    content: '<p>Every financial formula, tax slab computation, and real estate legal guideline on RupeeBuddy is vetted by practicing Chartered Accountants (FCA/ACA) and SEBI-Registered Investment Advisors.</p>'
+    content: '<p>Every financial formula, income tax slab model, banking compounding equation, and real estate stamp duty guideline on RupeeBuddy.in is structured around official statutory sources including the Income Tax Act 1961 (Finance Act provisions), RBI Master Directions, EPFO circulars, and RERA 2016 guidelines.</p><p>All calculators enforce 100% client-side computation with zero login walls and zero builder or bank commission bias. Report discrepancies anytime at <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or our <a href="/contact-us/">Contact Us</a> page.</p>'
   },
   {
     path: 'privacy-policy',
     title: 'Privacy Policy | RupeeBuddy.in',
-    description: 'Read our privacy policy. We commit to a zero-data-collection policy for all our financial calculator tools. Your data remains on your local browser.',
-    h1: 'Privacy Policy',
-    content: '<p>RupeeBuddy enforces 100% client-side privacy. All calculations run strictly inside your browser. No financial data, income numbers, or loan amounts are transmitted to any server.</p>'
+    description: 'Read our privacy policy covering 100% client-side calculator privacy, Google Analytics, and Google AdSense cookie and personalization opt-out disclosures.',
+    h1: 'Privacy Policy - RupeeBuddy.in',
+    content: '<p><strong>Last Updated:</strong> December 18, 2026.</p><p>RupeeBuddy.in enforces a strict zero-data-collection policy for calculator inputs: all calculations run strictly inside your browser and are never saved on our servers.</p><h2>Google Analytics &amp; Advertising Cookies (Google AdSense)</h2><p>We use Google Analytics to analyze aggregate traffic trends and Google AdSense as a third-party vendor to serve ads. Google and its partners use cookies to serve ads based on your prior visits to RupeeBuddy.in or other websites.</p><p>You may opt out of personalized advertising via <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>, and review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.</p><p>Questions? Contact <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or visit our <a href="/contact-us/">Contact Us</a> page.</p>'
   },
   {
     path: 'contact-us',
     title: 'Contact Us & Support | RupeeBuddy.in',
     description: 'Get in touch with the RupeeBuddy team for inquiries, feature requests, or calculator feedback.',
     h1: 'Contact Us & Support',
-    content: '<p>Reach out to the RupeeBuddy engineering and editorial team at contact@rupeebuddy.in for calculator feedback, partnership inquiries, or feature suggestions.</p>'
+    content: '<p>Have questions, formula feedback, or partnership inquiries? Use the interactive contact form on this page or reach our support team directly at <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a>.</p><p><strong>Support Hours:</strong> Monday to Friday, 9:00 AM – 6:00 PM IST. We aim to respond within 24–48 business hours.</p>'
   }
 ];
 

@@ -491,6 +491,28 @@ export const trendingPostsSuitePart2 = [
             </tbody>
           </table>
         </div>
+
+        <h2>Why NSC Beats Bank Tax-Saver FDs on Net Effective Yield</h2>
+        <p>A subtle but crucial tax rule makes <strong>National Savings Certificate (NSC)</strong> outperform regular 5-Year Bank Tax-Saver FDs under the <strong>Old Tax Regime</strong>:</p>
+        <ul>
+          <li><strong>Reinvested Interest Gets Extra 80C Credit:</strong> In NSC, interest earned during Years 1 through 4 is automatically reinvested and treated as a fresh Section 80C contribution (within your overall ₹1.50 Lakh annual 80C ceiling). In a Bank Tax-Saver FD or Post Office Time Deposit, annual interest is paid out or taxed annually with <em>no</em> additional 80C shield.</li>
+          <li><strong>No TDS Deduction Surprise:</strong> India Post does not deduct TDS on NSC or POTD payouts, saving conservative retirees from chasing Form 15G/15H filings or waiting for ITR refunds. (Note: Interest remains taxable at your slab rate in your annual ITR filing under &quot;Income from Other Sources&quot;.)</li>
+        </ul>
+
+        <h2>Worked Example: ₹1,50,000 Investment Over 5 Years</h2>
+        <p>Assuming an investor deposits ₹1,50,000 under Section 80C at ~7.70% p.a. (NSC annual compounding) vs ~7.50% p.a. (Post Office 5-Yr TD quarterly compounding paid annually):</p>
+        <ul>
+          <li><strong>NSC Maturity Value (5 Years):</strong> ≈ <strong>₹2,17,355</strong> (total accrued interest ₹67,355; Years 1–4 interest eligible for 80C reinvestment credit if 80C limit has headroom).</li>
+          <li><strong>Post Office 5-Yr TD:</strong> Pays ~₹11,570 each year directly into your PO Savings Account, ideal if you specifically need <strong>annual cash flow</strong> rather than a cumulative payout at year 5.</li>
+          <li><strong>Bank 5-Year Tax-Saver FD:</strong> Best suited when a senior citizen qualifies for an extra +0.50% to +0.75% bank senior-citizen spread (often pushing card rates to 7.75%–8.00%), since Post Office POTD and NSC do not offer a separate senior citizen markup.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Can I break NSC or a 5-Year Tax-Saver FD before 5 years?</strong> No. Both carry a strict statutory 5-year lock-in period; premature closure is permitted only in rare legal exceptions such as death of the holder or court order.</li>
+          <li><strong>Is NSC better under the New Tax Regime?</strong> Under the New Tax Regime (Section 115BAC), Section 80C deductions do not apply, so compare purely on pre-tax yield, lock-in flexibility (standard 1–3 year FDs vs 5-year lock-in), and senior-citizen bonus rates.</li>
+          <li><strong>Is there an upper investment limit for NSC?</strong> Unlike PPF (₹1.5L/year cap), NSC has no maximum deposit limit—though Section 80C tax benefit remains capped at ₹1.50 Lakh per financial year.</li>
+        </ul>
       </div>
     )
   }

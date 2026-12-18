@@ -1,20 +1,63 @@
 import React, { useState } from 'react';
 
+const WEB3FORMS_ACCESS_KEY = '42423e4b-9c2a-488e-b0f3-996a2a35bb84';
+
 export default function ContactUs() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name || !email || !message) {
-      alert("Please fill in all fields.");
+    setError('');
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setError('Please fill in all fields before sending.');
       return;
     }
-    
-    // Simulate submission
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          subject: `RupeeBuddy Contact Inquiry from ${trimmedName}`,
+          from_name: 'RupeeBuddy.in Contact Form',
+          replyto: trimmedEmail,
+          botcheck
+        })
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        setSubmitted(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        setError(data.message || 'Unable to send your message right now. Please try again or email support@rupeebuddy.in.');
+      }
+    } catch {
+      setError('Network error while submitting the form. Please check your connection or email support@rupeebuddy.in.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -55,6 +98,15 @@ export default function ContactUs() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-main)' }}>Your Name</label>
                 <input 
@@ -62,6 +114,7 @@ export default function ContactUs() {
                   placeholder="Enter your name" 
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  disabled={submitting}
                   style={{
                     padding: '10px 14px',
                     borderRadius: 'var(--radius-sm)',
@@ -80,6 +133,7 @@ export default function ContactUs() {
                   placeholder="Enter your email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  disabled={submitting}
                   style={{
                     padding: '10px 14px',
                     borderRadius: 'var(--radius-sm)',
@@ -98,6 +152,7 @@ export default function ContactUs() {
                   rows="5"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  disabled={submitting}
                   style={{
                     padding: '10px 14px',
                     borderRadius: 'var(--radius-sm)',
@@ -111,20 +166,35 @@ export default function ContactUs() {
                 ></textarea>
               </div>
 
+              {error && (
+                <div style={{
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-sm)',
+                  backgroundColor: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  color: '#b91c1c',
+                  fontSize: '13px'
+                }}>
+                  {error}
+                </div>
+              )}
+
               <button 
                 type="submit" 
                 className="print-btn" 
+                disabled={submitting}
                 style={{
                   padding: '12px',
                   borderRadius: 'var(--radius-sm)',
                   fontSize: '14px',
                   fontWeight: '600',
-                  cursor: 'pointer',
+                  cursor: submitting ? 'not-allowed' : 'pointer',
+                  opacity: submitting ? 0.7 : 1,
                   border: 'none',
                   marginTop: '8px'
                 }}
               >
-                Send Message
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           )}
@@ -151,7 +221,7 @@ export default function ContactUs() {
               color: 'var(--brand-navy)',
               fontSize: '14px'
             }}>
-              📧 support@rupeebuddy.in
+              📧 <a href="mailto:support@rupeebuddy.in" style={{ color: 'var(--brand-navy)', textDecoration: 'underline' }}>support@rupeebuddy.in</a>
             </div>
           </div>
 

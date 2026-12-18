@@ -121,9 +121,13 @@ export default function EditorialPolicy() {
           Editorial Corrections & Feedback
         </h3>
         <p style={{ fontSize: '13px', color: '#1e3a8a', lineHeight: '1.6', margin: 0 }}>
-          If you believe a formula or statutory interpretation requires updating or correction, please email our editorial board at{' '}
-          <a href="mailto:editorial@rupeebuddy.in" style={{ color: '#1d4ed8', fontWeight: '600', textDecoration: 'underline' }}>
-            editorial@rupeebuddy.in
+          If you believe a formula or statutory interpretation requires updating or correction, please email our review desk at{' '}
+          <a href="mailto:support@rupeebuddy.in" style={{ color: '#1d4ed8', fontWeight: '600', textDecoration: 'underline' }}>
+            support@rupeebuddy.in
+          </a>{' '}
+          or submit feedback via our{' '}
+          <a href="/contact-us/" style={{ color: '#1d4ed8', fontWeight: '600', textDecoration: 'underline' }}>
+            Contact Us page
           </a>
           . We review all practitioner feedback within 2 business days.
         </p>

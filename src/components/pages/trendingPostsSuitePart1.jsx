@@ -411,9 +411,20 @@ export const trendingPostsSuitePart1 = [
 
         <h2>Actionable Tactics to Lift Your Score Above 750 Within 90 Days</h2>
         <ul style={{ paddingLeft: '20px', marginBottom: '20px' }}>
-          <li><strong>Keep Credit Utilization Ratio (CUR) Below 30%:</strong> If your total credit card credit limit is ₹2,00,000, ensure your monthly bill statement balance does not exceed ₹60,000.</li>
-          <li><strong>Rectify Bureau Reporting Errors:</strong> Pull your free annual CIBIL report and check for wrongly marked Days Past Due (DPD) on closed cards or settled loans. File an online dispute at CIBIL.com.</li>
-          <li><strong>Avoid Multiple Loan Inquiries:</strong> Applying for 5 credit cards or loans simultaneously creates "hard inquiries," temporarily knocking 20–30 points off your score.</li>
+          <li><strong>Keep Credit Utilization Ratio (CUR) Below 30%:</strong> If your total credit card limit is ₹2,00,000, keep your statement balance below ₹60,000 (and ideally under 15% right before applying for a home loan). Paying down your card 3–5 days <em>before</em> the monthly statement generation date ensures a low balance is reported to CIBIL.</li>
+          <li><strong>Rectify Bureau Reporting Errors:</strong> Under RBI guidelines, all credit institutions report updates on a <strong>fortnightly basis</strong> instead of once a month. Pull your bureau report, spot incorrect Days Past Due (DPD) flags or closed loans still showing &quot;Active&quot;, and file an online dispute on CIBIL.com.</li>
+          <li><strong>Space Out Hard Credit Inquiries:</strong> Applying for 4–5 credit cards or instant apps in the same month flags credit hunger and shaves 20–30 points temporarily. Use soft eligibility calculators first before submitting formal bank applications.</li>
+          <li><strong>Maintain Credit Mix &amp; Old Accounts:</strong> Never close your oldest zero-annual-fee credit card just before applying for a mortgage—reducing total credit age and total credit limit spikes utilization overnight.</li>
+        </ul>
+
+        <h2>What Happens If Your CIBIL Score Is Already &quot;NH&quot; (No History) or 700?</h2>
+        <p>First-time earners with zero credit history show a <strong>-1 or NH</strong> status, causing many banks to quote conservative rates or demand a guarantor. Opening a small ₹25,000–₹50,000 <strong>FD-backed secured credit card</strong> and paying 100% of statements via auto-debit builds a prime 750+ history within 4–6 billing cycles. If you already hold a high-rate home loan taken when your score was 680–700 and have now crossed 760+, request an internal spread conversion or evaluate a <strong>Home Loan Balance Transfer (HLBT)</strong> after factoring MODT and processing charges.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Does checking my own CIBIL score reduce it?</strong> No. Checking your own score is a <em>soft inquiry</em> and has zero impact on your credit score. Only formal bank loan or card applications create hard inquiries.</li>
+          <li><strong>Do co-applicant CIBIL scores matter in a joint home loan?</strong> Yes. When applying jointly with a spouse or parent, lenders evaluate the credit histories of all earning co-applicants; a weak co-applicant score can push your entire loan into a higher spread slab.</li>
+          <li><strong>How quickly does clearing an overdue balance improve CIBIL?</strong> Thanks to RBI&apos;s fortnightly reporting rule, once a lender reports a cleared balance or rectified error, updates typically reflect within 15 to 30 days.</li>
         </ul>
       </div>
     )

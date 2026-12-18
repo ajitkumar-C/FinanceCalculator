@@ -370,10 +370,27 @@ export const topTrendingPostsPart2 = [
 
         <h2>How to Check Your FASTag Status Online</h2>
         <ol>
-          <li>Visit the official NHAI customer portal (<em>fastag.ihmcl.com</em>).</li>
-          <li>Click on <strong>"Check FASTag Status"</strong> and enter your Vehicle Registration Number (VRN).</li>
-          <li>If the status shows "Blacklisted" or "KYC Incomplete", upload your RC copy and identity proof to your issuing bank's net banking portal for activation within 24 hours.</li>
+          <li>Visit the official NHAI / IHMCL customer portal (<em>fastag.ihmcl.com</em>) or your issuing bank&apos;s FASTag web portal.</li>
+          <li>Click on <strong>&quot;Check FASTag Status&quot;</strong> and enter your Vehicle Registration Number (VRN) or Wallet ID.</li>
+          <li>Verify that your tag reads <strong>&quot;Active&quot;</strong> with KYC marked complete. If it shows &quot;Blacklisted&quot;, &quot;KYC Pending&quot;, or &quot;Hotlisted&quot;, upload your RC front/back copy along with PAN or Aadhaar via your bank&apos;s KYC update link.</li>
         </ol>
+
+        <h2>Why Older Duplicate FASTags Trigger Toll Gate Errors</h2>
+        <p>Before the NPCI enforcement, many car owners pasted multiple tags from different banks or forgot to close an old tag after switching providers or selling a vehicle. Under current rules, only the <strong>most recently activated FASTag</strong> remains valid against your chassis number—previous tags are flagged as invalid, which can leave you paying double cash toll even if an old wallet still holds balance.</p>
+
+        <h2>FASTag Security Deposit, KYC Checklist &amp; Balance Recovery</h2>
+        <ul>
+          <li><strong>Minimum Balance Buffer:</strong> Maintain at least ₹200–₹300 above one-way highway toll charges, as toll plazas auto-reject tags that drop into negative security-deposit territory mid-trip.</li>
+          <li><strong>Selling a Used Vehicle:</strong> Always submit a formal FASTag closure and security-deposit refund request with your issuing bank immediately after handing over the car so future toll penalties or e-challans never hit your linked UPI/wallet.</li>
+          <li><strong>Wrong Deduction Disputes:</strong> If a scanner double-debits your wallet at the same plaza within a few minutes, raise a chargeback ticket inside your bank portal or dial the <strong>1033 NHAI helpline</strong> within 15 days with transaction ID and toll receipt details.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>How long does FASTag KYC verification take?</strong> Once clear RC and ID documents are submitted online, most issuing banks reactivate KYC-pending tags within 24 to 48 hours.</li>
+          <li><strong>Can I link two cars to one FASTag wallet?</strong> You can manage multiple vehicles under one customer mobile wallet in some bank apps, but <em>each physical car windshield must have its own unique FASTag mapped exclusively to its RC</em>.</li>
+          <li><strong>What happens to remaining balance in deactivated duplicate tags?</strong> Submit an account closure request to the old issuing bank; remaining wallet balance plus refundable security deposit (typically ₹150–₹200) is credited back to your bank account.</li>
+        </ul>
       </div>
     )
   },
@@ -568,9 +585,26 @@ export const topTrendingPostsPart2 = [
 
         <h2>Why Every Salaried Account Needs Auto-Sweep</h2>
         <ul>
-          <li><strong>2.5x Higher Interest Earnings:</strong> Earn over ₹20,000 to ₹35,000 additional interest annually on emergency funds without locking them away.</li>
-          <li><strong>Zero Liquidity Risk:</strong> Your UPI transactions and debit card withdrawals never bounce.</li>
-          <li><strong>Section 80TTA Benefit:</strong> The first ₹10,000 of savings account interest remains tax-deductible in the Old Tax Regime.</li>
+          <li><strong>2.5x Higher Interest Earnings:</strong> Earn ₹15,000 to ₹35,000+ extra annual interest on a ₹4–₹8 Lakh emergency buffer compared to a standard 2.7%–3.0% savings rate.</li>
+          <li><strong>Zero Liquidity Friction:</strong> Your UPI transfers, ECS EMIs, and ATM cash withdrawals keep working normally because reverse-sweep executes automatically in real time.</li>
+          <li><strong>Section 80TTA Nuance:</strong> Note that while standard savings interest gets up to ₹10,000 deduction u/s 80TTA in the Old Tax Regime, interest earned inside the swept FD portion is taxed at slab rates and counts toward your ₹40,000 annual bank TDS threshold (₹50,000 for seniors).</li>
+        </ul>
+
+        <h2>Worked Example: ₹5,00,000 Idle Balance Over 1 Year</h2>
+        <p>Assume a salaried professional keeps ₹5,00,000 in an emergency account with a ₹25,000 sweep threshold:</p>
+        <ul>
+          <li><strong>Regular Savings Account (2.70% p.a.):</strong> Total annual interest ≈ <strong>₹13,500</strong>.</li>
+          <li><strong>Auto-Sweep Enabled (₹25,000 at 2.70% + ₹4,75,000 swept at 7.00% FD):</strong> Total annual interest ≈ <strong>₹34,800+</strong> — generating <strong>~₹21,300 extra pre-tax yield</strong> without sacrificing instant UPI access.</li>
+        </ul>
+
+        <h2>LIFO vs FIFO Breakage Rule (Must Check Before Activating)</h2>
+        <p>When you spend above your threshold and trigger a reverse-sweep, banks break your underlying mini-FDs using either <strong>LIFO (Last-In, First-Out)</strong> or <strong>FIFO (First-In, First-Out)</strong>. <strong>LIFO is far superior</strong> because the newest FD (which has accrued the least time) breaks first, allowing older FD tranches to stay untouched and earn higher long-tenure rates. Always verify whether your bank uses LIFO and whether your account variant waives premature penalty on MOD/sweep breakages (most zero-balance/premium salary MOD accounts waive penalty, while some basic retail variants may apply a 0.5%–1.0% penalty for premature units).</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Does Auto-Sweep lock my money like a regular FD?</strong> No. You can withdraw via ATM, NEFT, or UPI anytime—the bank automatically liquidates only the exact ₹1,000–₹5,000 units needed.</li>
+          <li><strong>How do I turn on Sweep-In FD in SBI, HDFC, or ICICI?</strong> Log into NetBanking / Mobile Banking → Fixed Deposits / Deposits → Select &quot;Multi Option Deposit (MOD)&quot; or &quot;Sweep-In Facility&quot; and set your preferred threshold limit.</li>
+          <li><strong>Who should avoid Auto-Sweep?</strong> If your checking account sees high daily business/trading churn where money enters and exits within 2–5 days, frequent sweep creation/breakage can trigger premature penalties; in that case, an Overnight or Liquid Mutual Fund or separate FD works better.</li>
         </ul>
       </div>
     )
