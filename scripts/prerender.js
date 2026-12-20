@@ -10,6 +10,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createServer } from 'vite';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { CITIES_STAMP_DUTY, PROPERTY_PRICE_BRACKETS } from '../src/data/cityStampDutyData.js';
 import { BANKS_HOME_LOAN, LOAN_AMOUNT_BRACKETS, LOAN_TENURE_YEARS } from '../src/data/bankHomeLoanData.js';
 import { STAMP_DUTY_RATES, calculateEMI } from '../src/utils/formulas.js';
@@ -564,52 +566,54 @@ const staticPages = [
 ];
 
 /**
- * Extracts all unique articles from the suites and Blogs.jsx
+ * Loads all unique articles with full JSX content via Vite SSR so prerendered
+ * static HTML contains complete article bodies, tables, and FAQs.
  */
-function extractAllArticles() {
-  const files = [
-    'src/components/pages/Blogs.jsx',
-    'src/components/pages/newTrendingArticles.jsx',
-    'src/components/pages/latestTrendingPosts.jsx',
-    'src/components/pages/featuredFinanceArticles.jsx',
-    'src/components/pages/topTrendingPostsPart1.jsx',
-    'src/components/pages/topTrendingPostsPart2.jsx',
-    'src/components/pages/strategicFinancePosts.jsx',
-    'src/components/pages/trendingPostsSuitePart1.jsx',
-    'src/components/pages/trendingPostsSuitePart2.jsx'
-  ];
-
-  const articlesMap = new Map();
-
-  files.forEach(relPath => {
-    const fullPath = path.join(rootDir, relPath);
-    if (!fs.existsSync(fullPath)) return;
-
-    const content = fs.readFileSync(fullPath, 'utf8');
-    const blocks = content.split(/\{\s*id:\s*['"]/);
-
-    blocks.slice(1).forEach(block => {
-      const idMatch = block.match(/^([a-zA-Z0-9\-_]+)['"]/);
-      if (!idMatch) return;
-      const id = idMatch[1];
-      if (['all', 'investment', 'loans', 'realestate', 'retirement', 'tax'].includes(id)) return;
-
-      const titleMatch = block.match(/title:\s*['"](.*?)['"]/);
-      const catMatch = block.match(/category:\s*['"](.*?)['"]/);
-      const snipMatch = block.match(/snippet:\s*['"]([\s\S]*?)['"]/);
-
-      if (titleMatch && !articlesMap.has(id)) {
-        articlesMap.set(id, {
-          id,
-          title: titleMatch[1].replace(/\\'/g, "'"),
-          category: catMatch ? catMatch[1] : 'all',
-          snippet: snipMatch ? snipMatch[1].replace(/\\n/g, ' ').replace(/\\'/g, "'").trim() : ''
-        });
-      }
-    });
+async function loadAllArticlesSSR() {
+  const vite = await createServer({
+    root: rootDir,
+    server: { middlewareMode: true },
+    appType: 'custom',
+    logLevel: 'silent',
+    optimizeDeps: { noDiscovery: true }
   });
 
-  return Array.from(articlesMap.values());
+  try {
+    const [b, s1, s2, strat, t1, t2, feat, lat, newer] = await Promise.all([
+      vite.ssrLoadModule('/src/data/baseArticles.jsx'),
+      vite.ssrLoadModule('/src/components/pages/trendingPostsSuitePart1.jsx'),
+      vite.ssrLoadModule('/src/components/pages/trendingPostsSuitePart2.jsx'),
+      vite.ssrLoadModule('/src/components/pages/strategicFinancePosts.jsx'),
+      vite.ssrLoadModule('/src/components/pages/topTrendingPostsPart1.jsx'),
+      vite.ssrLoadModule('/src/components/pages/topTrendingPostsPart2.jsx'),
+      vite.ssrLoadModule('/src/components/pages/featuredFinanceArticles.jsx'),
+      vite.ssrLoadModule('/src/components/pages/latestTrendingPosts.jsx'),
+      vite.ssrLoadModule('/src/components/pages/newTrendingArticles.jsx')
+    ]);
+
+    const combined = [
+      ...(s1.trendingPostsSuitePart1 || []),
+      ...(s2.trendingPostsSuitePart2 || []),
+      ...(strat.strategicFinancePosts || []),
+      ...(t1.topTrendingPostsPart1 || []),
+      ...(t2.topTrendingPostsPart2 || []),
+      ...(feat.featuredFinanceArticles || []),
+      ...(lat.latestTrendingPosts || []),
+      ...(newer.newTrendingArticles || []),
+      ...(b.baseArticles || [])
+    ];
+
+    const articlesMap = new Map();
+    combined.forEach(art => {
+      if (art && art.id && !articlesMap.has(art.id)) {
+        articlesMap.set(art.id, art);
+      }
+    });
+
+    return Array.from(articlesMap.values());
+  } finally {
+    await vite.close();
+  }
 }
 
 /**
@@ -626,6 +630,38 @@ async function prerender() {
 
   const baseHtml = fs.readFileSync(indexPath, 'utf8');
   const sitemapUrls = [];
+
+  const staticNavHeader = `
+    <nav aria-label="Primary Navigation" style="max-width: 1100px; margin: 0 auto; padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px;">
+      <a href="/" style="font-weight: 800; color: #0f172a; text-decoration: none; margin-right: 8px;">RupeeBuddy.in</a>
+      <a href="/calculators/income-tax-calculator/" style="color: #1e3a8a; text-decoration: none;">Income Tax</a>
+      <a href="/calculators/home-loan-emi-calculator/" style="color: #1e3a8a; text-decoration: none;">Home Loan EMI</a>
+      <a href="/home-loan-emi/" style="color: #1e3a8a; text-decoration: none;">Bank Rates</a>
+      <a href="/stamp-duty/" style="color: #1e3a8a; text-decoration: none;">Stamp Duty</a>
+      <a href="/calculators/sip-calculator/" style="color: #1e3a8a; text-decoration: none;">SIP</a>
+      <a href="/guides/" style="color: #1e3a8a; text-decoration: none;">Financial Guides</a>
+    </nav>
+  `;
+
+  const staticSiteFooter = `
+    <footer style="max-width: 1100px; margin: 32px auto 0; padding: 20px 16px 36px; border-top: 1px solid #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #64748b; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+      <div>© 2026 RupeeBuddy.in — Free Indian Personal Finance &amp; Real Estate Calculators.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+        <a href="/about-us/" style="color: #2563eb; text-decoration: none;">About Us</a>
+        <a href="/editorial-policy/" style="color: #2563eb; text-decoration: none;">Editorial Policy</a>
+        <a href="/privacy-policy/" style="color: #2563eb; text-decoration: none;">Privacy Policy</a>
+        <a href="/contact-us/" style="color: #2563eb; text-decoration: none;">Contact Us</a>
+      </div>
+    </footer>
+  `;
+
+  // Replace the homepage fallback inside <div id="root">...</div> instead of prepending duplicate homepage HTML
+  function replaceRootContent(html, innerHtml) {
+    return html.replace(
+      /<div id="root">[\s\S]*<\/div>\s*(?=<\/body>)/i,
+      `<div id="root">${staticNavHeader}${innerHtml}${staticSiteFooter}</div>\n  `
+    );
+  }
 
   // Helper to apply head title, meta, OG tags, and static canonical cleanly
   function applyHeadMeta(html, { title, description, keywords, canonicalUrl }) {
@@ -756,9 +792,9 @@ async function prerender() {
           </div>
         </section>
 
-        <footer style="padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-          <p>Reviewed by RupeeBuddy Financial Review Panel (FCA / CFP). 100% Client-Side Private Computation.</p>
-        </footer>
+        <div style="padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
+          <p>RupeeBuddy.in Mathematical Tools — 100% Client-Side Private Computation. See our <a href="/editorial-policy/">Editorial Policy</a>.</p>
+        </div>
       </div>
     `;
 
@@ -778,8 +814,8 @@ async function prerender() {
     `;
     pageHtml = pageHtml.replace('</head>', `${schemasTag}\n</head>`);
 
-    // Inject Semantic Fallback into root
-    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${semanticFallbackHtml}`);
+    // Inject Semantic Fallback into root cleanly without homepage duplication
+    pageHtml = replaceRootContent(pageHtml, semanticFallbackHtml);
 
     // Write Primary Path: dist/calculators/:slug/index.html
     writeHtmlFile(`calculators/${calc.slug}`, pageHtml);
@@ -814,13 +850,16 @@ async function prerender() {
       canonicalUrl
     });
     pageHtml = pageHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(webPageSchema)}</script>\n</head>`);
-    pageHtml = pageHtml.replace('<div id="root">', `<div id="root"><main style="max-width: 1000px; margin: 0 auto; padding: 24px 16px;"><h1>${p.h1}</h1>${p.content}</main>`);
+    pageHtml = replaceRootContent(pageHtml, `<main style="max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><h1>${p.h1}</h1>${p.content}</main>`);
 
     writeHtmlFile(p.path, pageHtml);
   });
 
-  // 4. Prerender Guide Hub & Categories
-  console.log(`📚 Prerendering Guide Hub & ${categories.length} Categories...`);
+  // 4. Load All Articles via SSR & Prerender Guide Hub, Categories, and Full Articles
+  const articles = await loadAllArticlesSSR();
+  const calcSlugById = Object.fromEntries(calculators.map(c => [c.id, c.slug]));
+
+  console.log(`📚 Prerendering Guide Hub & ${categories.length} Categories (${articles.length} guides)...`);
   const guidesHubUrl = `${HOST}/guides/`;
   sitemapUrls.push({
     loc: guidesHubUrl,
@@ -828,11 +867,41 @@ async function prerender() {
     changefreq: 'weekly'
   });
 
+  const guidesHubFallback = `
+    <main style="max-width: 1050px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <header style="margin-bottom: 24px;">
+        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Financial Guides &amp; Wealth Library (${articles.length} Guides)</h1>
+        <p style="font-size: 15px; color: #475569; line-height: 1.6;">Explore comprehensive Indian personal finance guides covering income tax planning, mutual fund compounding, home loans, retirement schemes, and real estate laws.</p>
+      </header>
+      <section style="margin-bottom: 28px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Browse by Category</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;">
+          ${categories.map(c => {
+            const catCount = articles.filter(a => a.category === c.id).length;
+            return `
+              <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px 0;"><a href="/guides/${c.id}/" style="color: #1e3a8a; text-decoration: none;">${c.title} (${catCount})</a></h3>
+                <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">${c.subtitle}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+      <section>
+        <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">All Personal Finance &amp; Real Estate Guides</h2>
+        <ul style="padding-left: 18px; line-height: 1.8; font-size: 14px;">
+          ${articles.map(a => `<li><a href="/guides/${a.id}/" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${a.title}</a> — <span style="color: #475569;">${a.snippet}</span></li>`).join('')}
+        </ul>
+      </section>
+    </main>
+  `;
+
   let hubHtml = applyHeadMeta(baseHtml, {
     title: 'Financial Guides & Wealth Library | RupeeBuddy.in',
     description: 'Explore comprehensive personal finance guides covering income tax planning, mutual fund compounding, home loans, and real estate laws in India.',
     canonicalUrl: guidesHubUrl
   });
+  hubHtml = replaceRootContent(hubHtml, guidesHubFallback);
   writeHtmlFile('guides', hubHtml);
 
   categories.forEach(cat => {
@@ -843,17 +912,37 @@ async function prerender() {
       changefreq: 'weekly'
     });
 
+    const catArticles = articles.filter(a => a.category === cat.id);
+    const catFallback = `
+      <main style="max-width: 1050px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <header style="margin-bottom: 24px;">
+          <div style="font-size: 13px; color: #2563eb; font-weight: 700; text-transform: uppercase;"><a href="/guides/" style="color: #2563eb; text-decoration: none;">Financial Guides</a> &gt; ${cat.id}</div>
+          <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 8px 0;">${cat.title} (${catArticles.length} Guides)</h1>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6;">${cat.subtitle}</p>
+        </header>
+        <section style="display: flex; flex-direction: column; gap: 16px;">
+          ${catArticles.map(a => `
+            <article style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
+              <h2 style="font-size: 18px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px 0;"><a href="/guides/${a.id}/" style="color: #1e3a8a; text-decoration: none;">${a.title}</a></h2>
+              <p style="font-size: 14px; color: #475569; margin: 0 0 8px 0; line-height: 1.5;">${a.snippet}</p>
+              <div style="font-size: 12px; color: #64748b;">${a.date || '2026'} · ${a.readTime || '5 min read'}</div>
+            </article>
+          `).join('')}
+        </section>
+      </main>
+    `;
+
     let catHtml = applyHeadMeta(baseHtml, {
       title: `${cat.title} | RupeeBuddy.in`,
       description: cat.subtitle,
       canonicalUrl
     });
+    catHtml = replaceRootContent(catHtml, catFallback);
     writeHtmlFile(`guides/${cat.id}`, catHtml);
   });
 
-  // 5. Extract & Prerender All 159+ Articles
-  const articles = extractAllArticles();
-  console.log(`✍️ Prerendering ${articles.length} Individual Financial Articles...`);
+  // 5. Prerender All Individual Articles with Full Content HTML
+  console.log(`✍️ Prerendering ${articles.length} Full Financial Articles...`);
 
   articles.forEach(art => {
     const canonicalUrl = `${HOST}/guides/${art.id}/`;
@@ -873,7 +962,7 @@ async function prerender() {
       "inLanguage": "en-IN",
       "author": {
         "@type": "Organization",
-        "name": "RupeeBuddy Financial Review Panel",
+        "name": "RupeeBuddy Editorial Team",
         "url": `${HOST}/editorial-policy/`
       },
       "publisher": {
@@ -902,7 +991,7 @@ async function prerender() {
     };
 
     let artHtml = applyHeadMeta(baseHtml, {
-      title: `${art.title} | RupeeBuddy Financial Guides`,
+      title: `${art.title} | RupeeBuddy.in`,
       description: art.snippet,
       canonicalUrl
     });
@@ -913,19 +1002,41 @@ async function prerender() {
     `;
     artHtml = artHtml.replace('</head>', `${schemasTag}\n</head>`);
 
+    const renderedBodyHtml = art.content ? renderToStaticMarkup(art.content) : '';
+    const targetCalcSlug = calcSlugById[art.targetCalc] || 'income-tax-calculator';
+    const relatedArticles = articles.filter(a => a.category === art.category && a.id !== art.id).slice(0, 4);
+
     const fallbackArticleHtml = `
-      <article style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        <header style="margin-bottom: 20px;">
-          <div style="font-size: 13px; color: #2563eb; font-weight: 700; text-transform: uppercase;">${art.category} Guide</div>
-          <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 8px 0 12px 0;">${art.title}</h1>
+      <article style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1e293b;">
+        <div style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
+          <a href="/" style="color: #2563eb; text-decoration: none;">Home</a> &rsaquo;
+          <a href="/guides/" style="color: #2563eb; text-decoration: none;">Guides</a> &rsaquo;
+          <a href="/guides/${art.category}/" style="color: #2563eb; text-decoration: none; text-transform: capitalize;">${art.category}</a>
+        </div>
+        <header style="margin-bottom: 24px;">
+          <div style="font-size: 12px; color: #2563eb; font-weight: 700; text-transform: uppercase;">${art.category} Guide</div>
+          <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 8px 0 10px 0; line-height: 1.3;">${art.title}</h1>
+          <div style="font-size: 13px; color: #64748b; margin-bottom: 12px;">${art.date || '2026'} · ${art.readTime || '5 min read'} · RupeeBuddy Editorial Team</div>
           <p style="font-size: 16px; color: #475569; line-height: 1.6;">${art.snippet}</p>
         </header>
-        <footer style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #64748b;">
-          <p>Reviewed by RupeeBuddy Editorial Review Board. For informational purposes only.</p>
-        </footer>
+        <div class="prerender-article-body">
+          ${renderedBodyHtml}
+        </div>
+        <section style="margin-top: 28px; padding: 18px 20px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;">
+          <h3 style="margin: 0 0 6px 0; color: #1e3a8a; font-size: 16px;">Try the Interactive Calculator</h3>
+          <p style="margin: 0 0 10px 0; font-size: 14px; color: #334155;">Simulate your own numbers instantly using our client-side tool.</p>
+          <a href="/calculators/${targetCalcSlug}/" style="display: inline-block; padding: 8px 14px; background: #2563eb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; text-decoration: none;">${art.ctaText || 'Open Calculator'} &rarr;</a>
+        </section>
+        ${relatedArticles.length ? `
+        <section style="margin-top: 28px;">
+          <h3 style="font-size: 17px; color: #0f172a; margin-bottom: 10px;">Related ${art.category} Guides</h3>
+          <ul style="padding-left: 18px; font-size: 14px; line-height: 1.7;">
+            ${relatedArticles.map(r => `<li><a href="/guides/${r.id}/" style="color: #1d4ed8; text-decoration: none;">${r.title}</a></li>`).join('')}
+          </ul>
+        </section>` : ''}
       </article>
     `;
-    artHtml = artHtml.replace('<div id="root">', `<div id="root">${fallbackArticleHtml}`);
+    artHtml = replaceRootContent(artHtml, fallbackArticleHtml);
 
     writeHtmlFile(`guides/${art.id}`, artHtml);
   });
@@ -1015,7 +1126,7 @@ async function prerender() {
     <script type="application/ld+json">${JSON.stringify(stampDutyHubSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(stampDutyHubBreadcrumb)}</script>
   </head>`);
-  sdHubHtml = sdHubHtml.replace('<div id="root">', `<div id="root">${stampDutyHubFallback}`);
+  sdHubHtml = replaceRootContent(sdHubHtml, stampDutyHubFallback);
   writeHtmlFile('stamp-duty', sdHubHtml);
 
   // 6b. Prerender 10 Individual City Stamp Duty Pages
@@ -1144,7 +1255,7 @@ async function prerender() {
       <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
       <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
     </head>`);
-    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${fallbackHtml}`);
+    pageHtml = replaceRootContent(pageHtml, fallbackHtml);
 
     writeHtmlFile(`stamp-duty/${city.id}`, pageHtml);
   });
@@ -1239,7 +1350,7 @@ async function prerender() {
     <script type="application/ld+json">${JSON.stringify(bankEmiHubSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(bankEmiHubBreadcrumb)}</script>
   </head>`);
-  bankHubHtml = bankHubHtml.replace('<div id="root">', `<div id="root">${bankEmiHubFallback}`);
+  bankHubHtml = replaceRootContent(bankHubHtml, bankEmiHubFallback);
   writeHtmlFile('home-loan-emi', bankHubHtml);
 
   // 6d. Prerender 8 Individual Bank Home Loan Pages
@@ -1359,7 +1470,7 @@ async function prerender() {
       <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
       <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
     </head>`);
-    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${fallbackHtml}`);
+    pageHtml = replaceRootContent(pageHtml, fallbackHtml);
 
     writeHtmlFile(`home-loan-emi/${bank.id}`, pageHtml);
   });
