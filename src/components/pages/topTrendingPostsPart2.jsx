@@ -11,7 +11,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Discover the premier sovereign savings scheme for daughters. Learn the 8.2% interest rate, Exempt-Exempt-Exempt (EEE) tax rules, ₹1.5L annual deposit limit, and partial withdrawal for higher education at age 18.',
     targetCalc: 'compound',
     ctaText: 'Calculate Your Daughter\'s Sukanya Samriddhi Maturity Corpus',
-    imgUrl: '/images/sukanya_samriddhi_guide.jpg',
+    imgUrl: '/images/epf_ppf_nps_guide.jpg',
     content: (
       <div>
         <p>
@@ -80,7 +80,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Comprehensive guide to SCSS for retirees aged 60+. Understand the enhanced ₹30 Lakh investment limit, guaranteed 8.2% quarterly interest payouts, Section 80C tax deduction, and TDS avoidance via Form 15H.',
     targetCalc: 'fd',
     ctaText: 'Calculate Your Senior Citizen SCSS Quarterly Pension Income',
-    imgUrl: '/images/scss_retirement_guide.jpg',
+    imgUrl: '/images/swp_vs_fd_retirement_income.jpg',
     content: (
       <div>
         <p>
@@ -148,7 +148,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Avoid costly income tax notices when sending or receiving money from family. Understand the definition of "Relatives" under Section 56(2)(x), why transfers from parents are 100% tax-free, and gift deed documentation.',
     targetCalc: 'tax',
     ctaText: 'Check Your Income Tax Bracket & Deductions',
-    imgUrl: '/images/gift_tax_rules_india.jpg',
+    imgUrl: '/images/tax_saving_tips_india.jpg',
     content: (
       <div>
         <p>
@@ -229,7 +229,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Discover the exponential power of Step-Up (Top-Up) SIPs. See why raising your monthly mutual fund investment in tandem with annual salary increments creates an extra ₹1.5+ Crores over a fixed SIP.',
     targetCalc: 'sip',
     ctaText: 'Simulate Step-Up SIP vs Fixed SIP Compounding',
-    imgUrl: '/images/step_up_sip_multiplier.jpg',
+    imgUrl: '/images/step_up_sip_wealth_multiplier.jpg',
     content: (
       <div>
         <p>
@@ -306,7 +306,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Purchasing an under-construction flat? Learn how to accumulate Pre-EMI interest paid to the bank during building construction and claim it as a tax deduction over 5 years starting from the year of possession.',
     targetCalc: 'clp',
     ctaText: 'Calculate Construction Linked Plan Pre-EMI & Tax Offsets',
-    imgUrl: '/images/pre_construction_interest_guide.jpg',
+    imgUrl: '/images/clp_pre_emi_guide.jpg',
     content: (
       <div>
         <p>
@@ -354,7 +354,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Keep your highway travel smooth. Understand the National Highways Authority of India (NHAI) One Vehicle One FASTag mandate, how to verify KYC compliance online, and how to avoid double cash toll penalties.',
     targetCalc: 'brokerage',
     ctaText: 'Calculate Fuel & Highway Commute Costs',
-    imgUrl: '/images/fastag_kyc_rules_guide.jpg',
+    imgUrl: '/images/upi_digital_payments.jpg',
     content: (
       <div>
         <p>
@@ -405,7 +405,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Compare the Reserve Bank of India\'s Central Bank Digital Currency (e₹ - Digital Rupee) with UPI. Understand sovereign liability vs bank deposit, offline Bluetooth transactions, and financial privacy.',
     targetCalc: 'compound',
     ctaText: 'Calculate Compounding Returns on Digital & Bank Assets',
-    imgUrl: '/images/digital_rupee_vs_upi.jpg',
+    imgUrl: '/images/upi_digital_payments.jpg',
     content: (
       <div>
         <p>
@@ -471,7 +471,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'House-rich but cash-poor in retirement? Learn how senior citizens aged 60+ can pledge their self-occupied residential property to a bank for regular tax-free monthly income under the Reverse Mortgage Scheme.',
     targetCalc: 'emi',
     ctaText: 'Calculate Reverse Mortgage Property Value & Loan Schedules',
-    imgUrl: '/images/reverse_mortgage_guide.jpg',
+    imgUrl: '/images/retirement_planning_at_30.jpg',
     content: (
       <div>
         <p>
@@ -507,7 +507,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Master the art of legal tax reduction before the financial year ends on March 31. Learn Section 70 and 71 capital loss set-off rules, 8-year loss carry forward, and how to harvest unrealized losses.',
     targetCalc: 'tax',
     ctaText: 'Compute Your Capital Gains Tax Offsets with Tax Calculator',
-    imgUrl: '/images/tax_loss_harvesting_guide.jpg',
+    imgUrl: '/images/equity_stcg_ltcg_tax_guide.jpg',
     content: (
       <div>
         <p>
@@ -566,7 +566,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Stop leaving idle cash in regular savings accounts earning a measly 2.7% to 3.0%. Learn how the Auto-Sweep Multi-Option Deposit facility gives you 7%+ FD returns with 100% instant ATM and UPI liquidity.',
     targetCalc: 'fd',
     ctaText: 'Calculate Your Auto-Sweep FD Compound Earnings',
-    imgUrl: '/images/auto_sweep_fd_guide.jpg',
+    imgUrl: '/images/fd_vs_rd_comparison.jpg',
     content: (
       <div>
         <p>
@@ -620,7 +620,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Protect your family\'s financial future. Understand Section 45 of the Insurance Act 1938: why an insurance company CANNOT reject a life insurance claim for ANY reason once a policy has completed 3 years.',
     targetCalc: 'retirement',
     ctaText: 'Calculate Your Family Life Cover & Retirement Needs',
-    imgUrl: '/images/term_insurance_section_45.jpg',
+    imgUrl: '/images/term_vs_whole_life_insurance.jpg',
     content: (
       <div>
         <p>
@@ -680,7 +680,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Stop paying for imaginary space. Learn the statutory RERA definition of Net Usable Carpet Area, how builders inflate super built-up area with 30-40% loading, and how to verify floor plans before signing.',
     targetCalc: 'carpetarea',
     ctaText: 'Calculate RERA Carpet Area & Builder Loading %',
-    imgUrl: '/images/carpet_area_loading_guide.jpg',
+    imgUrl: '/images/rera_carpet_area_guide.jpg',
     content: (
       <div>
         <p>
@@ -744,7 +744,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Understand the difference between Form 26AS, Annual Information Statement (AIS), and Taxpayer Information Summary (TIS). Learn how to submit online feedback for wrong financial transactions and prevent scrutiny notices.',
     targetCalc: 'tax',
     ctaText: 'Verify Your Tax Computations with Income Tax Calculator',
-    imgUrl: '/images/form_26as_ais_tis_guide.jpg',
+    imgUrl: '/images/tax_saving_tips_india.jpg',
     content: (
       <div>
         <p>
@@ -804,7 +804,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Don\'t get blindsided by repair bills. Compare Zero Depreciation (Bumper-to-Bumper) vs Comprehensive car insurance. Understand IRDAI part depreciation slabs (50% on plastic/rubber) and claim savings.',
     targetCalc: 'emi',
     ctaText: 'Calculate Auto Loan EMIs and Vehicle Ownership Costs',
-    imgUrl: '/images/zero_dep_car_insurance.jpg',
+    imgUrl: '/images/health_insurance_guide_india.jpg',
     content: (
       <div>
         <p>
@@ -874,7 +874,7 @@ export const topTrendingPostsPart2 = [
     snippet: 'Discover the premier short-term government savings scheme designed exclusively for women. Learn the 7.5% quarterly compounded interest rate, 2-year tenure, ₹2 Lakh deposit limit, and partial withdrawal terms.',
     targetCalc: 'compound',
     ctaText: 'Calculate Your Compounded Returns in Mahila Samman Savings',
-    imgUrl: '/images/mahila_samman_savings.jpg',
+    imgUrl: '/images/fd_vs_rd_comparison.jpg',
     content: (
       <div>
         <p>
@@ -923,6 +923,27 @@ export const topTrendingPostsPart2 = [
         <p>
           MSSC accounts can be opened at any <strong>India Post Office branch</strong> or authorized public and private sector commercial banks (including State Bank of India, Bank of Baroda, Canara Bank, and Punjab National Bank) by submitting Aadhaar, PAN, and a passport-sized photograph.
         </p>
+
+        <h2>Worked Maturity Example: ₹2,00,000 Maximum Deposit (2 Years)</h2>
+        <p>Because MSSC earns <strong>7.50% p.a. compounded quarterly</strong> and matures after exactly 24 months, an investor who deposits the maximum ₹2,00,000 receives:</p>
+        <ul>
+          <li><strong>Principal Invested:</strong> ₹2,00,000</li>
+          <li><strong>Maturity Value After 2 Years:</strong> ≈ <strong>₹2,32,044</strong></li>
+          <li><strong>Total Interest Earned:</strong> ≈ <strong>₹32,044</strong></li>
+        </ul>
+        <p>If you deposit ₹1,00,000 instead, your maturity corpus after 2 years is approximately <strong>₹1,16,022</strong>. Note that MSSC interest is <strong>taxable as per your income slab</strong>, though TDS is generally not deducted unless total post-office/bank interest crosses statutory thresholds.</p>
+
+        <h2>Premature Closure &amp; Partial Withdrawal Rules</h2>
+        <ul>
+          <li><strong>1-Year Partial Liquidity:</strong> Up to 40% of the eligible balance may be withdrawn once 1 year has elapsed from account opening with zero interest penalty.</li>
+          <li><strong>Compassionate Premature Closure:</strong> Permitted with full 7.50% rate on death of account holder or extreme medical emergency; voluntary closure without valid compassionate grounds after 6 months reduces the interest rate by 2% (to 5.50% p.a.).</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Can a father or mother open MSSC for a minor daughter?</strong> Yes. A natural or legal guardian can open an MSSC account on behalf of a minor girl child subject to the overall ₹2,00,000 cap per holder.</li>
+          <li><strong>Does MSSC offer Section 80C tax deduction?</strong> No. Unlike Sukanya Samriddhi Yojana (SSY) or PPF, MSSC does not qualify for Section 80C tax deduction—its main edge is high 7.50% short-term 2-year sovereign yield.</li>
+        </ul>
       </div>
     )
   }

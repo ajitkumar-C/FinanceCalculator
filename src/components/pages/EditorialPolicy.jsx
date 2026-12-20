@@ -21,10 +21,10 @@ export default function EditorialPolicy() {
       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px', marginBottom: '28px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: '700', color: 'var(--brand-navy)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <UserCheck size={22} color="var(--brand-blue)" />
-          The RupeeBuddy Financial Review Panel
+          Our Mathematical Verification &amp; Review Methodology
         </h2>
         <p style={{ fontSize: '14px', lineHeight: '1.7', color: 'var(--text-color)', marginBottom: '16px' }}>
-          Every financial formula, tax slab computation, and real estate legal guideline on RupeeBuddy is vetted by our advisory network of practicing <strong>Chartered Accountants (FCA / ACA)</strong> and <strong>SEBI-Registered Investment Advisors (RIA)</strong> before publication.
+          Every financial formula, tax slab calculation, and real estate guideline published on RupeeBuddy.in is structured and cross-checked by the <strong>RupeeBuddy Editorial &amp; Engineering Team</strong> directly against official statutory publications before release. Our tools are built for educational simulation; for personalized tax or investment advice, always consult a qualified Chartered Accountant or SEBI-registered advisor.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
           <div style={{ background: '#ffffff', padding: '16px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
@@ -134,7 +134,7 @@ export default function EditorialPolicy() {
       </div>
 
       <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic', margin: 0 }}>
-        Last Verified & Re-certified by Financial Review Panel: Updated for FY 2026-27 (AY 2027-28) Provisions.
+        Last Verified by RupeeBuddy Editorial Team: Updated for FY 2026-27 (AY 2027-28) Provisions.
       </p>
     </div>
   );

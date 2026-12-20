@@ -11,7 +11,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Understand the critical difference between selling SGBs on stock exchanges versus exercising the RBI premature buyback window. Learn how to preserve the 100% tax-free capital gains status.',
     targetCalc: 'mutualfund',
     ctaText: 'Compare Gold vs Mutual Fund Compounding Returns',
-    imgUrl: '/images/sgb_redemption_tax_guide.jpg',
+    imgUrl: '/images/sovereign_gold_bond_guide.jpg',
     content: (
       <div>
         <p>
@@ -72,7 +72,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Evaluate borrowing options for emergency capital. Compare Home Loan Top-Ups (8.8%), Gold Loans (9.0%), and unsecured Personal Loans (11.5%+) on interest cost, processing fees, and foreclosure terms.',
     targetCalc: 'emi',
     ctaText: 'Calculate Your Monthly Loan EMI & Interest Payable',
-    imgUrl: '/images/loan_comparison_gold_personal_topup.jpg',
+    imgUrl: '/images/home_loan_topup_vs_personal_loan.jpg',
     content: (
       <div>
         <p>
@@ -151,7 +151,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Compare dynamic asset allocation strategies. Learn how Multi-Asset Funds incorporate gold and international equities while Balanced Advantage Funds navigate equity-debt rebalancing.',
     targetCalc: 'mutualfund',
     ctaText: 'Calculate Mutual Fund Compound Growth',
-    imgUrl: '/images/multi_asset_vs_balanced_advantage.jpg',
+    imgUrl: '/images/gold_vs_mutual_funds.jpg',
     content: (
       <div>
         <p>
@@ -196,6 +196,20 @@ export const trendingPostsSuitePart2 = [
             </tbody>
           </table>
         </div>
+
+        <h2>Worked Tax &amp; Expense Ratio Comparison (₹10 Lakh Investment)</h2>
+        <p>Taxation is the sharpest divider between these two categories after the Finance Act debt-fund rule changes:</p>
+        <ul>
+          <li><strong>Equity-Oriented BAF / MAAF (&gt; 65% Domestic Equity + Arbitrage):</strong> Held over 12 months, gains enjoy <strong>12.5% LTCG</strong> (with ₹1.25 Lakh annual exemption u/s 112A), and short-term exits under 12 months are taxed at <strong>20% STCG</strong>.</li>
+          <li><strong>Dynamic MAAF (35%–65% Equity Exposure):</strong> Under revised mutual fund rules, funds maintaining 35%–65% equity held over 24 months may qualify for 12.5% LTCG without indexation, whereas debt-heavy funds (&lt; 35% equity) get taxed at your full slab rate (up to 30%+).</li>
+          <li><strong>Expense Ratio Check:</strong> Always pick the <strong>Direct Plan</strong> (typically 0.40%–0.75% TER) over Regular Plans (1.50%–2.10%) to avoid losing 1%+ every year in distributor trail commissions.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Should I buy both a Balanced Advantage Fund and a Multi-Asset Fund?</strong> Usually no—holding one good fund avoids portfolio overlap across the same large-cap Nifty stocks. Pick MAAF if you do not separately hold Gold ETFs/SGBs; pick BAF if you already own gold independently.</li>
+          <li><strong>Are hybrid funds risk-free like Fixed Deposits?</strong> No. Both carry market volatility and can show flat or mildly negative returns over 6–12 months during sharp equity + gold corrections, so target a minimum <strong>3–5 year horizon</strong>.</li>
+        </ul>
       </div>
     )
   },
@@ -210,7 +224,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Break down car financing schemes. See how balloon EMIs reduce monthly outflows but inflate overall interest, and evaluate corporate car leases as a tax shield for salaried professionals.',
     targetCalc: 'emi',
     ctaText: 'Simulate Your Car Loan Monthly EMI Payments',
-    imgUrl: '/images/car_loan_balloon_vs_step_up.jpg',
+    imgUrl: '/images/debt_avalanche_snowball.jpg',
     content: (
       <div>
         <p>
@@ -242,7 +256,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Learn how first-time homebuyers with loans sanctioned under Section 80EEA claim an extra ₹1,50,000 tax deduction on home loan interest over and above the Section 24(b) ₹2 Lakh limit.',
     targetCalc: 'tax',
     ctaText: 'Compare Home Loan Tax Benefits in Old vs New Regime',
-    imgUrl: '/images/section_80eea_homebuyer_deduction.jpg',
+    imgUrl: '/images/home_loan_eligibility_guide.jpg',
     content: (
       <div>
         <p>
@@ -258,6 +272,24 @@ export const trendingPostsSuitePart2 = [
             <li><strong>Carpet Area Norms:</strong> The carpet area must not exceed <strong>60 square metres (645 sq.ft)</strong> in metropolitan cities (Delhi NCR, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad) or <strong>90 square metres (968 sq.ft)</strong> in non-metro towns.</li>
           </ul>
         </div>
+
+        <h2>Worked Tax Savings Example: Section 24(b) + Section 80EEA Combined</h2>
+        <p>Consider a first-time homebuyer whose ₹40 Lakh loan (on a ₹44 Lakh stamp-duty-value flat) was sanctioned in FY 2021-22 and incurs <strong>₹3,40,000 annual interest</strong> under the Old Tax Regime:</p>
+        <ul>
+          <li><strong>First ₹2,00,000 interest:</strong> Claimed under <strong>Section 24(b)</strong>.</li>
+          <li><strong>Remaining ₹1,40,000 interest:</strong> Claimed under <strong>Section 80EEA</strong> (up to ₹1,50,000 ceiling).</li>
+          <li><strong>Plus Principal Repayment:</strong> Claimed separately under Section 80C (up to ₹1,50,000).</li>
+          <li><strong>Total Tax Saved (30% Slab):</strong> Up to <strong>₹1,02,000+</strong> in annual income tax saved purely on the interest portion!</li>
+        </ul>
+
+        <h2>Important New Regime &amp; Joint Ownership Rules</h2>
+        <p>Remember two essential compliance rules: first, Section 80EEA (and Section 24(b) self-occupied interest loss set-off) apply <strong>only under the Old Tax Regime</strong>—if you switch to the New Tax Regime (115BAC), this deduction is unavailable. Second, for <strong>new loans sanctioned after March 31, 2022</strong>, Section 80EEA is expired, so new buyers rely on Section 24(b) (₹2 Lakh per co-owner in joint home loans).</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Can both husband and wife claim ₹1.5 Lakh each under Section 80EEA?</strong> Yes—if the property is jointly owned, the loan is in joint names, both qualify as first-time buyers, and total interest paid exceeds their combined claim.</li>
+          <li><strong>Can I claim Section 80EE and 80EEA together?</strong> No. Taxpayers who previously claimed the older Section 80EE deduction (2016–17 loans) are ineligible for Section 80EEA.</li>
+        </ul>
       </div>
     )
   },
@@ -272,7 +304,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Step-by-step breakdown of House Rent Allowance (HRA) tax exemption under Section 10(13A) and Rule 2A. Learn how metro status, basic pay, and rent receipts determine your tax exemption.',
     targetCalc: 'tax',
     ctaText: 'Calculate Your Income Tax Liability & Deductions',
-    imgUrl: '/images/hra_exemption_rule_2a_guide.jpg',
+    imgUrl: '/images/tax_saving_tips_india.jpg',
     content: (
       <div>
         <p>
@@ -313,7 +345,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Discover insights from the S&P Indices Versus Active (SPIVA) India scorecard. Learn why low-cost Nifty 50 and Nifty Next 50 index funds consistently beat actively managed large-cap schemes.',
     targetCalc: 'sip',
     ctaText: 'Calculate Your SIP Growth in Low-Cost Index Funds',
-    imgUrl: '/images/index_funds_vs_active_large_cap.jpg',
+    imgUrl: '/images/stock_market_beginners_india.jpg',
     content: (
       <div>
         <p>
@@ -340,7 +372,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Master mental math compounding shortcuts. Learn how to calculate doubling, tripling, and quadrupling timelines for your investments across fixed deposits, mutual funds, and real estate.',
     targetCalc: 'compound',
     ctaText: 'Run Daily & Annual Compound Interest Projections',
-    imgUrl: '/images/rule_of_72_114_144_guide.jpg',
+    imgUrl: '/images/step_up_sip_wealth_multiplier.jpg',
     content: (
       <div>
         <p>
@@ -405,7 +437,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Discover the compelling financial benefits of registering residential real estate jointly with your spouse. Save up to 1% in state stamp duty and double your home loan income tax deductions.',
     targetCalc: 'stampduty',
     ctaText: 'Calculate State-Wise Stamp Duty & Female Concessions',
-    imgUrl: '/images/joint_property_spouse_benefits.jpg',
+    imgUrl: '/images/stamp_duty_registration_guide.jpg',
     content: (
       <div>
         <p>
@@ -433,7 +465,7 @@ export const trendingPostsSuitePart2 = [
     snippet: 'Compare sovereign government-backed fixed income instruments. Evaluate National Savings Certificate (NSC 7.7%), 5-Year Post Office Time Deposit, and Bank Tax-Saver FDs on interest safety and compounding.',
     targetCalc: 'fd',
     ctaText: 'Calculate Fixed Deposit Interest & Compounding Maturity',
-    imgUrl: '/images/nsc_vs_post_office_vs_bank_fd.jpg',
+    imgUrl: '/images/fd_vs_rd_comparison.jpg',
     content: (
       <div>
         <p>

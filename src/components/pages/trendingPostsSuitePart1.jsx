@@ -11,7 +11,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Discover how home loan overdraft facilities like SBI Maxgain and ICICI Money Saver compute daily interest on net outstanding balance, saving lakhs in interest while maintaining instant cash liquidity.',
     targetCalc: 'emi',
     ctaText: 'Calculate Your Home Loan EMI & Amortization',
-    imgUrl: '/images/home_loan_overdraft_guide.jpg',
+    imgUrl: '/images/prepay_vs_sip_guide.jpg',
     content: (
       <div>
         <p>
@@ -105,7 +105,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Understand why National Pension System Tier-2 mutual funds offer an exceptional debt and equity parking vehicle with 0.01% expense ratios, daily NAV liquidity, and sovereign fund manager backing.',
     targetCalc: 'nps',
     ctaText: 'Calculate Your NPS Retirement Corpus & Annuity',
-    imgUrl: '/images/nps_tier2_account_guide.jpg',
+    imgUrl: '/images/nps_tier1_vs_tier2_guide.jpg',
     content: (
       <div>
         <p>
@@ -180,7 +180,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Compare GST liabilities (0% vs 5%), possession delay risks, Occupation Certificate (OC) validity, Pre-EMI burdens, and immediate rental yields when choosing between resale and new builder flats.',
     targetCalc: 'clp',
     ctaText: 'Simulate Construction Linked Demands & Pre-EMIs',
-    imgUrl: '/images/resale_vs_under_construction_guide.jpg',
+    imgUrl: '/images/under_construction_vs_ready_to_move.jpg',
     content: (
       <div>
         <p>
@@ -256,7 +256,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Unpack the psychological and mathematical dilemma of investing when Nifty and Sensex trade at record highs. Learn how Systematic Transfer Plans (STP) beat lump sums during volatility.',
     targetCalc: 'sip',
     ctaText: 'Calculate Your Monthly SIP Compounding Wealth',
-    imgUrl: '/images/sip_vs_lump_sum_ath_guide.jpg',
+    imgUrl: '/images/sip_step_up_strategy.jpg',
     content: (
       <div>
         <p>
@@ -293,7 +293,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Master Section 80D medical insurance tax deductions. Understand limits for self (₹25,000), senior citizen parents (₹50,000), preventive health check-up limits (₹5,000), and cash payment exclusions.',
     targetCalc: 'tax',
     ctaText: 'Compare Your Deductions in Old vs New Tax Regime',
-    imgUrl: '/images/section_80d_health_insurance_guide.jpg',
+    imgUrl: '/images/section_80d_health_insurance_tax.jpg',
     content: (
       <div>
         <p>
@@ -354,7 +354,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Understand RBI-mandated risk-based loan pricing. See exact interest rate differences between a 680 and 780 CIBIL score and how credit utilization ratios impact bank underwriting.',
     targetCalc: 'eligibility',
     ctaText: 'Check Your FOIR & Loan Borrowing Eligibility',
-    imgUrl: '/images/cibil_score_interest_rates_guide.jpg',
+    imgUrl: '/images/cibil_credit_score_guide.jpg',
     content: (
       <div>
         <p>
@@ -440,7 +440,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Compare Systematic Withdrawal Plans (SWP) against bank FDs and mutual fund IDCW dividend plans. Learn why SWP saves up to 70% in taxes for investors in the 30% tax slab.',
     targetCalc: 'retirement',
     ctaText: 'Simulate Your Retirement Living Expenses & Corpus',
-    imgUrl: '/images/swp_vs_dividend_vs_fd_guide.jpg',
+    imgUrl: '/images/swp_vs_fd_retirement_income.jpg',
     content: (
       <div>
         <p>
@@ -504,7 +504,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Understand the EPFO dual-ledger passbook split. Learn how the Section 10(11) and 10(12) ₹2.5 Lakh annual contribution ceiling is calculated, taxed under TDS, and shown in Form 26AS.',
     targetCalc: 'pf',
     ctaText: 'Calculate Your Accumulated EPF Balance & Monthly Interest',
-    imgUrl: '/images/epf_dual_ledger_tax_guide.jpg',
+    imgUrl: '/images/epf_ppf_nps_guide.jpg',
     content: (
       <div>
         <p>
@@ -538,7 +538,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Discover the mechanics of External Benchmark Lending Rate (EBLR). Learn why banks automatically stretch home loan tenures and how to proactively instruct your lender to slash interest.',
     targetCalc: 'emi',
     ctaText: 'Run Your Loan Tenure Reduction Simulation',
-    imgUrl: '/images/rbi_repo_rate_eblr_guide.jpg',
+    imgUrl: '/images/rbi_repo_rate_home_loan_reset.jpg',
     content: (
       <div>
         <p>
@@ -570,7 +570,7 @@ export const trendingPostsSuitePart1 = [
     snippet: 'Complete compliance guide for residential tenants paying rent exceeding ₹50,000 monthly. Learn how to deduct 5% TDS under Section 194-IB, file Form 26QC without a TAN, and avoid heavy penalties.',
     targetCalc: 'rentalagreement',
     ctaText: 'Generate a Legally Compliant 11-Month Rental Agreement',
-    imgUrl: '/images/section_194ib_tds_rent_guide.jpg',
+    imgUrl: '/images/home_loan_vs_rent.jpg',
     content: (
       <div>
         <p>

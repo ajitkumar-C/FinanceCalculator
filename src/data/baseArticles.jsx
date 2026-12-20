@@ -186,33 +186,37 @@ export const baseArticles = [
 
           <h2>Step-by-Step Guide on How to Use It</h2>
           <ol style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-            <li>Select the patterns you want to scan for (e.g. Bullish Cup and Handle).</li>
-            <li>Choose your target scanning universe (e.g. Nifty 50 or S&P 500).</li>
-            <li>Review the AI\'s pattern match results and confidence score.</li>
-            <li>View the target breakout direction and entry triggers.</li>
+            <li>Select the chart patterns you want to scan for (e.g., Bullish Cup &amp; Handle, Ascending Triangle, or Double Bottom).</li>
+            <li>Choose your target market universe (such as Nifty 50, Nifty Midcap 150, or liquid large-cap stocks) and timeframe (15-min, 1-hour, or Daily).</li>
+            <li>Review the scanner&apos;s historical hit rate, volume confirmation, and pattern symmetry score.</li>
+            <li>Verify risk-reward ratio, stop-loss level below support, and overall market breadth before committing capital.</li>
           </ol>
 
-          <h2>Advantages & Disadvantages</h2>
+          <h2>Advantages &amp; Disadvantages</h2>
           <p><strong>Advantages:</strong></p>
           <ul>
-            <li>Speeds up charting research significantly.</li>
-            <li>Identifies overlooked pattern setups.</li>
-            <li>Provides objective target pricing based on pattern depth.</li>
+            <li>Eliminates hours of manual chart flipping across 500+ NSE stocks.</li>
+            <li>Identifies clean breakout setups objectively without emotional hindsight bias.</li>
+            <li>Calculates projected pattern target levels based on historical pattern depth.</li>
           </ul>
           <p><strong>Disadvantages:</strong></p>
           <ul>
-            <li>Market noise can trigger false pattern breakouts.</li>
-            <li>Less effective in sideways, low-volume markets.</li>
+            <li>Macro news, RBI rate decisions, and earnings surprises routinely override technical chart formations.</li>
+            <li>False breakouts spike sharply in choppy, sideways, low-volume sessions unless filtered with volume confirmation.</li>
           </ul>
 
-          <h2>Current Adoption & Market Trends</h2>
-          <p>
-            Widespread usage among part-time traders who want professional-grade chart filters to optimize screen time.
-          </p>
+          <h2>Why Disciplined Position Sizing Still Beats Every Signal</h2>
+          <p>Even a pattern with a 60% historical win rate will produce losing streaks of 5–7 trades in a row. Active retail traders should cap single-trade risk at <strong>1%–2% of trading capital</strong>, stick strictly to pre-defined stop-losses, and keep core long-term wealth compounding separately inside diversified mutual fund SIPs or index funds.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <ul>
+            <li><strong>Can AI pattern scanners guarantee stock profits?</strong> No. Pattern recognition finds statistical setups from past price behavior—risk management and market regime decide net profitability.</li>
+            <li><strong>Which timeframes work best for swing trading patterns?</strong> Daily and 4-hour charts carry far fewer false breakouts than 1-minute or 5-minute intraday noise.</li>
+          </ul>
 
           <h2>Official Outbound Reference</h2>
           <p>
-            Scan and forecast breakouts automatically with the official <a href="https://tickeron.com/" target="_blank" rel="noopener noreferrer">Tickeron Website</a>.
+            Review SEBI investor education alerts on retail trading risks at the <a href="https://investor.sebi.gov.in/" target="_blank" rel="noopener noreferrer">SEBI Investor Portal</a>.
           </p>
         </div>
       )

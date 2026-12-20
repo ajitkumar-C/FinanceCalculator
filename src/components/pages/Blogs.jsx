@@ -446,8 +446,8 @@ export default function Blogs({
             <div className="article-reading-info">
               <span>📅 {activeArticle.date}</span>
               <span><Clock size={14} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '4px' }} /> {activeArticle.readTime}</span>
-              <span className="article-author-info">✍️ Written by the RupeeBuddy Editorial Team</span>
-              <span className="article-verification-info">✓ Reviewed by Chartered Accountants & Financial Advisors</span>
+              <span className="article-author-info">✍️ RupeeBuddy Editorial Team</span>
+              <span className="article-verification-info">✓ Verified Against Statutory Circulars &amp; Formulas</span>
             </div>
           </div>
 
@@ -456,6 +456,7 @@ export default function Blogs({
               src={activeArticle.imgUrl} 
               alt={activeArticle.title} 
               className="article-featured-image"
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
               style={{
                 width: '100%',
                 maxHeight: '380px',

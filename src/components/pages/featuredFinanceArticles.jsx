@@ -11,7 +11,7 @@ export const featuredFinanceArticles = [
     snippet: 'Learn how salaried employees can legally reduce their taxable salary by having their employer contribute up to 10% or 14% of Basic + DA into National Pension System under Section 80CCD(2).',
     targetCalc: 'nps',
     ctaText: 'Calculate Your Corporate NPS Tax Savings',
-    imgUrl: '/images/corporate_nps_tax_saving.jpg',
+    imgUrl: '/images/nps_tier1_vs_tier2_guide.jpg',
     content: (
       <div>
         <p>
@@ -97,7 +97,7 @@ export const featuredFinanceArticles = [
     snippet: 'Discover the staggering mathematical impact of distributor commission expense ratios in regular mutual funds, and see why switching to direct plans can fund your child\'s education or retirement.',
     targetCalc: 'mutualfund',
     ctaText: 'Simulate Mutual Fund Returns & Compounding',
-    imgUrl: '/images/direct_vs_regular_funds.jpg',
+    imgUrl: '/images/step_up_sip_wealth_multiplier.jpg',
     content: (
       <div>
         <p>
@@ -188,7 +188,7 @@ export const featuredFinanceArticles = [
     snippet: 'Master Section 54, Section 54F, and Section 54EC capital gains bonds to shelter property sale profits from the revised 12.5% LTCG tax regime without legal hiccups.',
     targetCalc: 'capitalgains',
     ctaText: 'Calculate Your Property Capital Gains Tax Liability',
-    imgUrl: '/images/section_54_exemption_guide.jpg',
+    imgUrl: '/images/capital_gains_tax_guide.jpg',
     content: (
       <div>
         <p>
@@ -272,7 +272,7 @@ export const featuredFinanceArticles = [
     snippet: 'Why the US 4% Safe Withdrawal Rule fails in India. Discover the Rule of 30, Lean FIRE vs Fat FIRE targets, healthcare inflation buffers, and asset allocation strategies for early retirement.',
     targetCalc: 'retirement',
     ctaText: 'Calculate Your Early Retirement FIRE Corpus',
-    imgUrl: '/images/fire_movement_india_guide.jpg',
+    imgUrl: '/images/retirement_planning_at_30.jpg',
     content: (
       <div>
         <p>
@@ -361,7 +361,7 @@ export const featuredFinanceArticles = [
     snippet: 'Understand why FD interest is not tax-free when reinvested, how Section 194A TDS works, and how to utilize Form 15G/15H and spousal gifting to minimize tax drag.',
     targetCalc: 'fd',
     ctaText: 'Calculate Your Net Post-Tax FD Returns',
-    imgUrl: '/images/fd_tax_rules_form_15g.jpg',
+    imgUrl: '/images/fd_vs_rd_comparison.jpg',
     content: (
       <div>
         <p>
@@ -445,7 +445,7 @@ export const featuredFinanceArticles = [
     snippet: 'Don\'t let a lower interest rate teaser deceive you. Calculate MODT charges, processing fees, legal scrutiny costs, and your exact break-even payback period before transferring your home loan.',
     targetCalc: 'emi',
     ctaText: 'Calculate Your Home Loan EMI & Amortization',
-    imgUrl: '/images/home_loan_balance_transfer.jpg',
+    imgUrl: '/images/home_loan_eligibility_guide.jpg',
     content: (
       <div>
         <p>
@@ -557,7 +557,7 @@ export const featuredFinanceArticles = [
     snippet: 'Discover the exact statutory interest calculation formula for Public Provident Fund, why depositing on the 6th forfeits 30 days of compounding, and the 15-year extension playbook.',
     targetCalc: 'ppf',
     ctaText: 'Simulate Your 15-Year PPF Corpus Growth',
-    imgUrl: '/images/ppf_5th_day_compounding_rule.jpg',
+    imgUrl: '/images/epf_ppf_nps_guide.jpg',
     content: (
       <div>
         <p>
@@ -643,7 +643,7 @@ export const featuredFinanceArticles = [
     snippet: 'Buying or selling real estate below the government circle rate can trigger severe income tax penalties for both the buyer and the seller under Sections 50C and 56(2)(x). Learn the 10% safe harbor rule.',
     targetCalc: 'stampduty',
     ctaText: 'Calculate Stamp Duty & Circle Rate Costs',
-    imgUrl: '/images/circle_rate_stamp_duty_tax_trap.jpg',
+    imgUrl: '/images/stamp_duty_registration_guide.jpg',
     content: (
       <div>
         <p>
@@ -719,7 +719,7 @@ export const featuredFinanceArticles = [
     snippet: 'Why are rental agreements in India drafted for exactly 11 months? Discover Section 17 of the Registration Act, admissibility in court, notice periods, and tenant security deposit rights.',
     targetCalc: 'rentalagreement',
     ctaText: 'Draft or Check Your Rental Agreement Checklist',
-    imgUrl: '/images/rental_agreement_vs_lease_deed.jpg',
+    imgUrl: '/images/rental_yield_roi_guide.jpg',
     content: (
       <div>
         <p>
@@ -804,7 +804,7 @@ export const featuredFinanceArticles = [
     snippet: 'Stop guessing which tax regime saves you more. Find your precise mathematical breakeven deduction threshold based on the enhanced ₹75,000 standard deduction and Section 87A rebate.',
     targetCalc: 'tax',
     ctaText: 'Compare Old vs New Tax Regime for Your Salary',
-    imgUrl: '/images/old_vs_new_tax_regime_breakeven.jpg',
+    imgUrl: '/images/old_vs_new_tax_regime_guide.jpg',
     content: (
       <div>
         <p>

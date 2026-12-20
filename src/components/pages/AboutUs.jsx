@@ -37,9 +37,9 @@ export default function AboutUs({ setActiveCalculator }) {
           </p>
         </div>
         <div style={{ padding: '16px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)' }}>
-          <h4 style={{ color: 'var(--brand-navy)', marginBottom: '8px' }}>🛡️ E-E-A-T Verified Standards</h4>
+          <h4 style={{ color: 'var(--brand-navy)', marginBottom: '8px' }}>🛡️ Statutory Formula Standards</h4>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-            Formulas are reviewed by our panel of Chartered Accountants (FCA/ACA) and SEBI Registered Investment Advisors. Read our detailed{' '}
+            All calculator logic is modeled strictly against official Income Tax Act, RBI, EPFO, and RERA circulars. Read our detailed{' '}
             <a 
               href="/editorial-policy" 
               onClick={(e) => {

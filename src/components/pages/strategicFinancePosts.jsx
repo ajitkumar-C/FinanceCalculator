@@ -116,7 +116,7 @@ export const strategicFinancePosts = [
     snippet: 'Evaluate home loan balance transfer feasibility. Compute switching costs, MODT stamp duty, processing fees, and determine your exact break-even months before refinancing.',
     targetCalc: 'emi',
     ctaText: 'Calculate Your Home Loan EMI & Switching Savings',
-    imgUrl: '/images/home_loan_refinance_guide.jpg',
+    imgUrl: '/images/home_loan_eligibility_guide.jpg',
     content: (
       <div>
         <p>
@@ -201,7 +201,7 @@ export const strategicFinancePosts = [
     snippet: 'Understand House Rent Allowance (HRA) tax exemption under Section 10(13A). Learn the 3-part calculation formula, landlord PAN rules, paying rent to parents legally, and Section 80GG.',
     targetCalc: 'tax',
     ctaText: 'Calculate Your Income Tax Savings Under Old vs New Regime',
-    imgUrl: '/images/hra_tax_exemption_guide.jpg',
+    imgUrl: '/images/tax_saving_tips_india.jpg',
     content: (
       <div>
         <p>
@@ -263,7 +263,7 @@ export const strategicFinancePosts = [
     snippet: 'Why are rental agreements in India made for 11 months? Examine the Registration Act 1908 Section 17, legal differences between notarized and registered rent agreements, and police verification rules.',
     targetCalc: 'rentalagreement',
     ctaText: 'Draft & Generate Your Legal 11-Month Rental Agreement',
-    imgUrl: '/images/rental_agreement_guide.jpg',
+    imgUrl: '/images/home_loan_vs_rent.jpg',
     content: (
       <div>
         <p>
@@ -343,7 +343,7 @@ export const strategicFinancePosts = [
     snippet: 'Discover how mutual fund portfolio overlap dilutes alpha and multiplies expense ratios. Learn the 3-fund core-and-satellite portfolio structure to maximize SIP compounding.',
     targetCalc: 'mutualfund',
     ctaText: 'Calculate Your Consolidated Mutual Fund Portfolio Compounding',
-    imgUrl: '/images/mutual_fund_overlap_guide.jpg',
+    imgUrl: '/images/sip_step_up_strategy.jpg',
     content: (
       <div>
         <p>
@@ -428,7 +428,7 @@ export const strategicFinancePosts = [
     snippet: 'Step-by-step guide on filing a complaint under the Real Estate (Regulation and Development) Act, 2016. Learn how to claim SBI MCLR + 2% interest for delayed possession using Form M and Form N.',
     targetCalc: 'reralookup',
     ctaText: 'Verify RERA Registration & Project Approvals',
-    imgUrl: '/images/rera_complaint_guide.jpg',
+    imgUrl: '/images/rera_delay_compensation_interest.jpg',
     content: (
       <div>
         <p>
@@ -511,7 +511,7 @@ export const strategicFinancePosts = [
     snippet: 'Master secondary market SGB investing on NSE and BSE. Learn how to screen discounted bond tranches, earn 2.5% semi-annual sovereign interest, and navigate capital gains tax rules.',
     targetCalc: 'compound',
     ctaText: 'Calculate Your Sovereign Gold Bond Compounding Yield',
-    imgUrl: '/images/sgb_secondary_market_guide.jpg',
+    imgUrl: '/images/sovereign_gold_bond_guide.jpg',
     content: (
       <div>
         <p>
@@ -587,7 +587,7 @@ export const strategicFinancePosts = [
     snippet: 'Stop wrongful TDS on bank fixed and recurring deposits. Learn the ₹40,000 and ₹50,000 Section 194A thresholds, eligibility for Form 15G and 15H, and recovering excess tax in ITR.',
     targetCalc: 'fd',
     ctaText: 'Calculate Your Net Fixed Deposit Interest Earnings',
-    imgUrl: '/images/fd_tds_form15g_guide.jpg',
+    imgUrl: '/images/fd_vs_rd_comparison.jpg',
     content: (
       <div>
         <p>
@@ -690,7 +690,7 @@ export const strategicFinancePosts = [
     snippet: 'Understand property broker commission norms in India. Learn legal obligations, 18% GST applicability, Section 194H TDS deduction rules, and RERA agent registration mandates.',
     targetCalc: 'brokerage',
     ctaText: 'Calculate Property Brokerage Commission & TDS/GST',
-    imgUrl: '/images/brokerage_commission_guide.jpg',
+    imgUrl: '/images/stamp_duty_registration_guide.jpg',
     content: (
       <div>
         <p>
@@ -761,7 +761,7 @@ export const strategicFinancePosts = [
     snippet: 'Tailor the Financial Independence, Retire Early (FIRE) movement for India. Discover why the US 4% Rule fails in India, how to calculate a 30x–35x corpus, and the 3-bucket asset withdrawal strategy.',
     targetCalc: 'retirement',
     ctaText: 'Calculate Your Inflation-Adjusted Early Retirement Corpus',
-    imgUrl: '/images/fire_retirement_guide.jpg',
+    imgUrl: '/images/retirement_planning_at_30.jpg',
     content: (
       <div>
         <p>

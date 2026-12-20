@@ -509,27 +509,27 @@ const categories = [
   {
     id: 'investment',
     title: 'Investment Guides: Stocks, Mutual Funds, Algos & Wealth Strategies',
-    subtitle: 'Explore 33 expert investment guides covering AI trading bots, no-code algorithmic portfolios, SIP compounding, mutual fund vs gold comparison, and SGB strategies in India.'
+    subtitle: 'Explore expert Indian investment guides covering SIP compounding, mutual fund vs gold comparison, Sovereign Gold Bonds, arbitrage taxation, and portfolio allocation.'
   },
   {
     id: 'loans',
     title: 'Loan & Debt Guides: Home Loans, FOIR, Prepayments & CIBIL',
-    subtitle: 'Explore 17 practical borrowing guides on reducing home loan interest, calculating bank FOIR ratios, debt avalanche methods, and boosting CIBIL credit score.'
+    subtitle: 'Explore practical borrowing guides on reducing home loan interest, calculating bank FOIR ratios, RBI repo-linked resets, balance transfers, and boosting CIBIL scores.'
   },
   {
     id: 'realestate',
     title: 'Real Estate Guides: Stamp Duty, RERA, Capital Gains & Property',
-    subtitle: 'Explore 14 in-depth property guides on state-wise stamp duty, Budget 2024 property capital gains tax, Construction Linked Plans (CLP), and RERA project verification.'
+    subtitle: 'Explore in-depth property guides on state-wise stamp duty, property capital gains tax, Construction Linked Plans (CLP), RERA compliance, and rental agreements.'
   },
   {
     id: 'retirement',
     title: 'Retirement & Pension Guides: NPS, EPF, PPF & Senior Citizen Plans',
-    subtitle: 'Explore 14 sovereign retirement guides comparing NPS vs PPF vs EPF, Unified Pension Scheme (UPS), Senior Citizen Savings Scheme (SCSS), and SWP pension strategies.'
+    subtitle: 'Explore sovereign retirement guides comparing NPS vs PPF vs EPF, Unified Pension Scheme (UPS), Senior Citizen Savings Scheme (SCSS), and SWP pension planning.'
   },
   {
     id: 'tax',
     title: 'Tax Slabs & Exemption Guides: Old vs New Regime & Section 80C',
-    subtitle: 'Explore 11 comprehensive income tax guides breaking down Union Budget tax slabs, Standard Deduction ₹75,000, Section 80C limits, and Capital Gains exemptions.'
+    subtitle: 'Explore comprehensive Indian income tax guides breaking down Union Budget slabs, Standard Deduction ₹75,000, Section 80C/80D limits, and Capital Gains exemptions.'
   }
 ];
 
@@ -540,28 +540,28 @@ const staticPages = [
     title: 'About Us | RupeeBuddy.in - Free Indian Financial Tools',
     description: 'Learn about RupeeBuddy.in. Our mission is to provide clean, interactive, math-driven personal finance calculators with 100% data privacy.',
     h1: 'About Us - RupeeBuddy.in',
-    content: '<p>RupeeBuddy.in provides free, private, client-side financial and real estate calculators designed specifically for Indian taxpayers, homebuyers, and retail investors.</p><p>Unlike lead-generation portals that demand mobile numbers or push telemarketing calls, RupeeBuddy executes all calculations strictly inside your browser with transparent formulas aligned to FY 2026-27 tax slabs, RBI guidelines, and RERA norms.</p><p>Explore our <a href="/editorial-policy/">Editorial Policy</a>, <a href="/privacy-policy/">Privacy Policy</a>, or reach out via <a href="/contact-us/">Contact Us</a>.</p>'
+    content: '<p><strong>RupeeBuddy.in</strong> provides free, private, client-side financial and real estate calculators designed specifically for Indian taxpayers, homebuyers, and retail investors.</p><h2>Why We Built RupeeBuddy</h2><p>Personal finance decisions in India—choosing between Old vs New Tax Regimes, evaluating home loan balance transfers, verifying RERA carpet area, or planning PPF/EPF/NPS retirement savings—often involve confusing spreadsheets or intrusive lead-generation forms that demand mobile numbers and trigger telemarketing calls.</p><p>RupeeBuddy replaces dark patterns with fast, transparent, browser-based mathematical utilities supported cleanly by non-intrusive display advertising.</p><h2>Core Principles</h2><ul><li><strong>100% Client-Side Privacy:</strong> All salary, loan, and investment numbers stay inside your browser and are never transmitted to any server.</li><li><strong>Indian Regulatory Alignment:</strong> Every tool is aligned with FY 2026-27 Income Tax Act provisions, RBI Master Directions, EPFO compounding rules, and RERA 2016 standards.</li><li><strong>Transparent Formulas:</strong> Each calculator explains its underlying math, assumptions, and worked examples clearly.</li></ul><p>Read our <a href="/editorial-policy/">Editorial Policy</a>, <a href="/privacy-policy/">Privacy Policy</a>, or reach out via <a href="/contact-us/">Contact Us</a>.</p>'
   },
   {
     path: 'editorial-policy',
     title: 'Editorial Policy & Financial Standards | RupeeBuddy.in',
-    description: 'RupeeBuddy editorial guidelines, mathematical verification protocols, and statutory citation framework.',
+    description: 'RupeeBuddy editorial guidelines, mathematical verification protocols, and official statutory citation framework.',
     h1: 'RupeeBuddy Editorial Policy & Financial Standards',
-    content: '<p>Every financial formula, income tax slab model, banking compounding equation, and real estate stamp duty guideline on RupeeBuddy.in is structured around official statutory sources including the Income Tax Act 1961 (Finance Act provisions), RBI Master Directions, EPFO circulars, and RERA 2016 guidelines.</p><p>All calculators enforce 100% client-side computation with zero login walls and zero builder or bank commission bias. Report discrepancies anytime at <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or our <a href="/contact-us/">Contact Us</a> page.</p>'
+    content: '<p>Every financial formula, income tax slab computation, banking compounding equation, and real estate stamp duty guideline published on <strong>RupeeBuddy.in</strong> is checked by the RupeeBuddy Editorial &amp; Engineering Team directly against primary Indian statutory publications.</p><h2>Official Reference Sources</h2><ul><li><strong>Income Tax Calculators:</strong> Income Tax Act, 1961 updated through Finance Act provisions (Section 115BAC slabs, ₹75,000 standard deduction, Section 87A rebate, and Section 111A/112A/112 capital gains).</li><li><strong>Home Loan &amp; EMI Tools:</strong> Reserve Bank of India (RBI) floating-rate reset, EBLR/RLLR transparency rules, and zero foreclosure penalty mandates for individual floating-rate housing loans.</li><li><strong>Retirement &amp; Sovereign Savings:</strong> EPFO annual interest declarations (8.25%), Ministry of Finance PPF (7.1%) / NSC / SCSS rules, and PFRDA NPS guidelines.</li><li><strong>Real Estate Calculators:</strong> Section 2(k) of RERA 2016 carpet area rules, state Inspector General of Registration (IGR) stamp duty notifications, and municipal assessment methods.</li></ul><h2>Disclaimer &amp; Corrections</h2><p>RupeeBuddy provides educational simulations and mathematical estimates. For personalized tax, legal, or investment decisions, please consult a qualified financial or tax professional. Report any discrepancy via <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or our <a href="/contact-us/">Contact Us</a> page.</p>'
   },
   {
     path: 'privacy-policy',
     title: 'Privacy Policy | RupeeBuddy.in',
     description: 'Read our privacy policy covering 100% client-side calculator privacy, Google Analytics, and Google AdSense cookie and personalization opt-out disclosures.',
     h1: 'Privacy Policy - RupeeBuddy.in',
-    content: '<p><strong>Last Updated:</strong> December 18, 2026.</p><p>RupeeBuddy.in enforces a strict zero-data-collection policy for calculator inputs: all calculations run strictly inside your browser and are never saved on our servers.</p><h2>Google Analytics &amp; Advertising Cookies (Google AdSense)</h2><p>We use Google Analytics to analyze aggregate traffic trends and Google AdSense as a third-party vendor to serve ads. Google and its partners use cookies to serve ads based on your prior visits to RupeeBuddy.in or other websites.</p><p>You may opt out of personalized advertising via <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>, and review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.</p><p>Questions? Contact <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or visit our <a href="/contact-us/">Contact Us</a> page.</p>'
+    content: '<p><strong>Last Updated:</strong> December 18, 2026.</p><p>At <strong>RupeeBuddy.in</strong>, visitor privacy is foundational. All calculator inputs (salary, loan amounts, SIP contributions, and tax deductions) are processed strictly inside your local web browser using JavaScript and are never stored on or transmitted to our servers.</p><h2>Log Files &amp; Google Analytics</h2><p>We use standard server logs and Google Analytics (GA4) to analyze aggregate traffic metrics such as popular pages, device types, and approximate region in order to improve performance and reliability.</p><h2>Google AdSense &amp; Third-Party Advertising Cookies</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to RupeeBuddy.in or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve personalized ads based on visits across the Internet. You may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>, and read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use our services</a>.</p><h2>Contact &amp; Consent</h2><p>By using RupeeBuddy.in, you consent to this Privacy Policy. For any privacy questions, email <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a> or use our <a href="/contact-us/">Contact Us</a> page.</p>'
   },
   {
     path: 'contact-us',
     title: 'Contact Us & Support | RupeeBuddy.in',
     description: 'Get in touch with the RupeeBuddy team for inquiries, feature requests, or calculator feedback.',
     h1: 'Contact Us & Support',
-    content: '<p>Have questions, formula feedback, or partnership inquiries? Use the interactive contact form on this page or reach our support team directly at <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a>.</p><p><strong>Support Hours:</strong> Monday to Friday, 9:00 AM – 6:00 PM IST. We aim to respond within 24–48 business hours.</p>'
+    content: '<p>Have questions about a financial formula, suggestions for a new Indian finance calculator, or partnership inquiries? We welcome feedback from taxpayers, homebuyers, and investors across India.</p><h2>How to Reach Us</h2><ul><li><strong>Interactive Contact Form:</strong> Submit your inquiry directly via the form on this page (messages route directly to our support inbox).</li><li><strong>Direct Email:</strong> <a href="mailto:support@rupeebuddy.in">support@rupeebuddy.in</a></li><li><strong>Support Hours:</strong> Monday to Friday, 9:00 AM – 6:00 PM IST (typical response within 24–48 business hours).</li></ul><p>Please avoid sharing sensitive personal identity documents (such as PAN or bank passwords) in support messages. Review our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/editorial-policy/">Editorial Policy</a> for more information.</p>'
   }
 ];
 
@@ -689,6 +689,21 @@ async function prerender() {
     fs.writeFileSync(path.join(fullDir, 'index.html'), htmlContent, 'utf8');
   }
 
+  // Load articles upfront so calculators can link directly to matching guides
+  const articles = await loadAllArticlesSSR();
+
+  // Consolidate overlapping weaker duplicate guide pairs to strong master canonical URLs
+  const DUPLICATE_GUIDE_CANONICAL_MAP = {
+    'foir-guide': 'foir-home-loan-eligibility-formula',
+    'real-estate-brokerage-commission-gst-section-194h-tds-rules': 'real-estate-brokerage-gst-tds',
+    'stamp-duty-and-property-registration-charges-india': 'stamp-duty-rates-india',
+    'arbitrage-mutual-funds-tax-advantage-vs-liquid-fd': 'arbitrage-funds-vs-liquid-funds-tax-advantage',
+    'debt-funds-taxation-arbitrage-funds-alternative': 'arbitrage-funds-vs-liquid-funds-tax-advantage',
+    'sovereign-gold-bonds-sgb-secondary-market-buying-tax-strategy': 'sgb-secondary-market-buying-discount-guide',
+    'emergency-fund-calculator-and-liquid-funds': 'emergency-fund-guide'
+  };
+  const canonicalArticles = articles.filter(a => !DUPLICATE_GUIDE_CANONICAL_MAP[a.id]);
+
   // 1. Home Page
   sitemapUrls.push({
     loc: `${HOST}/`,
@@ -718,14 +733,8 @@ async function prerender() {
       "isAccessibleForFree": true,
       "author": {
         "@type": "Organization",
-        "name": "RupeeBuddy Research Team",
+        "name": "RupeeBuddy Editorial Team",
         "url": `${HOST}/about-us/`
-      },
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "RupeeBuddy Financial Review Panel",
-        "jobTitle": "Chartered Accountants & Financial Advisors",
-        "sameAs": `${HOST}/editorial-policy/`
       },
       "publisher": {
         "@type": "Organization",
@@ -765,23 +774,35 @@ async function prerender() {
       }))
     };
 
+    const relatedCalcGuides = canonicalArticles.filter(a => a.targetCalc === calc.id).slice(0, 4);
+
     // Semantic HTML injected into <div id="root">
     const semanticFallbackHtml = `
-      <div class="prerender-fallback-content" style="max-width: 1200px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <div class="prerender-fallback-content" style="max-width: 1100px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1e293b;">
         <header style="margin-bottom: 24px;">
-          <h1 style="font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">${calc.name}</h1>
+          <div style="font-size: 12px; color: #2563eb; font-weight: 700; text-transform: uppercase;">Interactive Indian Financial Utility</div>
+          <h1 style="font-size: 26px; font-weight: 800; color: #0f172a; margin: 6px 0 8px 0;">${calc.name}</h1>
           <p style="font-size: 15px; color: #475569; line-height: 1.6;">${calc.description}</p>
         </header>
 
         <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-          <h2 style="font-size: 18px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px;">Direct Answer & Calculation Formula</h2>
+          <h2 style="font-size: 18px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px;">Direct Answer &amp; Calculation Formula</h2>
           <p style="font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 8px;"><strong>Formula:</strong> <code>${calc.formula}</code></p>
           <p style="font-size: 14px; color: #334155; line-height: 1.6;"><strong>Worked Example:</strong> ${calc.example}</p>
-          <p style="font-size: 12px; color: #64748b; margin-top: 8px;"><em>Statutory / Regulatory Citation:</em> ${calc.citation || 'Governed by Indian Financial & Banking Standards'}</p>
+          <p style="font-size: 12px; color: #64748b; margin-top: 8px;"><em>Statutory / Regulatory Reference:</em> ${calc.citation || 'Governed by Indian Financial & Banking Standards'}</p>
         </section>
 
-        <section style="margin-bottom: 32px;">
-          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Frequently Asked Questions</h2>
+        <section style="margin-bottom: 24px;">
+          <h2 style="font-size: 19px; font-weight: 700; color: #0f172a; margin-bottom: 10px;">How to Use the ${calc.shortName} Effectively</h2>
+          <ol style="padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.7;">
+            <li><strong>Enter Accurate Baseline Inputs:</strong> Adjust your rupee amount, tenure, and applicable rate or slab using the sliders or numeric input fields.</li>
+            <li><strong>Compare Scenarios Before Committing:</strong> Test optimistic and conservative assumptions side by side so you understand interest, tax, or fee sensitivity.</li>
+            <li><strong>Review Amortization &amp; Export Summary:</strong> Check the year-wise schedule or summary breakdown and export a clean report—all computations stay 100% private inside your browser.</li>
+          </ol>
+        </section>
+
+        <section style="margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 14px;">Frequently Asked Questions</h2>
           <div style="display: flex; flex-direction: column; gap: 14px;">
             ${calc.faqs.map(f => `
               <div style="border-left: 3px solid #2563eb; padding-left: 14px;">
@@ -792,8 +813,16 @@ async function prerender() {
           </div>
         </section>
 
-        <div style="padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-          <p>RupeeBuddy.in Mathematical Tools — 100% Client-Side Private Computation. See our <a href="/editorial-policy/">Editorial Policy</a>.</p>
+        ${relatedCalcGuides.length ? `
+        <section style="margin-bottom: 24px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 18px 20px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: #1e3a8a; margin: 0 0 10px 0;">Related In-Depth Guides</h2>
+          <ul style="padding-left: 18px; margin: 0; font-size: 14px; line-height: 1.7;">
+            ${relatedCalcGuides.map(g => `<li><a href="/guides/${g.id}/" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${g.title}</a> — <span style="color: #334155;">${g.snippet}</span></li>`).join('')}
+          </ul>
+        </section>` : ''}
+
+        <div style="padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
+          <p>RupeeBuddy.in Mathematical Tools — 100% Client-Side Private Computation. Review our <a href="/editorial-policy/">Editorial Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
         </div>
       </div>
     `;
@@ -817,12 +846,15 @@ async function prerender() {
     // Inject Semantic Fallback into root cleanly without homepage duplication
     pageHtml = replaceRootContent(pageHtml, semanticFallbackHtml);
 
-    // Write Primary Path: dist/calculators/:slug/index.html
+    // Write Primary Canonical Path: dist/calculators/:slug/index.html
     writeHtmlFile(`calculators/${calc.slug}`, pageHtml);
-    // Write Alias Path: dist/calculators/:id/index.html
-    writeHtmlFile(`calculators/${calc.id}`, pageHtml);
-    // Write Root Alias Path: dist/:id/index.html (e.g. /tax or /emi)
-    writeHtmlFile(calc.id, pageHtml);
+
+    // Keep short alias directories functional for old bookmarks/links, marked noindex so Google only indexes the canonical /calculators/:slug/
+    const noindexAliasHtml = pageHtml.replace('</head>', `  <meta name="robots" content="noindex, follow" />\n</head>`);
+    if (calc.id !== calc.slug) {
+      writeHtmlFile(`calculators/${calc.id}`, noindexAliasHtml);
+    }
+    writeHtmlFile(calc.id, noindexAliasHtml);
   });
 
   // 3. Prerender Static Pages
@@ -855,11 +887,10 @@ async function prerender() {
     writeHtmlFile(p.path, pageHtml);
   });
 
-  // 4. Load All Articles via SSR & Prerender Guide Hub, Categories, and Full Articles
-  const articles = await loadAllArticlesSSR();
+  // 4. Prerender Guide Hub, Categories, and Full Articles
   const calcSlugById = Object.fromEntries(calculators.map(c => [c.id, c.slug]));
 
-  console.log(`📚 Prerendering Guide Hub & ${categories.length} Categories (${articles.length} guides)...`);
+  console.log(`📚 Prerendering Guide Hub & ${categories.length} Categories (${canonicalArticles.length} canonical guides)...`);
   const guidesHubUrl = `${HOST}/guides/`;
   sitemapUrls.push({
     loc: guidesHubUrl,
@@ -870,14 +901,14 @@ async function prerender() {
   const guidesHubFallback = `
     <main style="max-width: 1050px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
       <header style="margin-bottom: 24px;">
-        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Financial Guides &amp; Wealth Library (${articles.length} Guides)</h1>
+        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Financial Guides &amp; Wealth Library (${canonicalArticles.length} Guides)</h1>
         <p style="font-size: 15px; color: #475569; line-height: 1.6;">Explore comprehensive Indian personal finance guides covering income tax planning, mutual fund compounding, home loans, retirement schemes, and real estate laws.</p>
       </header>
       <section style="margin-bottom: 28px;">
         <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Browse by Category</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;">
           ${categories.map(c => {
-            const catCount = articles.filter(a => a.category === c.id).length;
+            const catCount = canonicalArticles.filter(a => a.category === c.id).length;
             return `
               <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #ffffff;">
                 <h3 style="font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px 0;"><a href="/guides/${c.id}/" style="color: #1e3a8a; text-decoration: none;">${c.title} (${catCount})</a></h3>
@@ -890,7 +921,7 @@ async function prerender() {
       <section>
         <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">All Personal Finance &amp; Real Estate Guides</h2>
         <ul style="padding-left: 18px; line-height: 1.8; font-size: 14px;">
-          ${articles.map(a => `<li><a href="/guides/${a.id}/" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${a.title}</a> — <span style="color: #475569;">${a.snippet}</span></li>`).join('')}
+          ${canonicalArticles.map(a => `<li><a href="/guides/${a.id}/" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${a.title}</a> — <span style="color: #475569;">${a.snippet}</span></li>`).join('')}
         </ul>
       </section>
     </main>
@@ -912,7 +943,7 @@ async function prerender() {
       changefreq: 'weekly'
     });
 
-    const catArticles = articles.filter(a => a.category === cat.id);
+    const catArticles = canonicalArticles.filter(a => a.category === cat.id);
     const catFallback = `
       <main style="max-width: 1050px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <header style="margin-bottom: 24px;">
@@ -942,22 +973,30 @@ async function prerender() {
   });
 
   // 5. Prerender All Individual Articles with Full Content HTML
-  console.log(`✍️ Prerendering ${articles.length} Full Financial Articles...`);
+  console.log(`✍️ Prerendering ${articles.length} Financial Articles (${canonicalArticles.length} canonical + ${articles.length - canonicalArticles.length} consolidated)...`);
 
   articles.forEach(art => {
-    const canonicalUrl = `${HOST}/guides/${art.id}/`;
-    sitemapUrls.push({
-      loc: canonicalUrl,
-      priority: '0.8',
-      changefreq: 'monthly'
-    });
+    const masterId = DUPLICATE_GUIDE_CANONICAL_MAP[art.id];
+    const isConsolidatedDuplicate = Boolean(masterId);
+    const canonicalUrl = `${HOST}/guides/${masterId || art.id}/`;
+
+    if (!isConsolidatedDuplicate) {
+      sitemapUrls.push({
+        loc: canonicalUrl,
+        priority: '0.8',
+        changefreq: 'monthly'
+      });
+    }
+
+    const validImgExists = art.imgUrl && fs.existsSync(path.join(rootDir, 'public', art.imgUrl));
+    const articleImageUrl = validImgExists ? `${HOST}${art.imgUrl}` : `${HOST}/favicon.svg`;
 
     const blogPostingSchema = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": art.title,
       "description": art.snippet,
-      "image": [`${HOST}/favicon.svg`],
+      "image": [articleImageUrl],
       "datePublished": "2026-08-14T00:00:00Z",
       "inLanguage": "en-IN",
       "author": {
@@ -986,7 +1025,7 @@ async function prerender() {
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${HOST}/` },
         { "@type": "ListItem", "position": 2, "name": "Financial Guides", "item": `${HOST}/guides/` },
         { "@type": "ListItem", "position": 3, "name": art.category, "item": `${HOST}/guides/${art.category}/` },
-        { "@type": "ListItem", "position": 4, "name": art.title, "item": canonicalUrl }
+        { "@type": "ListItem", "position": 4, "name": art.title, "item": `${HOST}/guides/${art.id}/` }
       ]
     };
 
@@ -997,6 +1036,7 @@ async function prerender() {
     });
 
     const schemasTag = `
+      ${isConsolidatedDuplicate ? '<meta name="robots" content="noindex, follow" />' : ''}
       <script type="application/ld+json">${JSON.stringify(blogPostingSchema)}</script>
       <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
     `;
@@ -1004,7 +1044,7 @@ async function prerender() {
 
     const renderedBodyHtml = art.content ? renderToStaticMarkup(art.content) : '';
     const targetCalcSlug = calcSlugById[art.targetCalc] || 'income-tax-calculator';
-    const relatedArticles = articles.filter(a => a.category === art.category && a.id !== art.id).slice(0, 4);
+    const relatedArticles = canonicalArticles.filter(a => a.category === art.category && a.id !== art.id && a.id !== masterId).slice(0, 4);
 
     const fallbackArticleHtml = `
       <article style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1e293b;">
@@ -1019,6 +1059,7 @@ async function prerender() {
           <div style="font-size: 13px; color: #64748b; margin-bottom: 12px;">${art.date || '2026'} · ${art.readTime || '5 min read'} · RupeeBuddy Editorial Team</div>
           <p style="font-size: 16px; color: #475569; line-height: 1.6;">${art.snippet}</p>
         </header>
+        ${validImgExists ? `<img src="${art.imgUrl}" alt="${art.title.replace(/"/g, '&quot;')}" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; margin-bottom: 24px; border: 1px solid #e2e8f0;" />` : ''}
         <div class="prerender-article-body">
           ${renderedBodyHtml}
         </div>

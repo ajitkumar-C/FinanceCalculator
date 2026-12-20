@@ -11,7 +11,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Complete guide to UPI transaction fees in India. Understand why peer-to-peer (P2P) transfers remain 100% free, the 1.1% merchant PPI wallet interchange fee, RuPay credit card on UPI merchant MDR charges, and daily limits.',
     targetCalc: 'tax',
     ctaText: 'Check Your Net Digital Payments & Income Tax Liability',
-    imgUrl: '/images/upi_charges_rules_guide.jpg',
+    imgUrl: '/images/upi_digital_payments.jpg',
     content: (
       <div>
         <p>
@@ -114,7 +114,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Compare the newly approved Unified Pension Scheme (UPS) with 50% assured pension against the market-linked National Pension System (NPS). Understand the 18.5% govt contribution, family pension, and lump sum rules.',
     targetCalc: 'nps',
     ctaText: 'Calculate Your Pension Corpus in NPS vs UPS',
-    imgUrl: '/images/ups_vs_nps_scheme.jpg',
+    imgUrl: '/images/nps_vs_ppf_vs_epf.jpg',
     content: (
       <div>
         <p>
@@ -211,7 +211,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Comprehensive guide to selling unlisted equity shares, pre-IPO shares, and startup ESOPs. Learn the revised 24-month holding period, removal of indexation, and 12.5% LTCG calculation.',
     targetCalc: 'capitalgains',
     ctaText: 'Calculate Your Capital Gains Tax on Unlisted Equity',
-    imgUrl: '/images/unlisted_shares_tax_rules.jpg',
+    imgUrl: '/images/equity_stcg_ltcg_tax_guide.jpg',
     content: (
       <div>
         <p>
@@ -285,7 +285,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Master the revised Securities Transaction Tax (STT) on derivative trading: 0.1% on options sale and 0.02% on futures. Discover SEBI\'s measures to protect retail traders and how to report trading turnover in ITR-3.',
     targetCalc: 'brokerage',
     ctaText: 'Calculate Net F&O Turnover, STT & Brokerage Charges',
-    imgUrl: '/images/fo_trading_tax_stt_hike.jpg',
+    imgUrl: '/images/stock_market_beginners_india.jpg',
     content: (
       <div>
         <p>
@@ -351,7 +351,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Understand RBI\'s mandatory circular for banks on floating rate loans. Learn your rights to switch to fixed rate, choose between EMI hike vs tenure extension, and avoid negative amortization traps.',
     targetCalc: 'emi',
     ctaText: 'Calculate Your Loan Amortization Schedule & Reset Options',
-    imgUrl: '/images/rbi_floating_rate_rules.jpg',
+    imgUrl: '/images/rbi_repo_rate_home_loan_reset.jpg',
     content: (
       <div>
         <p>
@@ -419,7 +419,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Complete tax comparison of Gold investments in India. Learn why SGB redemption through RBI is 100% tax-free, secondary market SGB sales pay 12.5% LTCG, and how Gold ETFs compare post-budget.',
     targetCalc: 'mutualfund',
     ctaText: 'Simulate Gold Investment Yields & Tax Impact',
-    imgUrl: '/images/sgb_vs_gold_etf_guide.jpg',
+    imgUrl: '/images/gold_vs_mutual_funds.jpg',
     content: (
       <div>
         <p>
@@ -505,7 +505,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Discover RBI\'s new credit reporting directives: credit institutions must report data every 15 days instead of monthly, ₹100/day compensation for delayed dispute resolutions, and CIBIL score optimization.',
     targetCalc: 'eligibility',
     ctaText: 'Check Your Home Loan Eligibility & FOIR Score',
-    imgUrl: '/images/credit_score_cibil_rules.jpg',
+    imgUrl: '/images/cibil_credit_score_guide.jpg',
     content: (
       <div>
         <p>
@@ -573,7 +573,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Everything you need to know about the Liberalised Remittance Scheme (LRS) and Tax Collected at Source (TCS). Learn the ₹7 Lakh exemption threshold, foreign education rates, and how to recover TCS in your ITR.',
     targetCalc: 'tax',
     ctaText: 'Estimate Your Tax Deductions & TCS Refund Amount',
-    imgUrl: '/images/lrs_tcs_foreign_remittance.jpg',
+    imgUrl: '/images/budget_2025_tax_slabs.jpg',
     content: (
       <div>
         <p>
@@ -646,7 +646,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Avoid severe tax penalties when buying property in India. Learn Section 194-IA 1% TDS rules, why the ₹50L limit applies to the property value rather than individual share, and step-by-step Form 26QB filing.',
     targetCalc: 'stampduty',
     ctaText: 'Calculate Property Registration, Stamp Duty & 1% TDS',
-    imgUrl: '/images/tds_property_section_194ia.jpg',
+    imgUrl: '/images/stamp_duty_registration_guide.jpg',
     content: (
       <div>
         <p>
@@ -694,7 +694,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Discover why high-net-worth investors in the 30% tax bracket are moving parking capital from FDs and liquid funds to Arbitrage mutual funds to lock in equity taxation (12.5% LTCG, 20% STCG) with near-zero stock risk.',
     targetCalc: 'mutualfund',
     ctaText: 'Compare Net Returns of Arbitrage Funds vs Fixed Deposits',
-    imgUrl: '/images/arbitrage_funds_tax_haven.jpg',
+    imgUrl: '/images/arbitrage_funds_vs_liquid_funds.jpg',
     content: (
       <div>
         <p>
@@ -769,7 +769,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Discover the revolutionary health insurance reforms introduced by IRDAI. Avail cashless hospitalisation at ANY hospital across India, strict 3-hour pre-authorization and discharge timelines, and the 5-year incontestability rule.',
     targetCalc: 'tax',
     ctaText: 'Calculate Section 80D Health Insurance Tax Deductions',
-    imgUrl: '/images/irdai_cashless_health_insurance.jpg',
+    imgUrl: '/images/health_insurance_guide_india.jpg',
     content: (
       <div>
         <p>
@@ -829,7 +829,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Detailed analysis of Section 87A rebate applicability on short-term capital gains under Section 111A, unlisted share gains, and online gaming income under the New Tax Regime.',
     targetCalc: 'tax',
     ctaText: 'Compute Your Net Tax with Section 87A Rebate Calculator',
-    imgUrl: '/images/section_87a_rebate_guide.jpg',
+    imgUrl: '/images/old_vs_new_tax_regime_guide.jpg',
     content: (
       <div>
         <p>
@@ -893,7 +893,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Learn how taking a joint home loan with your spouse or parents unlocks two independent Section 80C limits (₹3 Lakhs) and two Section 24(b) interest limits (₹4 Lakhs), saving lakhs in family taxes.',
     targetCalc: 'emi',
     ctaText: 'Calculate Joint Home Loan EMI and Family Tax Savings',
-    imgUrl: '/images/joint_home_loan_tax_benefits.jpg',
+    imgUrl: '/images/home_loan_eligibility_guide.jpg',
     content: (
       <div>
         <p>
@@ -958,7 +958,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Master the statutory Payment of Gratuity Act formula (15 * Last Drawn Salary * Tenure / 26). Understand when 4 years and 240 days qualifies as 5 years, and how private sector employees claim tax exemptions.',
     targetCalc: 'pf',
     ctaText: 'Calculate Your Accumulated Gratuity and PF Balance',
-    imgUrl: '/images/gratuity_calculation_guide.jpg',
+    imgUrl: '/images/epf_ppf_nps_guide.jpg',
     content: (
       <div>
         <p>
@@ -1028,7 +1028,7 @@ export const topTrendingPostsPart1 = [
     snippet: 'Understand the proposed hike in the statutory EPF wage ceiling from ₹15,000 to ₹21,000. Learn how higher mandatory PF contributions increase your long-term retirement nest egg while altering monthly take-home pay.',
     targetCalc: 'pf',
     ctaText: 'Calculate Your Monthly EPF Contribution & Compound Interest',
-    imgUrl: '/images/epf_wage_ceiling_guide.jpg',
+    imgUrl: '/images/epf_ppf_nps_guide.jpg',
     content: (
       <div>
         <p>
